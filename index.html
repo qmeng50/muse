@@ -186,7 +186,7 @@
       .tool-head h2 { font-family: var(--font-song); font-size: 21px; margin: 6px 0 2px; }
       .tool-head p { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
       label.f-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-      input[type="text"], input[type="date"], input[type="time"], select {
+      input[type="text"], input[type="date"], input[type="time"], input[type="number"], select {
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
         border-radius: var(--radius); padding: 10px 12px; font-size: 16px;
       }
@@ -270,8 +270,85 @@
       .hex-name { font-family: var(--font-song); font-size: 21px; font-weight: 700; margin-top: 14px; }
       .hex-theme { color: var(--dim); font-size: 14px; }
 
+      /* professional pan (liuyao + bazi) */
+      .pan-panel { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 16px; margin-top: 16px; }
+      .pan-q { font-size: 16px; margin: 0 0 10px; }
+      .pan-q b { color: var(--accent); }
+      .pan-meta { display: grid; gap: 4px 18px; font-size: 14px; line-height: 1.75; }
+      @media (min-width: 640px) { .pan-meta { grid-template-columns: 1fr 1fr; } }
+      .pan-meta .k { color: var(--dim); margin-right: 6px; }
+      .pan-meta .gz-red { color: var(--accent); font-weight: 700; font-family: var(--font-song); font-size: 16px; letter-spacing: 0.08em; }
+      .shensha-line { color: var(--gold); font-size: 14px; line-height: 1.9; margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
+      .shensha-line .k { color: var(--dim); }
+      .changsheng-line { font-size: 13px; color: var(--dim); line-height: 1.9; }
+      .pan-table { display: grid; grid-template-columns: 32px 60px 1fr 1fr; gap: 0 6px; margin-top: 14px; }
+      .pan-table.static { grid-template-columns: 32px 60px 1fr; }
+      .pan-head { font-family: var(--font-song); font-weight: 700; font-size: 14px; text-align: center; padding: 8px 2px; border-bottom: 2px solid var(--border); line-height: 1.45; }
+      .pan-head .sub { display: block; font-size: 12px; color: var(--gold); font-weight: 600; }
+      .pan-cell { padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; align-self: center; }
+      .pan-cell.shen { font-family: var(--font-song); font-weight: 700; font-size: 14px; text-align: center; }
+      .pan-cell.fu { color: var(--dim); font-size: 12px; }
+      .yao-line { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 5px; }
+      .yao-text { font-weight: 600; white-space: nowrap; }
+      .yao-nayin { color: var(--dim); font-size: 11px; }
+      .yao-bar-sm { width: 32px; display: inline-flex; gap: 7px; flex: 0 0 32px; }
+      .yao-bar-sm i { display: block; height: 7px; border-radius: 2px; background: currentColor; flex: 1; }
+      .yao-bar-sm.moving { color: var(--accent); }
+      .tag { display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 3px; border-radius: 5px; font-size: 11px; font-weight: 700; line-height: 1; }
+      .tag-shi { background: var(--accent); color: var(--on-accent); }
+      .tag-ying { border: 1px solid var(--gold); color: var(--gold); }
+      .tag-kong { border: 1px dashed var(--dim); color: var(--dim); }
+      .tag-dong { color: var(--accent); font-weight: 700; font-size: 13px; }
+      .ly-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 12px; }
+      .ly-form input[type="datetime-local"] { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 10px 12px; font-size: 15px; max-width: 100%; }
+      .gender-chips { display: flex; gap: 6px; }
+      .gender-chips .chip { padding: 9px 16px; }
+      .yongshen-grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 10px; }
+      @media (min-width: 640px) { .yongshen-grid { grid-template-columns: repeat(4, 1fr); } }
+      .yongshen-cell { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.6; }
+      .yongshen-cell b { font-family: var(--font-song); }
+      .yongshen-cell .ys { color: var(--accent); font-weight: 700; }
+      .bazi-table { display: grid; grid-template-columns: 42px repeat(4, 1fr); margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+      .bazi-table > div { padding: 8px 3px; text-align: center; font-size: 13px; line-height: 1.55; border-bottom: 1px solid var(--border); background: var(--surface); align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+      .bazi-table > div.rowlab { color: var(--dim); font-size: 12px; font-weight: 600; background: var(--surface-2); }
+      .bazi-table > div.colhead { font-family: var(--font-song); font-weight: 700; font-size: 15px; background: var(--surface-2); }
+      .bazi-table > div.daycol { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+      .bazi-table .big-gz { font-family: var(--font-song); font-size: 27px; font-weight: 700; line-height: 1.25; }
+      .bazi-table .god-lab { color: var(--gold); font-weight: 600; font-size: 12px; }
+      .bazi-table .hidden-line { font-size: 12px; white-space: nowrap; }
+      .bazi-table .hidden-line .hg { color: var(--dim); font-size: 11px; }
+      .aux-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+      .aux-cell { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 10px 6px; text-align: center; }
+      .aux-cell .al { font-size: 12px; color: var(--dim); letter-spacing: 0.25em; font-weight: 600; }
+      .aux-cell .ag { font-family: var(--font-song); font-size: 22px; font-weight: 700; line-height: 1.35; }
+      .aux-cell .an { font-size: 12px; color: var(--dim); }
+      .dayun-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+      @media (min-width: 640px) { .dayun-grid { grid-template-columns: repeat(8, 1fr); } }
+      .dayun-cell { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 9px 2px; text-align: center; width: 100%; line-height: 1.5; }
+      .dayun-cell[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+      .dayun-cell .dg { font-family: var(--font-song); font-size: 19px; font-weight: 700; display: block; }
+      .dayun-cell .dy { font-size: 11px; color: var(--dim); display: block; }
+      .liunian-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+      @media (min-width: 640px) { .liunian-grid { grid-template-columns: repeat(10, 1fr); } }
+      .liunian-cell { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 8px 2px; text-align: center; line-height: 1.5; }
+      .liunian-cell .ly-year { font-size: 12px; color: var(--dim); display: block; }
+      .liunian-cell .ly-gz { font-family: var(--font-song); font-weight: 700; font-size: 16px; display: block; }
+      .liunian-cell .ly-god { font-size: 11px; color: var(--gold); font-weight: 600; display: block; }
+      .shensha-grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 10px; }
+      @media (min-width: 640px) { .shensha-grid { grid-template-columns: repeat(4, 1fr); } }
+      .shensha-cell { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.65; }
+      .shensha-cell b { font-family: var(--font-song); }
+      .shensha-cell .place { color: var(--accent); font-weight: 600; }
+      .shensha-cell .none { color: var(--dim); }
+
       /* bazi */
       .bazi-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+      .bazi-form select, .bazi-form input { max-width: 100%; }
+      .bazi-form .place-field { flex: 1 1 180px; max-width: 280px; }
+      .bazi-form .place-field select { width: 100%; }
+      .bazi-form .lon-field input { width: 130px; }
+      .solar-line { margin: 16px 0 0; font-size: 14px; line-height: 1.8; }
+      .solar-line b { color: var(--accent); }
       .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
       @media (min-width: 640px) { .pillar-grid { gap: 12px; } }
       .pillar { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 14px 4px; text-align: center; }
@@ -586,7 +663,7 @@ var JIEQI = [
   [12, 7, 0]
 ];
 var DAY_ANCHOR = Date.UTC(1949, 9, 1);
-function computeBaZi(year, month, day, hour) {
+function computeBaZi(year, month, day, hour, solarNote) {
   const notes = [];
   let pillarYear = year;
   if (month < 2 || month === 2 && day < 4)
@@ -641,9 +718,382 @@ function computeBaZi(year, month, day, hour) {
       })
     };
   });
-  notes.push("年柱以立春为界、月柱按节气定界，此处节气用约日（立春约2月4日等）；出生在节气交界前后一两天内，需查万年历的精确交节时刻。真太阳时校正亦未计入。");
+  notes.push("年柱以立春为界、月柱按节气定界，此处节气用约日（立春约2月4日等）；出生在节气交界前后一两天内，需查万年历的精确交节时刻。" +
+    (solarNote || "未选出生地点，未做真太阳时校正，时柱按钟表时间排。"));
   return { pillars, dayMaster: STEMS[dayStemIdx], elementCounts, notes };
 }
+
+/* ---------- 专业排盘核心：节气、农历、纳音、长生、空亡、神煞 ---------- */
+function modN(n, m) { return ((n % m) + m) % m; }
+function gzIndex(sIdx, bIdx) {
+  var i = sIdx;
+  while (i % 12 !== bIdx) i += 10;
+  return i;
+}
+var NAYIN = [
+  "海中金", "海中金", "炉中火", "炉中火", "大林木", "大林木", "路旁土", "路旁土", "剑锋金", "剑锋金",
+  "山头火", "山头火", "涧下水", "涧下水", "城头土", "城头土", "白蜡金", "白蜡金", "杨柳木", "杨柳木",
+  "泉中水", "泉中水", "屋上土", "屋上土", "霹雳火", "霹雳火", "松柏木", "松柏木", "长流水", "长流水",
+  "沙中金", "沙中金", "山下火", "山下火", "平地木", "平地木", "壁上土", "壁上土", "金箔金", "金箔金",
+  "覆灯火", "覆灯火", "天河水", "天河水", "大驿土", "大驿土", "钗钏金", "钗钏金", "桑柘木", "桑柘木",
+  "大溪水", "大溪水", "沙中土", "沙中土", "天上火", "天上火", "石榴木", "石榴木", "大海水", "大海水"
+];
+function nayinOf(sIdx, bIdx) { return NAYIN[gzIndex(sIdx, bIdx)]; }
+function kongwangOf(sIdx, bIdx) {
+  return [BRANCHES[modN(bIdx - sIdx + 10, 12)].name, BRANCHES[modN(bIdx - sIdx + 11, 12)].name];
+}
+var CHANGSHENG = ["长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"];
+var CHANGSHENG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3]; /* 甲亥乙午丙戊寅丁己酉庚巳辛子壬申癸卯 */
+function changshengOf(stemIdx, branchIdx) {
+  var start = CHANGSHENG_START[stemIdx];
+  var offset = stemIdx % 2 === 0 ? modN(branchIdx - start, 12) : modN(start - branchIdx, 12);
+  return CHANGSHENG[offset];
+}
+/* 十二节（换月节气）：太阳黄经与约日 */
+var JIE_TERMS = [
+  { name: "小寒", lon: 285, month: 1, day: 6, branch: 1 },
+  { name: "立春", lon: 315, month: 2, day: 4, branch: 2 },
+  { name: "惊蛰", lon: 345, month: 3, day: 6, branch: 3 },
+  { name: "清明", lon: 15, month: 4, day: 5, branch: 4 },
+  { name: "立夏", lon: 45, month: 5, day: 6, branch: 5 },
+  { name: "芒种", lon: 75, month: 6, day: 6, branch: 6 },
+  { name: "小暑", lon: 105, month: 7, day: 7, branch: 7 },
+  { name: "立秋", lon: 135, month: 8, day: 8, branch: 8 },
+  { name: "白露", lon: 165, month: 9, day: 8, branch: 9 },
+  { name: "寒露", lon: 195, month: 10, day: 8, branch: 10 },
+  { name: "立冬", lon: 225, month: 11, day: 7, branch: 11 },
+  { name: "大雪", lon: 255, month: 12, day: 7, branch: 0 }
+];
+function sunLongitude(ms) {
+  var n = ms / 86400000 + 2440587.5 - 2451545.0;
+  var L = 280.460 + 0.9856474 * n;
+  var g = modN(357.528 + 0.9856003 * n, 360) * Math.PI / 180;
+  return modN(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
+}
+/* 返回节气交节时刻（北京时间墙钟，以 UTC 毫秒形式表示墙钟，与 Date.UTC(y,m,d,h) 同系） */
+function jieTermWallMs(year, term) {
+  var ms = Date.UTC(year, term.month - 1, term.day, 4, 0);
+  for (var i = 0; i < 5; i++) {
+    var diff = modN(term.lon - sunLongitude(ms) + 540, 360) - 180;
+    ms += diff / 0.9856474 * 86400000;
+  }
+  return ms + 8 * 3600000;
+}
+function jieTermsAround(year) {
+  var list = [];
+  [year - 1, year, year + 1].forEach(function (y) {
+    JIE_TERMS.forEach(function (t) {
+      list.push({ name: t.name, branch: t.branch, year: y, wallMs: jieTermWallMs(y, t) });
+    });
+  });
+  return list.sort(function (a, b) { return a.wallMs - b.wallMs; });
+}
+function lunarDayName(n) {
+  var ones = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  if (n <= 10) return "初" + ones[n];
+  if (n < 20) return "十" + ones[n - 10];
+  if (n === 20) return "二十";
+  if (n < 30) return "廿" + ones[n - 20];
+  return "三十";
+}
+function lunarInfo(y, m, d) {
+  try {
+    var fmt = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { year: "numeric", month: "long", day: "numeric" });
+    var parts = fmt.formatToParts(new Date(y, m - 1, d, 12, 0, 0));
+    var yearName = "", monthRaw = "", dayNum = 0;
+    parts.forEach(function (p) {
+      if (p.type === "yearName") yearName = p.value;
+      if (p.type === "month") monthRaw = p.value;
+      if (p.type === "day") dayNum = Number(p.value);
+    });
+    if (!monthRaw || !dayNum) return null;
+    var leap = monthRaw.indexOf("闰") === 0;
+    var monthName = monthRaw.replace("十一月", "冬月").replace("十二月", "腊月");
+    var monthCore = monthRaw.replace("闰", "").replace("月", "");
+    var monthNums = { "正": 1, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "十一": 11, "十二": 12 };
+    return {
+      yearName: yearName, monthName: monthName, dayName: lunarDayName(dayNum),
+      monthNum: monthNums[monthCore] || 0, dayNum: dayNum, leap: leap,
+      text: (yearName ? yearName + "年" : "") + monthName + lunarDayName(dayNum)
+    };
+  } catch (e) { return null; }
+}
+/* 神煞查表 */
+var TRIAD_GROUPS = [[8, 0, 4], [2, 6, 10], [5, 9, 1], [11, 3, 7]]; /* 申子辰 寅午戌 巳酉丑 亥卯未 */
+function triadIndex(branchIdx) {
+  for (var i = 0; i < 4; i++) if (TRIAD_GROUPS[i].indexOf(branchIdx) >= 0) return i;
+  return 0;
+}
+var YIMA = [2, 8, 11, 5], TAOHUA = [9, 3, 6, 0], JIANGXING = [0, 6, 9, 3], HUAGAI = [4, 10, 1, 7];
+var GUIREN = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [3, 5], [3, 5]];
+var LU_SHEN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+var WENCHANG = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+var YANGREN = [3, 4, 6, 7, 6, 7, 9, 10, 0, 1];
+function stemForBranch(yearStemIdx, branchIdx) {
+  return modN(yearStemIdx % 5 * 2 + 2 + modN(branchIdx - 2, 12), 10);
+}
+function makePillar(label, sIdx, bIdx, dayStemIdx) {
+  var stem = STEMS[sIdx], branch = BRANCHES[bIdx];
+  return {
+    label: label, stemIdx: sIdx, branchIdx: bIdx, stem: stem, branch: branch,
+    gz: stem.name + branch.name,
+    stemGod: label === "日柱" ? "日主" : tenGod(dayStemIdx, sIdx),
+    hidden: branch.hiddenStems.map(function (hs) {
+      var hIdx = STEMS.findIndex(function (s) { return s.name === hs; });
+      return { stem: stemByName(hs), stemIdx: hIdx, god: tenGod(dayStemIdx, hIdx) };
+    }),
+    nayin: nayinOf(sIdx, bIdx),
+    changsheng: changshengOf(dayStemIdx, bIdx),
+    kongwang: kongwangOf(sIdx, bIdx)
+  };
+}
+function auxPillar(sIdx, bIdx, dayStemIdx) {
+  return {
+    stemIdx: sIdx, branchIdx: bIdx, gz: STEMS[sIdx].name + BRANCHES[bIdx].name,
+    nayin: nayinOf(sIdx, bIdx), god: tenGod(dayStemIdx, sIdx)
+  };
+}
+/* 完整八字：节气换月（太阳黄经近似）、胎元命宫身宫、大运流年、神煞 */
+function computeBaZiFull(year, month, day, hour, minute, gender) {
+  var wallMs = Date.UTC(year, month - 1, day, hour, minute || 0);
+  var terms = jieTermsAround(year);
+  var lichun = null, prevJie = null, nextJie = null;
+  terms.forEach(function (t) {
+    if (t.name === "立春" && t.year === year) lichun = t;
+    if (t.wallMs <= wallMs) prevJie = t;
+    if (!nextJie && t.wallMs > wallMs) nextJie = t;
+  });
+  var pillarYear = lichun && wallMs < lichun.wallMs ? year - 1 : year;
+  var yearStemIdx = modN(pillarYear - 4, 10);
+  var yearBranchIdx = modN(pillarYear - 4, 12);
+  var monthBranchIdx = prevJie ? prevJie.branch : 1;
+  var monthStemIdx = stemForBranch(yearStemIdx, monthBranchIdx);
+  var dayDate = Date.UTC(year, month - 1, day) + (hour >= 23 ? 86400000 : 0);
+  var dayIndex = modN(Math.round((dayDate - DAY_ANCHOR) / 86400000), 60);
+  var dayStemIdx = dayIndex % 10, dayBranchIdx = dayIndex % 12;
+  var hourBranchIdx = Math.floor(modN(hour + 1, 24) / 2);
+  var hourStemIdx = modN(dayStemIdx % 5 * 2 + hourBranchIdx, 10);
+  var raw = [
+    ["年柱", yearStemIdx, yearBranchIdx], ["月柱", monthStemIdx, monthBranchIdx],
+    ["日柱", dayStemIdx, dayBranchIdx], ["时柱", hourStemIdx, hourBranchIdx]
+  ];
+  var elementCounts = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+  var pillars = raw.map(function (r) {
+    elementCounts[STEMS[r[1]].element] += 1;
+    elementCounts[BRANCHES[r[2]].element] += 1;
+    return makePillar(r[0], r[1], r[2], dayStemIdx);
+  });
+  var taiyuan = auxPillar(modN(monthStemIdx + 1, 10), modN(monthBranchIdx + 3, 12), dayStemIdx);
+  var mingBranch = modN(monthBranchIdx - hourBranchIdx, 12);
+  var shenBranch = modN(monthBranchIdx + hourBranchIdx, 12);
+  var minggong = auxPillar(stemForBranch(yearStemIdx, mingBranch), mingBranch, dayStemIdx);
+  var shengong = auxPillar(stemForBranch(yearStemIdx, shenBranch), shenBranch, dayStemIdx);
+  /* 大运：阳男阴女顺行，阴男阳女逆行；三天折一岁 */
+  var yangYear = yearStemIdx % 2 === 0;
+  var forward = gender === "女" ? !yangYear : yangYear;
+  var diffDays = forward
+    ? (nextJie.wallMs - wallMs) / 86400000
+    : (wallMs - prevJie.wallMs) / 86400000;
+  var ageFloat = diffDays / 3;
+  var ageYears = Math.floor(ageFloat);
+  var ageMonths = Math.floor((ageFloat - ageYears) * 12);
+  var jiaoyunDate = new Date(Date.UTC(year, month - 1 + Math.round(ageFloat * 12), day));
+  var jiaoyunYear = jiaoyunDate.getUTCFullYear();
+  var dir = forward ? 1 : -1;
+  var dayun = [];
+  for (var i = 1; i <= 8; i++) {
+    var sIdx = modN(monthStemIdx + dir * i, 10);
+    var bIdx = modN(monthBranchIdx + dir * i, 12);
+    var startYear = jiaoyunYear + (i - 1) * 10;
+    var liunian = [];
+    for (var yy = startYear; yy < startYear + 10; yy++) {
+      var ls = modN(yy - 4, 10), lb = modN(yy - 4, 12);
+      liunian.push({ year: yy, gz: STEMS[ls].name + BRANCHES[lb].name, stemIdx: ls, branchIdx: lb, god: tenGod(dayStemIdx, ls) });
+    }
+    dayun.push({
+      stemIdx: sIdx, branchIdx: bIdx, gz: STEMS[sIdx].name + BRANCHES[bIdx].name,
+      god: tenGod(dayStemIdx, sIdx), nayin: nayinOf(sIdx, bIdx),
+      startYear: startYear, endYear: startYear + 9,
+      ageStart: ageYears + (i - 1) * 10, ageEnd: ageYears + (i - 1) * 10 + 9,
+      liunian: liunian
+    });
+  }
+  /* 神煞：桃花驿马华盖将星按年支，贵人禄神文昌羊刃按日干 */
+  var tri = triadIndex(yearBranchIdx);
+  var shenshaDefs = [
+    ["天乙贵人", GUIREN[dayStemIdx]], ["桃花", [TAOHUA[tri]]], ["驿马", [YIMA[tri]]],
+    ["华盖", [HUAGAI[tri]]], ["将星", [JIANGXING[tri]]], ["文昌", [WENCHANG[dayStemIdx]]],
+    ["羊刃", [YANGREN[dayStemIdx]]], ["禄神", [LU_SHEN[dayStemIdx]]]
+  ];
+  var shensha = shenshaDefs.map(function (def) {
+    var places = [];
+    pillars.forEach(function (p) {
+      if (def[1].indexOf(p.branchIdx) >= 0) places.push(p.label);
+    });
+    return {
+      name: def[0],
+      branches: def[1].map(function (b) { return BRANCHES[b].name; }),
+      places: places
+    };
+  });
+  return {
+    pillars: pillars, dayMaster: STEMS[dayStemIdx], dayStemIdx: dayStemIdx, dayBranchIdx: dayBranchIdx,
+    elementCounts: elementCounts, pillarYear: pillarYear,
+    prevJie: prevJie, nextJie: nextJie,
+    taiyuan: taiyuan, minggong: minggong, shengong: shengong,
+    dayunForward: forward, dayunDiffDays: diffDays, ageYears: ageYears, ageMonths: ageMonths,
+    jiaoyunYear: jiaoyunYear,
+    jiaoyunText: jiaoyunYear + "年" + (jiaoyunDate.getUTCMonth() + 1) + "月前后",
+    dayun: dayun, shensha: shensha,
+    lunar: lunarInfo(year, month, day),
+    notes: [
+      "年柱以立春、月柱以节气为界，交节时刻按太阳黄经近似公式计算（误差约数分钟）；出生在交节前后一小时内请查万年历核对。",
+      "命宫、身宫按「寅起正月、逆数命宫、顺数身宫」以节气月支起；起运按三天折一岁、一时辰折十天约算，交运年月为约数。",
+      hour >= 23 ? "出生于23时后，按子时换日法以次日为日柱（另有不换日的流派）。" : ""
+    ].filter(Boolean)
+  };
+}
+
+/* ---------- 六爻专业排盘核心：八宫、纳甲、六亲、世应、伏神、六神、卦身 ---------- */
+var NAJIA = {
+  "乾": { innerStem: "甲", inner: [0, 2, 4], outerStem: "壬", outer: [6, 8, 10] },
+  "兑": { innerStem: "丁", inner: [5, 3, 1], outerStem: "丁", outer: [11, 9, 7] },
+  "离": { innerStem: "己", inner: [3, 1, 11], outerStem: "己", outer: [9, 7, 5] },
+  "震": { innerStem: "庚", inner: [0, 2, 4], outerStem: "庚", outer: [6, 8, 10] },
+  "巽": { innerStem: "辛", inner: [1, 11, 9], outerStem: "辛", outer: [7, 5, 3] },
+  "坎": { innerStem: "戊", inner: [2, 4, 6], outerStem: "戊", outer: [8, 10, 0] },
+  "艮": { innerStem: "丙", inner: [4, 6, 8], outerStem: "丙", outer: [10, 0, 2] },
+  "坤": { innerStem: "乙", inner: [7, 5, 3], outerStem: "癸", outer: [1, 11, 9] }
+};
+function stemIdxByName(name) {
+  return STEMS.findIndex(function (s) { return s.name === name; });
+}
+function najiaLines(bits) {
+  var lower = trigramFromLines(bits.slice(0, 3));
+  var upper = trigramFromLines(bits.slice(3, 6));
+  var ln = NAJIA[lower.name], un = NAJIA[upper.name];
+  var lines = [];
+  for (var i = 0; i < 3; i++) {
+    lines.push({ stemIdx: stemIdxByName(ln.innerStem), branchIdx: ln.inner[i] });
+  }
+  for (var j = 0; j < 3; j++) {
+    lines.push({ stemIdx: stemIdxByName(un.outerStem), branchIdx: un.outer[j] });
+  }
+  return lines.map(function (l) {
+    return {
+      stemIdx: l.stemIdx, branchIdx: l.branchIdx,
+      stem: STEMS[l.stemIdx], branch: BRANCHES[l.branchIdx],
+      gz: STEMS[l.stemIdx].name + BRANCHES[l.branchIdx].name,
+      element: BRANCHES[l.branchIdx].element,
+      nayin: nayinOf(l.stemIdx, l.branchIdx)
+    };
+  });
+}
+function liuqinOf(palaceElement, element) {
+  if (element === palaceElement) return "兄弟";
+  if (generates(element) === palaceElement) return "父母";
+  if (generates(palaceElement) === element) return "子孙";
+  if (controls(element) === palaceElement) return "官鬼";
+  return "妻财";
+}
+var LY_SEQ_LABELS = ["本宫", "一世", "二世", "三世", "四世", "五世", "游魂", "归魂"];
+var LY_SHI = [5, 0, 1, 2, 3, 4, 3, 2]; /* 世爻位置（0=初爻） */
+var LY_PALACE_MAP = (function () {
+  var map = {};
+  ["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"].forEach(function (palaceName) {
+    var tri = TRIGRAMS.find(function (t) { return t.name === palaceName; });
+    var base = tri.lines.concat(tri.lines);
+    var changeSets = [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 4]];
+    var seqBits = changeSets.map(function (set) {
+      return base.map(function (b, i) { return set.indexOf(i) >= 0 ? 1 - b : b; });
+    });
+    /* 归魂：下卦归本宫，上卦同游魂 */
+    seqBits.push(tri.lines.concat(seqBits[6].slice(3, 6)));
+    seqBits.forEach(function (bits, seq) {
+      map[bits.join("")] = {
+        palace: palaceName, palaceElement: tri.element,
+        seq: seq, seqLabel: LY_SEQ_LABELS[seq], shi: LY_SHI[seq],
+        ying: modN(LY_SHI[seq] + 3, 6), palaceBits: base
+      };
+    });
+  });
+  return map;
+})();
+function hexPalaceInfo(bits) { return LY_PALACE_MAP[bits.join("")]; }
+var LIUSHEN = ["青龙", "朱雀", "勾陈", "螣蛇", "白虎", "玄武"];
+var LIUSHEN_START = [0, 0, 1, 1, 2, 3, 4, 4, 5, 5]; /* 甲乙青龙 丙丁朱雀 戊勾陈 己螣蛇 庚辛白虎 壬癸玄武 */
+var JINSHEN = { "11>0": 1, "2>3": 1, "5>6": 1, "8>9": 1, "1>4": 1, "4>7": 1, "7>10": 1, "10>1": 1 };
+var MU_BRANCH = { "木": 7, "火": 10, "土": 4, "金": 1, "水": 4 };
+function liuyaoPan(lineValues, dayStemIdx, dayBranchIdx) {
+  var bits = lineValues.map(function (v) { return v === 7 || v === 9 ? 1 : 0; });
+  var changedBits = lineValues.map(function (v) { return v === 9 ? 0 : v === 6 ? 1 : v === 7 ? 1 : 0; });
+  var benInfo = hexPalaceInfo(bits);
+  var bianInfo = hexPalaceInfo(changedBits);
+  var palaceElement = benInfo.palaceElement;
+  var benLines = najiaLines(bits).map(function (l, i) {
+    l.qin = liuqinOf(palaceElement, l.element);
+    l.yang = bits[i] === 1;
+    l.moving = lineValues[i] === 6 || lineValues[i] === 9;
+    l.value = lineValues[i];
+    return l;
+  });
+  var bianLines = najiaLines(changedBits).map(function (l, i) {
+    l.qin = liuqinOf(palaceElement, l.element);
+    l.yang = changedBits[i] === 1;
+    return l;
+  });
+  /* 伏神：本卦缺失的六亲，到本宫首卦同爻位取 */
+  var presentQin = {};
+  benLines.forEach(function (l) { presentQin[l.qin] = true; });
+  var fushen = najiaLines(benInfo.palaceBits).map(function (l) {
+    l.qin = liuqinOf(palaceElement, l.element);
+    return presentQin[l.qin] ? null : l;
+  });
+  var kong = kongwangOf(dayStemIdx, dayBranchIdx);
+  var kongIdx = kong.map(function (name) {
+    return BRANCHES.findIndex(function (b) { return b.name === name; });
+  });
+  var liushen = [];
+  for (var i = 0; i < 6; i++) liushen.push(LIUSHEN[modN(LIUSHEN_START[dayStemIdx] + i, 6)]);
+  /* 卦身：阳世起子、阴世起午，数至世爻 */
+  var guashenBranch = modN((bits[benInfo.shi] === 1 ? 0 : 6) + benInfo.shi, 12);
+  var moving = [];
+  benLines.forEach(function (l, i) {
+    if (!l.moving) return;
+    var b = bianLines[i];
+    var tags = [];
+    if (JINSHEN[l.branchIdx + ">" + b.branchIdx]) tags.push("化进神");
+    else if (JINSHEN[b.branchIdx + ">" + l.branchIdx]) tags.push("化退神");
+    if (generates(b.element) === l.element) tags.push("化回头生");
+    else if (controls(b.element) === l.element) tags.push("化回头克");
+    else if (generates(l.element) === b.element) tags.push("化泄气");
+    else if (controls(l.element) === b.element) tags.push("动爻克变爻");
+    else if (b.element === l.element && !tags.length) tags.push("化比和");
+    if (kongIdx.indexOf(b.branchIdx) >= 0) tags.push("化空亡");
+    if (MU_BRANCH[l.element] === b.branchIdx) tags.push("化墓");
+    moving.push({ idx: i, tags: tags });
+  });
+  return {
+    bits: bits, changedBits: changedBits,
+    ben: hexagramFromLines(bits), bian: hexagramFromLines(changedBits),
+    benInfo: benInfo, bianInfo: bianInfo,
+    benLines: benLines, bianLines: bianLines, fushen: fushen,
+    liushen: liushen, kong: kong, kongIdx: kongIdx,
+    guashen: BRANCHES[guashenBranch].name, guashenBranch: guashenBranch,
+    moving: moving
+  };
+}
+function liuyaoShensha(dayStemIdx, dayBranchIdx) {
+  var tri = triadIndex(dayBranchIdx);
+  return [
+    ["驿马", [YIMA[tri]]], ["桃花", [TAOHUA[tri]]], ["日禄", [LU_SHEN[dayStemIdx]]],
+    ["贵人", GUIREN[dayStemIdx]], ["将星", [JIANGXING[tri]]], ["华盖", [HUAGAI[tri]]],
+    ["文昌", [WENCHANG[dayStemIdx]]], ["羊刃", [YANGREN[dayStemIdx]]]
+  ].map(function (def) {
+    return { name: def[0], branches: def[1].map(function (b) { return BRANCHES[b].name; }) };
+  });
+}
+
 var PALACES = [
   { name: "命宫", governs: "性格、格局、人生主轴", detail: "全盘核心，看先天性格、才能与人生走向的主轴，与三方四正合看。" },
   { name: "兄弟宫", governs: "兄弟姐妹、平辈、合伙", detail: "看手足缘分、平辈关系，以及现金流与合伙状态（亦为财帛之田宅）。" },
@@ -851,7 +1301,9 @@ var LESSONS = [
         heading: "排柱的三个关键界限",
         body: `年柱以立春为界，不以正月初一为界——立春前出生，年柱仍属上一年。月柱以节气为界：立春后为寅月、惊蛰后为卯月……每个月以「节」开始，不按农历初一。日柱按干支纪日连续循环，时柱由日干推定（五鼠遁）。
 
-所以排八字第一步是查万年历确认节气交界时刻；出生在交界前后的人，年柱月柱可能差一位。练功房的八字排盘用节气约日计算，交界附近请以万年历为准。`,
+所以排八字第一步是查万年历确认节气交界时刻；出生在交界前后的人，年柱月柱可能差一位。练功房的八字排盘用节气约日计算，交界附近请以万年历为准。
+
+时柱还要看出生地点：中国统一用东经120°的北京时间，但太阳过中天的时刻随经度而变——经度每差1°，真太阳时差4分钟。成都（约东经104°）的真太阳时比北京时间晚约1小时，乌鲁木齐（约东经88°）晚约2小时；若只按钟表时间排，时柱就可能差一个时辰。讲究的排盘会按出生地经度（再加均时差）把钟表时间校正为真太阳时，练功房的排盘选了出生地点后会自动校正。`,
         points: [
           "五虎遁定月干：甲己之年丙作首，乙庚之岁戊为头，丙辛必定寻庚起，丁壬壬位顺行流，戊癸之年何方发，甲寅之上好追求",
           "五鼠遁定时干：甲己还加甲，乙庚丙作初，丙辛从戊起，丁壬庚子居，戊癸何方发，壬子是真途"
@@ -864,7 +1316,7 @@ var LESSONS = [
 强弱判断是八字的地基：身强喜克泄耗，身弱喜生扶。后面讲的用神、格局、大运，都建立在这个判断之上。`
       }
     ],
-    practice: "去练功房用你的出生日期排一次盘（只在当场计算，不会保存），找出日主与月令的关系。"
+    practice: "去练功房用你的出生日期、时间与出生地点排一次盘（只在当场计算，不会保存），找出日主与月令的关系，并留意真太阳时校正了多少分钟。"
   },
   {
     id: "bazi-shishen",
@@ -1294,8 +1746,8 @@ var QUIZ = [
   });
 
   var TOOLS = [
-    { id: "liuyao", glyph: "☰", name: "六爻起卦", desc: "铜钱摇卦 · 本卦变卦" },
-    { id: "bazi", glyph: "柱", name: "八字排盘", desc: "四柱 · 十神 · 藏干" },
+    { id: "liuyao", glyph: "☰", name: "六爻起卦", desc: "纳甲六亲 · 世应六神" },
+    { id: "bazi", glyph: "柱", name: "八字排盘", desc: "四柱大运 · 真太阳时" },
     { id: "ziwei", glyph: "紫", name: "紫微十二宫", desc: "命身宫 · 主星 · 四化" },
     { id: "wuxing", glyph: "☯", name: "五行生克", desc: "生克环 · 六亲来源" },
     { id: "ganzhi", glyph: "干", name: "干支速查", desc: "藏干 · 时辰 · 十神" },
@@ -1564,8 +2016,23 @@ var QUIZ = [
     });
   }
 
-  /* ---------- 六爻起卦 ---------- */
-  var ly = { question: "", lines: [], coins: [true, false, true], manual: false, flip: 0 };
+  /* ---------- 六爻起卦（专业排盘） ---------- */
+  function nowLocalInput() {
+    var n = new Date();
+    function p(x) { return (x < 10 ? "0" : "") + x; }
+    return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate()) + "T" + p(n.getHours()) + ":" + p(n.getMinutes());
+  }
+  var ly = { question: "", gender: "男", datetime: nowLocalInput(), lines: [], coins: [true, false, true], mode: "coin", flip: 0, timeNote: "" };
+  function parseLyDatetime() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(ly.datetime || "");
+    if (!m) { var n = new Date(); return { y: n.getFullYear(), mo: n.getMonth() + 1, d: n.getDate(), h: n.getHours(), min: n.getMinutes() }; }
+    return { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]), h: Number(m[4]), min: Number(m[5]) };
+  }
+  function fmtWallMs(wallMs) {
+    var dt = new Date(wallMs);
+    function p(x) { return (x < 10 ? "0" : "") + x; }
+    return (dt.getUTCMonth() + 1) + "-" + p(dt.getUTCDate()) + " " + p(dt.getUTCHours()) + ":" + p(dt.getUTCMinutes());
+  }
   function yaoRow(v, i, changed) {
     var disp = v;
     if (changed) { if (v === 9) disp = 8; else if (v === 6) disp = 7; }
@@ -1578,39 +2045,149 @@ var QUIZ = [
       '<span class="yao-bar" aria-label="' + LINE_NAMES[disp] + (moving ? "，动爻" : "") + '">' + bar + "</span>" +
       '<span class="yn">' + label + "</span></div>";
   }
-  function hexBox(lines, changed, caption) {
-    var disp = lines.map(function (v) {
-      if (!changed) return v;
-      return v === 9 ? 8 : v === 6 ? 7 : v;
+  function yaoBarSm(yang, moving) {
+    return '<span class="yao-bar-sm' + (moving ? " moving" : "") + '" aria-label="' + (yang ? "阳爻" : "阴爻") + '">' +
+      (yang ? "<i></i>" : "<i></i><i></i>") + "</span>";
+  }
+  function relText(fromElement, toElement) {
+    if (fromElement === toElement) return "比和";
+    if (generates(fromElement) === toElement) return "生扶";
+    if (controls(fromElement) === toElement) return "克";
+    if (generates(toElement) === fromElement) return "泄气";
+    return "耗";
+  }
+  function liuyaoPanHtml() {
+    var t = parseLyDatetime();
+    var sizhu = computeBaZiFull(t.y, t.mo, t.d, t.h, t.min, ly.gender);
+    var pan = liuyaoPan(ly.lines, sizhu.dayStemIdx, sizhu.dayBranchIdx);
+    var p = sizhu.pillars;
+    var hourBranch = p[3].branch.name;
+    var lunarText = sizhu.lunar ? sizhu.lunar.text + " " + hourBranch + "时" : "（农历换算不可用）";
+    function p2(x) { return (x < 10 ? "0" : "") + x; }
+    var shensha = liuyaoShensha(sizhu.dayStemIdx, sizhu.dayBranchIdx)
+      .map(function (s) { return '<span style="white-space:nowrap">' + s.name + "-" + s.branches.join("、") + "</span>"; }).join("，");
+    var dayStem = STEMS[sizhu.dayStemIdx];
+    var changsheng = CHANGSHENG.map(function (stage, i) {
+      var bIdx = dayStem.yinYang === "阳"
+        ? modN(CHANGSHENG_START[sizhu.dayStemIdx] + i, 12)
+        : modN(CHANGSHENG_START[sizhu.dayStemIdx] - i, 12);
+      return '<span style="white-space:nowrap">' + stage + "-" + BRANCHES[bIdx].name + "</span>";
+    }).join("　");
+    var html = '<div class="pan-panel">';
+    html += '<p class="pan-q"><b>' + ly.gender + "问：</b>" +
+      (ly.question.trim() ? esc(ly.question.trim()) : '<span class="note">（未填写所占之事）</span>') + "</p>";
+    html += '<div class="pan-meta">' +
+      '<div><span class="k">公历</span>' + t.y + "-" + p2(t.mo) + "-" + p2(t.d) + " " + p2(t.h) + ":" + p2(t.min) + "</div>" +
+      '<div><span class="k">农历</span>' + lunarText + "</div>" +
+      '<div><span class="k">' + sizhu.prevJie.name + "</span>" + fmtWallMs(sizhu.prevJie.wallMs) + "</div>" +
+      '<div><span class="k">' + sizhu.nextJie.name + "</span>" + fmtWallMs(sizhu.nextJie.wallMs) + "</div>" +
+      '<div><span class="k">四柱</span><span class="gz-red">' + p.map(function (x) { return x.gz; }).join("　") + "</span></div>" +
+      '<div><span class="k">日辰</span>' + p[2].branch.name + '　<span class="k">月建</span>' + p[1].branch.name + "</div>" +
+      '<div><span class="k">空亡</span>' + p.map(function (x) { return x.kongwang.join(""); }).join("　") +
+        '　<span class="k">日空亡</span><b>' + pan.kong.join("") + "</b></div>" +
+      '<div><span class="k">卦身</span>' + pan.guashen + '　<span class="k">世爻</span>' + LINE_POSITIONS[pan.benInfo.shi] +
+        '　<span class="k">应爻</span>' + LINE_POSITIONS[pan.benInfo.ying] + "</div>" +
+      "</div>";
+    html += '<div class="shensha-line"><span class="k">神煞：</span>' + shensha + "</div>";
+    html += '<div class="changsheng-line">日干' + dayStem.name + "长生：" + changsheng + "</div>";
+    if (ly.timeNote) html += '<p class="note" style="margin:6px 0 0">' + esc(ly.timeNote) + "</p>";
+    var hasMoving = pan.moving.length > 0;
+    html += '<div class="pan-table' + (hasMoving ? "" : " static") + '" role="table" aria-label="六爻排盘表">';
+    html += '<div class="pan-head">六神</div><div class="pan-head">伏神</div>' +
+      '<div class="pan-head">本卦<span class="sub">' + pan.ben.name + "（" + pan.benInfo.palace + "宫" +
+        pan.benInfo.palaceElement + " · " + pan.benInfo.seqLabel + "）</span></div>" +
+      (hasMoving
+        ? '<div class="pan-head">变卦<span class="sub">' + pan.bian.name + "（" + pan.bianInfo.palace + "宫" +
+          pan.bianInfo.palaceElement + " · " + pan.bianInfo.seqLabel + "）</span></div>"
+        : "");
+    for (var i = 5; i >= 0; i--) {
+      var l = pan.benLines[i], b = pan.bianLines[i], f = pan.fushen[i];
+      var tags = "";
+      if (pan.benInfo.shi === i) tags += '<span class="tag tag-shi">世</span>';
+      if (pan.benInfo.ying === i) tags += '<span class="tag tag-ying">应</span>';
+      if (l.moving) tags += '<span class="tag-dong">' + (l.value === 9 ? "○" : "×") + "</span>";
+      if (pan.kongIdx.indexOf(l.branchIdx) >= 0) tags += '<span class="tag tag-kong">空</span>';
+      html += '<div class="pan-cell shen">' + pan.liushen[i] + "</div>" +
+        '<div class="pan-cell fu">' + (f ? f.qin + f.gz + f.element : "") + "</div>" +
+        '<div class="pan-cell"><div class="yao-line"><span class="yao-text" style="color:' + elColor(l.element) + '">' +
+          l.qin + l.gz + l.element + "</span>" + yaoBarSm(l.yang, l.moving) + tags + "</div>" +
+          '<div class="yao-nayin">（' + l.nayin + "）</div></div>";
+      if (hasMoving) {
+        var bTags = "";
+        if (pan.kongIdx.indexOf(b.branchIdx) >= 0) bTags += '<span class="tag tag-kong">空</span>';
+        html += '<div class="pan-cell"><div class="yao-line"><span class="yao-text" style="color:' + elColor(b.element) + '">' +
+          b.qin + b.gz + b.element + "</span>" + yaoBarSm(b.yang, false) + bTags + "</div>" +
+          '<div class="yao-nayin">（' + b.nayin + "）</div></div>";
+      }
+    }
+    html += "</div>";
+    if (!hasMoving) html += '<p class="note" style="margin:10px 0 0">无动爻，为静卦——事情多按现状发展，以本卦用神旺衰与世应关系论断。</p>';
+    /* 断卦提示：世应、月日对世爻、动爻化 */
+    var shiLine = pan.benLines[pan.benInfo.shi];
+    var yingLine = pan.benLines[pan.benInfo.ying];
+    var hints = [];
+    hints.push("世爻" + shiLine.qin + shiLine.gz + shiLine.element + "，月建" + p[1].branch.name +
+      "（" + p[1].branch.element + "）对世爻" + relText(p[1].branch.element, shiLine.element) +
+      "，日辰" + p[2].branch.name + "（" + p[2].branch.element + "）对世爻" +
+      relText(p[2].branch.element, shiLine.element) + "；应爻" + yingLine.qin + yingLine.gz +
+      yingLine.element + "对世爻" + relText(yingLine.element, shiLine.element) + "。");
+    pan.moving.forEach(function (mv) {
+      var ml = pan.benLines[mv.idx], mb = pan.bianLines[mv.idx];
+      hints.push(LINE_POSITIONS[mv.idx] + ml.qin + ml.gz + "动，化" + mb.qin + mb.gz + mb.element +
+        (mv.tags.length ? "（" + mv.tags.join("、") + "）" : "") + "。");
     });
-    var bits = disp.map(function (v) { return v === 7 || v === 9 ? 1 : 0; });
-    var info = hexagramFromLines(bits);
-    var rows = lines.map(function (v, i) { return yaoRow(v, i, changed); }).join("");
-    return '<div class="hex-box"><div class="cap">' + caption + '</div>' +
-      '<div class="yao-rows">' + rows + "</div>" +
-      '<div class="hex-name">' + info.upper.symbol + info.lower.symbol + " " + info.name + "</div>" +
-      '<div class="hex-theme">上' + info.upper.name + "（" + info.upper.nature + "）下" + info.lower.name +
-      "（" + info.lower.nature + "）· " + info.theme + "</div></div>";
+    var missingQin = ["父母", "兄弟", "子孙", "妻财", "官鬼"].filter(function (q) {
+      return !pan.benLines.some(function (x) { return x.qin === q; });
+    });
+    if (missingQin.length) {
+      hints.push(missingQin.join("、") + "不上卦，已在伏神列标出本宫伏神，断时看飞神对伏神的生克。");
+    }
+    html += '<h3 class="sub-h" style="margin-top:18px">断卦提示</h3>' +
+      hints.map(function (h) { return '<p class="note" style="margin:0 0 6px;font-size:14px">' + h + "</p>"; }).join("");
+    var yongshen = [
+      ["测工作 / 事业", "官鬼"], ["测学业 / 文书", "父母"],
+      ["测疾病", "官鬼（病）· 子孙（医药）"], ["测求财", "妻财"],
+      ["测感情", ly.gender === "男" ? "妻财" : "官鬼"], ["测子女", "子孙"],
+      ["测出行", "世爻 · 子孙"], ["测合作 / 竞争", "兄弟 · 应爻"]
+    ];
+    html += '<h3 class="sub-h">用神参考</h3><div class="yongshen-grid">' +
+      yongshen.map(function (y) {
+        return '<div class="yongshen-cell"><b>' + y[0] + '</b><br>用神取 <span class="ys">' + y[1] + "</span></div>";
+      }).join("") + "</div>" +
+      '<p class="note" style="margin:12px 0 0">装卦规则：纳甲定干支、卦宫五行定六亲、八宫世序定世应、日干起六神、日柱旬空定空亡；变爻六亲仍以本卦卦宫为准。节气时刻为近似公式，交节前后请核对万年历。</p>' +
+      '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
+        '<button class="btn btn-primary" id="ly-again">再起一卦</button>' +
+        '<button class="btn" id="ly-lesson">学断卦思路</button>' +
+      "</div></div>";
+    return html;
   }
   function renderLiuyao(body) {
     var done = ly.lines.length === 6;
-    var movingIdx = ly.lines.map(function (v, i) { return v === 6 || v === 9 ? i : -1; })
-      .filter(function (i) { return i >= 0; });
-    var html = toolHead("六爻起卦",
-      "一事一占。默念问题，摇六次铜钱，自下而上成卦；也可切换手动录入，记录你用真铜钱摇出的结果。") +
+    var html = toolHead("六爻起卦 · 专业排盘",
+      "一事一占。填所占之事与问卦人，摇六次铜钱成卦，自动装出纳甲、六亲、世应、六神、伏神与变卦。") +
       '<label class="f-label" for="ly-q">所占之事</label>' +
-      '<input type="text" id="ly-q" placeholder="例如：这份工作下个月能定下来吗？" value="' + esc(ly.question) + '">' +
+      '<input type="text" id="ly-q" aria-label="所占之事" placeholder="例如：这份工作下个月能定下来吗？" value="' + esc(ly.question) + '">' +
+      '<div class="ly-form">' +
+        '<div><span class="f-label">问卦人</span><div class="gender-chips">' +
+          '<button class="chip" data-ly-gender="男" aria-pressed="' + (ly.gender === "男") + '">男问</button>' +
+          '<button class="chip" data-ly-gender="女" aria-pressed="' + (ly.gender === "女") + '">女问</button>' +
+        "</div></div>" +
+        '<div><label class="f-label" for="ly-datetime">起卦时间</label>' +
+        '<input type="datetime-local" id="ly-datetime" aria-label="起卦时间" value="' + esc(ly.datetime) + '"></div>' +
+        '<button class="btn" id="ly-now">用现在时间</button>' +
+      "</div>" +
       '<div class="chips">' +
-        '<button class="chip" id="ly-mode-coin" aria-pressed="' + !ly.manual + '">铜钱摇卦</button>' +
-        '<button class="chip" id="ly-mode-manual" aria-pressed="' + ly.manual + '">手动录入</button>' +
+        '<button class="chip" data-ly-mode="coin" aria-pressed="' + (ly.mode === "coin") + '">铜钱摇卦</button>' +
+        '<button class="chip" data-ly-mode="manual" aria-pressed="' + (ly.mode === "manual") + '">手动录入</button>' +
+        '<button class="chip" data-ly-mode="time" aria-pressed="' + (ly.mode === "time") + '">时间起卦</button>' +
         (ly.lines.length ? '<button class="chip" id="ly-reset">重新起卦</button>' : "") +
       "</div>";
-    if (!ly.manual) {
+    if (ly.mode === "coin") {
       var coins = ly.coins.map(function (isBack) {
         return '<div class="coin' + (isBack ? "" : " zi") + (ly.flip ? " coin-flip" : "") +
           '" aria-label="' + (isBack ? "背" : "字") + '">' + (isBack ? "背" : "字") + "</div>";
       }).join("");
-      var hint = done ? "六爻已成"
+      var hint = done ? "六爻已成，排盘如下"
         : ly.lines.length === 0 ? "三背老阳 · 两字一背少阳 · 两背一字少阴 · 三字老阴"
         : "已摇 " + ly.lines.length + " 次，下一爻为" + LINE_POSITIONS[ly.lines.length];
       html += '<div class="panel" style="text-align:center">' +
@@ -1619,60 +2196,54 @@ var QUIZ = [
         (done ? "" : '<button class="btn btn-primary" id="ly-toss" style="margin-top:14px">摇第 ' +
           (ly.lines.length + 1) + " 次</button>") +
         "</div>";
-    } else {
+    } else if (ly.mode === "manual") {
       html += '<div class="panel"><p class="note" style="margin-top:0">' +
-        (done ? "六爻已录完" : "录入" + LINE_POSITIONS[ly.lines.length] + "（自下而上）：") + "</p>" +
+        (done ? "六爻已录完，排盘如下" : "录入" + LINE_POSITIONS[ly.lines.length] + "（自下而上）：") + "</p>" +
         (done ? "" : '<div class="chips" style="margin:0">' + [9, 7, 8, 6].map(function (v) {
           return '<button class="chip" data-manual="' + v + '" aria-label="录入' + LINE_NAMES[v] + '">' +
             LINE_NAMES[v] + (v === 9 ? " ○" : v === 6 ? " ×" : "") + "</button>";
         }).join("") + "</div>") + "</div>";
+    } else {
+      html += '<div class="panel"><p class="note" style="margin-top:0">按起卦时间的年支数、农历月日与时支数起卦（先天八卦数：乾1 兑2 离3 震4 巽5 坎6 艮7 坤8），一动爻。</p>' +
+        '<button class="btn btn-primary" id="ly-time-cast">按此时间起卦</button></div>';
     }
     if (ly.lines.length && !done) {
       html += '<div class="yao-rows" style="margin-top:22px" aria-label="已起的爻">' +
         ly.lines.map(function (v, i) { return yaoRow(v, i, false); }).join("") + "</div>";
     }
-    if (done) {
-      var bits = ly.lines.map(function (v) { return v === 7 || v === 9 ? 1 : 0; });
-      var ben = hexagramFromLines(bits);
-      var summary;
-      if (!movingIdx.length) summary = ben.name + "（静卦）";
-      else {
-        var changedBits = ly.lines.map(function (v) { return v === 9 ? 0 : v === 6 ? 1 : v === 7 ? 1 : 0; });
-        var bian = hexagramFromLines(changedBits);
-        summary = ben.name + " 之 " + bian.name + "（" +
-          movingIdx.map(function (i) { return LINE_POSITIONS[i]; }).join("、") + "动）";
-      }
-      html += '<div class="panel" style="margin-top:22px"><div class="hex-pair">' +
-        hexBox(ly.lines, false, "本卦") +
-        (movingIdx.length ? hexBox(ly.lines, true, "变卦")
-          : '<div class="hex-box"><div class="cap">变卦</div><p class="note" style="padding-top:36px">无动爻，为静卦——事情多按现状发展，以本卦卦象与用神旺衰论断。</p></div>') +
-        "</div></div>" +
-        '<div class="panel" style="margin-top:14px">' +
-        (ly.question.trim() ? '<p class="note" style="margin:0 0 4px">所占：' + esc(ly.question.trim()) + "</p>" : "") +
-        '<p class="song" style="font-size:17px;font-weight:700;margin:0">' + summary + "</p>" +
-        '<p class="note" style="margin:8px 0 0;font-size:14px">' +
-        (movingIdx.length
-          ? "动爻在" + movingIdx.map(function (i) { return LINE_POSITIONS[i]; }).join("、") +
-            "，是事情变化的机关。断卦顺序：先按所占之事取用神（求财看妻财、事业看官鬼、文书看父母），再看用神得月建日辰生扶还是克破，最后看动爻对用神的生克。"
-          : "静卦断法：取用神后看其旺衰与世应关系，无动爻搅动，判断以现状延续为主。") +
-        "</p>" +
-        '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
-          '<button class="btn btn-primary" id="ly-again">再起一卦</button>' +
-          '<button class="btn" id="ly-lesson">学断卦思路</button>' +
-        "</div></div>";
-    }
+    if (done) html += liuyaoPanHtml();
     body.innerHTML = html;
     var q = $("#ly-q", body);
     q.addEventListener("input", function () { ly.question = q.value; });
-    $("#ly-mode-coin", body).addEventListener("click", function () {
-      ly.manual = false; ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    q.addEventListener("change", function () { ly.question = q.value; if (done) renderLiuyao(body); });
+    $$("[data-ly-gender]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        ly.question = q.value;
+        ly.gender = b.getAttribute("data-ly-gender");
+        renderLiuyao(body);
+      });
     });
-    $("#ly-mode-manual", body).addEventListener("click", function () {
-      ly.manual = true; ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    $("#ly-datetime", body).addEventListener("change", function (e) {
+      ly.question = q.value;
+      ly.datetime = e.target.value;
+      renderLiuyao(body);
+    });
+    $("#ly-now", body).addEventListener("click", function () {
+      ly.question = q.value;
+      ly.datetime = nowLocalInput();
+      renderLiuyao(body);
+    });
+    $$("[data-ly-mode]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        ly.question = q.value;
+        ly.mode = b.getAttribute("data-ly-mode");
+        ly.lines = []; ly.flip = 0; ly.timeNote = "";
+        renderLiuyao(body);
+      });
     });
     var reset = $("#ly-reset", body);
     if (reset) reset.addEventListener("click", function () {
-      ly.lines = []; ly.flip = 0; renderLiuyao(body);
+      ly.lines = []; ly.flip = 0; ly.timeNote = ""; renderLiuyao(body);
     });
     var toss = $("#ly-toss", body);
     if (toss) toss.addEventListener("click", function () {
@@ -1689,77 +2260,316 @@ var QUIZ = [
         renderLiuyao(body);
       });
     });
+    var timeCast = $("#ly-time-cast", body);
+    if (timeCast) timeCast.addEventListener("click", function () {
+      ly.question = q.value;
+      var t = parseLyDatetime();
+      var sizhu = computeBaZiFull(t.y, t.mo, t.d, t.h, t.min, ly.gender);
+      var yearBranchNum = sizhu.pillars[0].branchIdx + 1;
+      var hourBranchNum = sizhu.pillars[3].branchIdx + 1;
+      var lunar = sizhu.lunar;
+      var monthNum = lunar && lunar.monthNum ? lunar.monthNum : t.mo;
+      var dayNum = lunar ? lunar.dayNum : t.d;
+      ly.timeNote = lunar ? "时间起卦：年支数" + yearBranchNum + " + 农历" + lunar.monthName + lunar.dayName +
+        "，时支数" + hourBranchNum + "。"
+        : "农历换算不可用，时间起卦改用公历月日数。";
+      var upperSum = yearBranchNum + monthNum + dayNum;
+      var lowerSum = upperSum + hourBranchNum;
+      var upperNum = upperSum % 8 || 8;
+      var lowerNum = lowerSum % 8 || 8;
+      var movingIdx = (lowerSum % 6 || 6) - 1;
+      var numToTrigram = { 1: "乾", 2: "兑", 3: "离", 4: "震", 5: "巽", 6: "坎", 7: "艮", 8: "坤" };
+      var lower = TRIGRAMS.find(function (x) { return x.name === numToTrigram[lowerNum]; });
+      var upper = TRIGRAMS.find(function (x) { return x.name === numToTrigram[upperNum]; });
+      var bits = lower.lines.concat(upper.lines);
+      ly.lines = bits.map(function (bit, i) {
+        if (i === movingIdx) return bit === 1 ? 9 : 6;
+        return bit === 1 ? 7 : 8;
+      });
+      renderLiuyao(body);
+    });
     var again = $("#ly-again", body);
     if (again) again.addEventListener("click", function () {
-      ly.lines = []; ly.flip = 0; renderLiuyao(body);
+      ly.lines = []; ly.flip = 0; ly.timeNote = ""; renderLiuyao(body);
     });
     var lessonBtn = $("#ly-lesson", body);
     if (lessonBtn) lessonBtn.addEventListener("click", function () { openLesson("liuyao-duangua"); });
   }
 
-  /* ---------- 八字排盘 ---------- */
-  var bz = { date: "", time: "12:00", error: "", result: null };
+  /* ---------- 八字排盘（专业版式） ---------- */
+  /* 出生地点经度（东经），用于真太阳时校正：北京时间以东经120°为准 */
+  var BIRTHPLACES = [
+    ["北京", 116.4], ["上海", 121.5], ["天津", 117.2], ["重庆", 106.5],
+    ["广州", 113.3], ["深圳", 114.1], ["成都", 104.1], ["杭州", 120.2],
+    ["南京", 118.8], ["苏州", 120.6], ["武汉", 114.3], ["西安", 108.9],
+    ["长沙", 112.9], ["郑州", 113.6], ["沈阳", 123.4], ["大连", 121.6],
+    ["青岛", 120.4], ["济南", 117.0], ["哈尔滨", 126.6], ["长春", 125.3],
+    ["昆明", 102.7], ["贵阳", 106.7], ["福州", 119.3], ["厦门", 118.1],
+    ["合肥", 117.3], ["石家庄", 114.5], ["太原", 112.6], ["南昌", 115.9],
+    ["南宁", 108.4], ["海口", 110.3], ["兰州", 103.8], ["银川", 106.3],
+    ["西宁", 101.8], ["呼和浩特", 111.7], ["乌鲁木齐", 87.6], ["拉萨", 91.1],
+    ["香港", 114.2], ["澳门", 113.5], ["台北", 121.6]
+  ];
+  var bz = {
+    name: "", gender: "男", date: "", time: "12:00", place: "", longitude: "",
+    timeMode: "solar", error: "", snapshot: null, dayunSel: 0
+  };
+  /* 均时差（分钟）：真太阳时与平太阳时之差，随日期变化，约 ±16 分钟 */
+  function equationOfTime(y, m, d) {
+    var start = Date.UTC(y, 0, 0);
+    var dayOfYear = Math.round((Date.UTC(y, m - 1, d) - start) / 86400000);
+    var b = (360 / 365 * (dayOfYear - 81)) * Math.PI / 180;
+    return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  }
+  function fmtClock(h, min) {
+    return (h < 10 ? "0" : "") + h + ":" + (min < 10 ? "0" : "") + min;
+  }
+  function fmtSignedMin(n) { return (n > 0 ? "+" : "") + n + " 分钟"; }
+  function bzSolarInfo(snap) {
+    if (snap.longitude === null) return null;
+    var lonCorrection = Math.round((snap.longitude - 120) * 4);
+    var eot = Math.round(equationOfTime(snap.y, snap.mo, snap.d));
+    var correction = lonCorrection + eot;
+    var dt = new Date(Date.UTC(snap.y, snap.mo - 1, snap.d, snap.h, snap.min + correction));
+    return {
+      lonCorrection: lonCorrection, eot: eot, correction: correction,
+      y: dt.getUTCFullYear(), mo: dt.getUTCMonth() + 1, d: dt.getUTCDate(),
+      h: dt.getUTCHours(), min: dt.getUTCMinutes()
+    };
+  }
+  function gzColored(sIdx, bIdx, cls) {
+    return '<span class="' + (cls || "") + '"><span style="color:' + elColor(STEMS[sIdx].element) + '">' +
+      STEMS[sIdx].name + '</span><span style="color:' + elColor(BRANCHES[bIdx].element) + '">' +
+      BRANCHES[bIdx].name + "</span></span>";
+  }
   function renderBazi(body) {
+    var placeOpts = '<option value="">不校正（按北京时间）</option>' +
+      BIRTHPLACES.map(function (p) {
+        return '<option value="' + p[0] + '"' + (bz.place === p[0] ? " selected" : "") + ">" +
+          p[0] + "（东经" + p[1].toFixed(1) + "°）</option>";
+      }).join("") +
+      '<option value="custom"' + (bz.place === "custom" ? " selected" : "") + ">其他地点（自填经度）</option>";
     var html = toolHead("四柱八字排盘",
-      "输入出生日期与时间，排出四柱八字，并标出十神与藏干。出生信息只用于当场计算，不会保存。") +
+      "输入姓名、性别、出生日期时间与地点，排出四柱、十神藏干、纳音长生、胎元命宫身宫、大运流年与神煞。出生信息只用于当场计算，不会保存。") +
       '<div class="bazi-form">' +
+        '<div><label class="f-label" for="bz-name">姓名（可选）</label>' +
+        '<input type="text" id="bz-name" aria-label="姓名（可选）" placeholder="如：小明" value="' + esc(bz.name) + '" style="width:130px"></div>' +
+        '<div><span class="f-label">性别</span><div class="gender-chips">' +
+          '<button class="chip" data-bz-gender="男" aria-pressed="' + (bz.gender === "男") + '">乾造（男）</button>' +
+          '<button class="chip" data-bz-gender="女" aria-pressed="' + (bz.gender === "女") + '">坤造（女）</button>' +
+        "</div></div>" +
         '<div><label class="f-label" for="bz-date">出生日期</label>' +
-        '<input type="date" id="bz-date" value="' + esc(bz.date) + '"></div>' +
+        '<input type="date" id="bz-date" aria-label="出生日期" value="' + esc(bz.date) + '"></div>' +
         '<div><label class="f-label" for="bz-time">出生时间</label>' +
-        '<input type="time" id="bz-time" value="' + esc(bz.time) + '"></div>' +
+        '<input type="time" id="bz-time" aria-label="出生时间" value="' + esc(bz.time) + '"></div>' +
+        '<div class="place-field"><label class="f-label" for="bz-place">出生地点</label>' +
+        '<select id="bz-place" aria-label="出生地点">' + placeOpts + "</select></div>" +
+        (bz.place === "custom"
+          ? '<div class="lon-field"><label class="f-label" for="bz-lon">经度（东经为正）</label>' +
+            '<input type="number" id="bz-lon" step="0.1" min="-180" max="180" placeholder="如 104.1" value="' +
+            esc(bz.longitude) + '"></div>'
+          : "") +
         '<button class="btn btn-primary" id="bz-run">排盘</button>' +
       "</div>" +
+      '<p class="note" style="margin:10px 0 0">北京时间以东经120°为准，经度每差1°真太阳时差4分钟——西部城市可差一两个时辰。选了出生地点后可切换北京时间 / 真太阳时排盘，时柱不同时会提示。</p>' +
       (bz.error ? '<p class="err">' + esc(bz.error) + "</p>" : "");
-    if (bz.result) {
-      var r = bz.result;
-      var pillars = r.pillars.map(function (p) {
-        var hidden = p.hidden.map(function (h) {
-          return '<p><span class="hs" style="color:' + elColor(h.stem.element) + '">' + h.stem.name +
-            '</span> <span style="color:var(--dim)">' + h.god + "</span></p>";
+    if (bz.snapshot) {
+      var snap = bz.snapshot;
+      var solar = bzSolarInfo(snap);
+      var useSolar = bz.timeMode === "solar" && solar;
+      var chosen = useSolar ? solar : snap;
+      var full = computeBaZiFull(chosen.y, chosen.mo, chosen.d, chosen.h, chosen.min, snap.gender);
+      var beijingFull = computeBaZiFull(snap.y, snap.mo, snap.d, snap.h, snap.min, snap.gender);
+      var solarFull = solar ? computeBaZiFull(solar.y, solar.mo, solar.d, solar.h, solar.min, snap.gender) : null;
+      var hourDiffers = solarFull && solarFull.pillars[3].gz !== beijingFull.pillars[3].gz;
+      function p2(x) { return (x < 10 ? "0" : "") + x; }
+      html += '<div class="pan-panel">';
+      html += '<p class="pan-q"><b>' + (snap.name ? esc(snap.name) + " · " : "") +
+        (snap.gender === "男" ? "乾造" : "坤造") + "</b></p>";
+      html += '<div class="pan-meta">' +
+        '<div><span class="k">公历</span>' + snap.y + "年" + snap.mo + "月" + snap.d + "日 " + fmtClock(snap.h, snap.min) + "</div>" +
+        '<div><span class="k">农历</span>' + (full.lunar ? full.lunar.text + " " + full.pillars[3].branch.name + "时" : "（换算不可用）") + "</div>" +
+        '<div><span class="k">出生地</span>' + (snap.placeName
+          ? esc(snap.placeName) + "（" + (snap.longitude >= 0 ? "东经" : "西经") + Math.abs(snap.longitude).toFixed(1) + "°）"
+          : "未选") + "</div>" +
+        '<div><span class="k">四柱</span><span class="gz-red">' + full.pillars.map(function (x) { return x.gz; }).join("　") + "</span></div>" +
+        (solar
+          ? '<div><span class="k">北京时间</span>' + snap.y + "-" + p2(snap.mo) + "-" + p2(snap.d) + " " + fmtClock(snap.h, snap.min) + "</div>" +
+            '<div><span class="k">真太阳时</span>' + solar.y + "-" + p2(solar.mo) + "-" + p2(solar.d) + " " + fmtClock(solar.h, solar.min) +
+            "（修正 " + fmtSignedMin(solar.correction) + "：经度差 " + fmtSignedMin(solar.lonCorrection) +
+            "，均时差 " + fmtSignedMin(solar.eot) + "）</div>"
+          : '<div><span class="k">真太阳时</span>未选出生地点，未校正</div>') +
+        "</div>";
+      html += '<div class="chips" style="margin:12px 0 0" role="group" aria-label="排盘时间标准">' +
+        '<button class="chip" data-bz-mode="beijing" aria-pressed="' + !useSolar + '">按北京时间排</button>' +
+        '<button class="chip" data-bz-mode="solar" aria-pressed="' + !!useSolar + '"' + (solar ? "" : " disabled") + ">按真太阳时排</button>" +
+        "</div>";
+      if (hourDiffers) {
+        html += '<p class="solar-line">时柱差异提示：北京时间时柱 <b>' + beijingFull.pillars[3].gz +
+          "</b>（" + beijingFull.pillars[3].branch.name + "时），真太阳时时柱 <b>" + solarFull.pillars[3].gz +
+          "</b>（" + solarFull.pillars[3].branch.name + "时），当前按" + (useSolar ? "真太阳时" : "北京时间") + "排盘。</p>";
+      }
+      /* 四柱表 */
+      function row(label, cells) {
+        return '<div class="rowlab">' + label + "</div>" + cells.map(function (c, i) {
+          return '<div' + (i === 2 ? ' class="daycol"' : "") + ">" + c + "</div>";
         }).join("");
-        return '<div class="pillar' + (p.label === "日柱" ? " day" : "") + '">' +
-          '<div class="lab">' + p.label + '</div><div class="god">' + p.stemGod + "</div>" +
-          '<div class="gz" style="color:' + elColor(p.stem.element) + '">' + p.stem.name + "</div>" +
-          '<div class="gz" style="color:' + elColor(p.branch.element) + '">' + p.branch.name + "</div>" +
-          '<div class="yy">' + p.stem.yinYang + p.stem.element + " · " + p.branch.yinYang + p.branch.element + "</div>" +
-          '<div class="hidden"><div class="hl">藏干</div>' + hidden + "</div></div>";
-      }).join("");
-      var maxCount = Math.max.apply(null, ELEMENTS.map(function (e) { return r.elementCounts[e]; }).concat([1]));
+      }
+      html += '<div class="bazi-table" role="table" aria-label="四柱八字表">' +
+        '<div class="rowlab"></div>' + full.pillars.map(function (p, i) {
+          return '<div class="colhead' + (i === 2 ? " daycol" : "") + '">' + p.label + "</div>";
+        }).join("") +
+        row("十神", full.pillars.map(function (p) { return '<span class="god-lab">' + p.stemGod + "</span>"; })) +
+        row("天干", full.pillars.map(function (p) {
+          return '<span class="big-gz" style="color:' + elColor(p.stem.element) + '">' + p.stem.name + "</span>";
+        })) +
+        row("地支", full.pillars.map(function (p) {
+          return '<span class="big-gz" style="color:' + elColor(p.branch.element) + '">' + p.branch.name + "</span>";
+        })) +
+        row("藏干", full.pillars.map(function (p) {
+          return p.hidden.map(function (h) {
+            return '<span class="hidden-line"><span style="color:' + elColor(h.stem.element) + ';font-weight:700">' +
+              h.stem.name + '</span> <span class="hg">' + h.god + "</span></span>";
+          }).join("");
+        })) +
+        row("纳音", full.pillars.map(function (p) { return p.nayin; })) +
+        row("长生", full.pillars.map(function (p) { return p.changsheng; })) +
+        row("空亡", full.pillars.map(function (p) { return p.kongwang.join(""); })) +
+        "</div>";
+      html += '<div class="aux-grid">' +
+        [["胎元", full.taiyuan], ["命宫", full.minggong], ["身宫", full.shengong]].map(function (a) {
+          return '<div class="aux-cell"><div class="al">' + a[0] + '</div><div class="ag">' +
+            gzColored(a[1].stemIdx, a[1].branchIdx) + '</div><div class="an">' + a[1].nayin + " · " + a[1].god + "</div></div>";
+        }).join("") + "</div>";
+      /* 起运与大运 */
+      var jieRef = full.dayunForward ? full.nextJie : full.prevJie;
+      html += '<h3 class="sub-h">大运（' + (full.dayunForward ? "顺行" : "逆行") + "）</h3>" +
+        '<p class="note" style="margin:0;font-size:14px">' +
+        (snap.gender === "男" ? "乾造" : "坤造") + "生于" + STEMS[full.pillars[0].stemIdx].yinYang + "年，大运" +
+        (full.dayunForward ? "顺行，距下一节气" + jieRef.name : "逆行，距上一节气" + jieRef.name) +
+        "约 " + full.dayunDiffDays.toFixed(1) + " 天，三天折一岁，约 <b>" + full.ageYears + "岁" +
+        (full.ageMonths ? full.ageMonths + "个月" : "") + "</b>起运，" + full.jiaoyunText + "交运。点选一步大运看其流年。</p>";
+      var sel = Math.min(bz.dayunSel, full.dayun.length - 1);
+      html += '<div class="dayun-grid">' + full.dayun.map(function (d, i) {
+        return '<button class="dayun-cell" data-dayun="' + i + '" aria-pressed="' + (i === sel) + '">' +
+          '<span class="dg">' + gzColored(d.stemIdx, d.branchIdx) + "</span>" +
+          '<span class="dy">' + d.god + " · " + d.nayin + "</span>" +
+          '<span class="dy">' + d.startYear + "–" + d.endYear + "</span>" +
+          '<span class="dy">约' + d.ageStart + "–" + d.ageEnd + "岁</span></button>";
+      }).join("") + "</div>";
+      var selDayun = full.dayun[sel];
+      html += '<h3 class="sub-h">' + selDayun.gz + "运流年（" + selDayun.startYear + "–" + selDayun.endYear + "）</h3>" +
+        '<div class="liunian-grid">' + selDayun.liunian.map(function (ln) {
+          return '<div class="liunian-cell"><span class="ly-year">' + ln.year + '</span>' +
+            '<span class="ly-gz">' + gzColored(ln.stemIdx, ln.branchIdx) + "</span>" +
+            '<span class="ly-god">' + ln.god + "</span></div>";
+        }).join("") + "</div>";
+      /* 神煞 */
+      html += '<h3 class="sub-h">神煞</h3><div class="shensha-grid">' +
+        full.shensha.map(function (s) {
+          return '<div class="shensha-cell"><b>' + s.name + "</b> " + s.branches.join("、") + "<br>" +
+            (s.places.length
+              ? '<span class="place">落' + s.places.join("、") + "</span>"
+              : '<span class="none">未入四柱</span>') + "</div>";
+        }).join("") + "</div>" +
+        '<p class="note" style="margin:8px 0 0">桃花、驿马、华盖、将星按年支三合局推，天乙贵人、文昌、羊刃、禄神按日干推。</p>';
+      /* 日主与五行 */
+      var maxCount = Math.max.apply(null, ELEMENTS.map(function (e) { return full.elementCounts[e]; }).concat([1]));
       var bars = ELEMENTS.map(function (e) {
         return "<li>" + badge(e) + '<span class="track"><span class="fill" style="display:block;width:' +
-          (r.elementCounts[e] / maxCount * 100) + "%;background:" + elColor(e) + '"></span></span>' +
-          '<span class="cnt">' + r.elementCounts[e] + "</span></li>";
+          (full.elementCounts[e] / maxCount * 100) + "%;background:" + elColor(e) + '"></span></span>' +
+          '<span class="cnt">' + full.elementCounts[e] + "</span></li>";
       }).join("");
-      var monthP = r.pillars[1];
-      html += '<div class="pillar-grid">' + pillars + "</div>" +
-        '<div class="two-col">' +
-          '<div class="panel"><h3 class="song" style="margin:0 0 8px;font-size:17px">日主：' + r.dayMaster.name +
-            '<span class="note" style="margin-left:8px">' + r.dayMaster.yinYang + r.dayMaster.element + " · " +
-            r.dayMaster.image + "</span></h3>" +
-            '<p class="note" style="margin:0;font-size:14px">先看月令（月支' + monthP.branch.name + "，" +
-            monthP.branch.element + "）对日主是生、克还是同类，再数同类与生扶的力量，判断日主强弱：身强喜克泄耗，身弱喜生扶。十神已标在每柱上方与藏干旁。</p></div>" +
-          '<div class="panel"><h3 class="song" style="margin:0 0 12px;font-size:17px">五行分布（干支本气计数）</h3>' +
-            '<ul class="elem-bars">' + bars + "</ul>" +
-            '<p class="note" style="margin:10px 0 0">计数只是粗略参考，真正的力量要看月令旺衰、藏干根气与生克流通。</p></div>' +
+      var monthP = full.pillars[1];
+      html += '<div class="two-col">' +
+        '<div class="panel"><h3 class="song" style="margin:0 0 8px;font-size:17px">日主：' + full.dayMaster.name +
+          '<span class="note" style="margin-left:8px">' + full.dayMaster.yinYang + full.dayMaster.element + " · " +
+          full.dayMaster.image + "</span></h3>" +
+          '<p class="note" style="margin:0;font-size:14px">先看月令（月支' + monthP.branch.name + "，" +
+          monthP.branch.element + "）对日主是生、克还是同类，再数同类与生扶的力量，判断日主强弱：身强喜克泄耗，身弱喜生扶。十神已标在四柱表与藏干旁。</p></div>" +
+        '<div class="panel"><h3 class="song" style="margin:0 0 12px;font-size:17px">五行分布（干支本气计数）</h3>' +
+          '<ul class="elem-bars">' + bars + "</ul>" +
+          '<p class="note" style="margin:10px 0 0">计数只是粗略参考，真正的力量要看月令旺衰、藏干根气与生克流通。</p></div>' +
         "</div>" +
-        r.notes.map(function (n) { return '<p class="note" style="margin-top:12px">' + esc(n) + "</p>"; }).join("");
+        full.notes.map(function (n) { return '<p class="note" style="margin-top:12px">' + esc(n) + "</p>"; }).join("") +
+        "</div>";
     }
     body.innerHTML = html;
-    $("#bz-date", body).addEventListener("change", function (e) { bz.date = e.target.value; });
-    $("#bz-time", body).addEventListener("change", function (e) { bz.time = e.target.value; });
-    $("#bz-run", body).addEventListener("click", function () {
+    function captureForm() {
+      bz.name = $("#bz-name", body).value;
       bz.date = $("#bz-date", body).value;
       bz.time = $("#bz-time", body).value || "12:00";
+      bz.place = $("#bz-place", body).value;
+      var lonEl = $("#bz-lon", body);
+      if (lonEl) bz.longitude = lonEl.value;
+    }
+    $$("[data-bz-gender]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.gender = b.getAttribute("data-bz-gender");
+        renderBazi(body);
+      });
+    });
+    $("#bz-place", body).addEventListener("change", function () {
+      captureForm();
+      renderBazi(body);
+    });
+    $$("[data-bz-mode]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.timeMode = b.getAttribute("data-bz-mode");
+        renderBazi(body);
+      });
+    });
+    $$("[data-dayun]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.dayunSel = Number(b.getAttribute("data-dayun"));
+        renderBazi(body);
+      });
+    });
+    $("#bz-run", body).addEventListener("click", function () {
+      captureForm();
       var parts = bz.date.split("-").map(Number);
-      var y = parts[0] || 0, m = parts[1] || 0, d = parts[2] || 0;
-      var hour = Number(bz.time.split(":")[0] || 12);
-      if (!y || !m || !d || y < 1900 || y > 2100) {
+      var y = parts[0] || 0, mo = parts[1] || 0, d = parts[2] || 0;
+      var tParts = bz.time.split(":").map(Number);
+      var h = tParts[0] || 0, min = tParts[1] || 0;
+      if (!y || !mo || !d || y < 1900 || y > 2100) {
         bz.error = "请选择出生日期（1900–2100 年）。";
-        bz.result = null;
-      } else {
-        bz.error = "";
-        bz.result = computeBaZi(y, m, d, hour);
+        bz.snapshot = null;
+        renderBazi(body);
+        return;
       }
+      var longitude = null, placeName = "";
+      if (bz.place === "custom") {
+        longitude = Number(bz.longitude);
+        placeName = "自填经度地点";
+        if (bz.longitude === "" || !isFinite(longitude) || longitude < -180 || longitude > 180) {
+          bz.error = "请填写出生地经度（-180–180，东经为正，如成都约 104.1）。";
+          bz.snapshot = null;
+          renderBazi(body);
+          return;
+        }
+      } else if (bz.place) {
+        var found = BIRTHPLACES.filter(function (p) { return p[0] === bz.place; })[0];
+        if (found) { placeName = found[0]; longitude = found[1]; }
+      }
+      bz.error = "";
+      bz.snapshot = {
+        name: bz.name.trim(), gender: bz.gender,
+        y: y, mo: mo, d: d, h: h, min: min,
+        placeName: placeName, longitude: longitude
+      };
+      if (longitude === null) bz.timeMode = "beijing";
+      /* 默认选当前年份所在的大运 */
+      var solar = bzSolarInfo(bz.snapshot);
+      var chosen = bz.timeMode === "solar" && solar ? solar : bz.snapshot;
+      var full = computeBaZiFull(chosen.y, chosen.mo, chosen.d, chosen.h, chosen.min, bz.gender);
+      var nowYear = new Date().getFullYear();
+      bz.dayunSel = 0;
+      full.dayun.forEach(function (step, i) {
+        if (nowYear >= step.startYear && nowYear <= step.endYear) bz.dayunSel = i;
+      });
       renderBazi(body);
     });
   }
