@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>数术学习（分享版）</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2eee3;
+        --surface: #faf7ee;
+        --surface-2: #ece5d3;
+        --text: #23201a;
+        --dim: #6f6a5c;
+        --border: #ddd3ba;
+        --accent: #b23a2e;
+        --on-accent: #fdf6ec;
+        --gold: #a37f35;
+        --ink-panel: #1a212c;
+        --ink-panel-text: #e8e4d8;
+        --radius: 14px;
+        --font-song: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", serif;
+        --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10151c;
+          --surface: #171e28;
+          --surface-2: #1f2836;
+          --text: #e8e4d8;
+          --dim: #9aa3ad;
+          --border: #2c3646;
+          --accent: #d2543f;
+          --on-accent: #fdf3e7;
+          --gold: #c9a35c;
+          --ink-panel: #0b0f15;
+          --ink-panel-text: #e8e4d8;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font-family: inherit; min-height: 2.25rem; }
+      button { cursor: pointer; color: inherit; }
+      .song { font-family: var(--font-song); }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* top tabs */
+      .tabbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .tabbar-inner {
+        max-width: 880px; margin: 0 auto; padding: 10px 16px;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .tabbar .brand { font-family: var(--font-song); font-weight: 700; font-size: 17px; margin-right: 4px; white-space: nowrap; }
+      .tabbar .brand span { color: var(--accent); }
+      .tabs { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; white-space: nowrap;
+      }
+      @media (max-width: 480px) {
+        .tabbar .brand { font-size: 15px; }
+        .tab-btn { padding: 6px 11px; font-size: 14px; }
+        .tabs { gap: 4px; }
+      }
+      .tab-btn[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+      .view { display: none; padding-top: 20px; }
+      .view.active { display: block; }
+
+      /* hero */
+      .hero {
+        background: var(--ink-panel); color: var(--ink-panel-text);
+        border-radius: 20px; padding: 26px 22px 22px; position: relative; overflow: hidden;
+      }
+      .hero::after {
+        content: "☯"; position: absolute; right: -18px; top: -34px;
+        font-size: 150px; line-height: 1; opacity: 0.08; pointer-events: none;
+      }
+      .hero h1 { font-family: var(--font-song); font-size: 28px; margin: 0 0 6px; letter-spacing: 0.04em; }
+      .hero p.lead { margin: 0; opacity: 0.85; font-size: 15px; max-width: 34em; }
+      .today { margin-top: 20px; border-top: 1px solid rgba(232,228,216,0.18); padding-top: 16px; }
+      .today .date { font-size: 13px; opacity: 0.75; margin-bottom: 10px; }
+      .today-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 460px; }
+      .today-pillars .tp { text-align: center; }
+      .today-pillars .tp .lab { font-size: 11px; letter-spacing: 0.3em; opacity: 0.65; }
+      .today-pillars .tp .gz { font-family: var(--font-song); font-size: 30px; font-weight: 700; line-height: 1.25; }
+      .hero-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 9px 20px; font-size: 15px; font-weight: 600;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .btn-ghost-dark { background: transparent; border-color: rgba(232,228,216,0.4); color: var(--ink-panel-text); }
+      .btn:disabled { opacity: 0.5; cursor: default; }
+
+      h2.sec { font-family: var(--font-song); font-size: 21px; margin: 30px 0 4px; }
+      p.sec-sub { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+
+      .track-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .track-grid { grid-template-columns: 1fr 1fr; } }
+      .track-card {
+        text-align: left; width: 100%;
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: var(--radius); padding: 16px; display: flex; gap: 14px; align-items: flex-start;
+      }
+      .track-glyph {
+        font-family: var(--font-song); font-size: 26px; font-weight: 700;
+        width: 52px; height: 52px; flex: 0 0 52px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center; color: #fff;
+      }
+      .track-card h3 { margin: 0; font-family: var(--font-song); font-size: 18px; }
+      .track-card .tag { color: var(--gold); font-size: 13px; font-weight: 600; }
+      .track-card .q { color: var(--dim); font-size: 14px; margin-top: 2px; }
+      .track-card .cnt { color: var(--dim); font-size: 12px; margin-top: 6px; }
+
+      .tool-grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+      @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(5, 1fr); } }
+      .tool-card {
+        border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius);
+        padding: 14px 10px; text-align: center; width: 100%;
+      }
+      .tool-card .g { font-family: var(--font-song); font-size: 24px; font-weight: 700; color: var(--accent); }
+      .tool-card .n { font-weight: 700; font-size: 15px; margin-top: 2px; }
+      .tool-card .d { color: var(--dim); font-size: 12px; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+      .chip {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+      .lesson-list { display: grid; gap: 10px; }
+      .lesson-item {
+        width: 100%; text-align: left; display: flex; gap: 14px; align-items: center;
+        border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 14px 16px;
+      }
+      .lesson-num {
+        font-family: var(--font-song); font-size: 20px; font-weight: 700; color: var(--gold);
+        width: 34px; flex: 0 0 34px; text-align: center;
+      }
+      .lesson-item h3 { margin: 0; font-family: var(--font-song); font-size: 17px; }
+      .lesson-item .sub { color: var(--dim); font-size: 13px; }
+      .lesson-item .meta { margin-left: auto; text-align: right; flex: 0 0 auto; }
+      .track-tag { font-size: 12px; font-weight: 700; }
+      .lesson-item .mins { color: var(--dim); font-size: 12px; }
+      .read-mark { color: #4c9a6c; font-size: 12px; font-weight: 700; }
+
+      .reader .back { margin-bottom: 14px; }
+      .reader h1 { font-family: var(--font-song); font-size: 28px; margin: 4px 0 2px; }
+      .reader .rsub { color: var(--dim); margin: 0 0 6px; }
+      .reader .rmeta { font-size: 13px; font-weight: 700; }
+      .reader section { margin-top: 22px; }
+      .reader h2 { font-family: var(--font-song); font-size: 19px; margin: 0 0 8px; }
+      .reader p { margin: 0 0 12px; font-size: 16px; line-height: 1.85; white-space: pre-line; }
+      .reader ul.points {
+        margin: 4px 0 12px; padding: 12px 16px 12px 34px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        font-size: 15px; line-height: 1.9;
+      }
+      .practice {
+        margin-top: 26px; background: var(--surface-2); border-radius: var(--radius); padding: 16px;
+      }
+      .practice h3 { margin: 0 0 4px; font-family: var(--font-song); font-size: 16px; color: var(--accent); }
+      .practice p { margin: 0; font-size: 15px; }
+      .reader-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .reader-nav .spacer { flex: 1; }
+
+      .panel { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 16px; }
+      .tool-head h2 { font-family: var(--font-song); font-size: 21px; margin: 6px 0 2px; }
+      .tool-head p { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
+      label.f-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+      input[type="text"], input[type="date"], input[type="time"], select {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: var(--radius); padding: 10px 12px; font-size: 16px;
+      }
+      input[type="text"] { width: 100%; }
+      .err { color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 8px; }
+      .note { color: var(--dim); font-size: 13px; line-height: 1.7; }
+      .badge {
+        display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+        align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; flex: 0 0 26px;
+      }
+
+      /* wuxing */
+      .wuxing-grid { display: grid; gap: 18px; }
+      @media (min-width: 640px) { .wuxing-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+      .pentagon { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1; margin: 0 auto; }
+      .pentagon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pentagon button {
+        position: absolute; width: 56px; height: 56px; border-radius: 50%; border: none;
+        transform: translate(-50%, -50%); color: #fff;
+        font-family: var(--font-song); font-size: 24px; font-weight: 700;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      }
+      .rel-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+      .rel-list li {
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: var(--radius); padding: 10px 14px;
+      }
+      .rel-list .rl { font-weight: 600; font-size: 14px; }
+      .rel-list .rd { color: var(--dim); font-size: 12px; }
+
+      /* ganzhi */
+      .stem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .stem-cell { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 10px 4px; text-align: center; }
+      .stem-cell .s { font-family: var(--font-song); font-size: 26px; font-weight: 700; }
+      .stem-cell .e { color: var(--dim); font-size: 12px; }
+      .stem-cell .img { color: var(--dim); font-size: 11px; line-height: 1.5; margin-top: 3px; display: none; }
+      @media (min-width: 640px) { .stem-cell .img { display: block; } }
+      .branch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      @media (min-width: 640px) { .branch-grid { grid-template-columns: repeat(6, 1fr); } }
+      .branch-btn { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 10px 4px; text-align: center; width: 100%; }
+      .branch-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); }
+      .branch-btn .b { font-family: var(--font-song); font-size: 26px; font-weight: 700; display: block; }
+      .branch-btn .z { color: var(--dim); font-size: 12px; }
+      .mini-grid { display: grid; gap: 8px; }
+      @media (min-width: 640px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
+      .mini-card { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 10px 14px; }
+      .mini-card .t { font-family: var(--font-song); font-weight: 700; font-size: 16px; margin-right: 8px; }
+      .mini-card .r { color: var(--gold); font-size: 12px; font-weight: 600; }
+      .mini-card .m { color: var(--dim); font-size: 14px; }
+      h3.sub-h { font-family: var(--font-song); font-size: 17px; margin: 24px 0 10px; }
+
+      /* liuyao */
+      .coins { display: flex; justify-content: center; gap: 16px; padding: 8px 0 2px; }
+      .coin {
+        width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-song); font-size: 18px; font-weight: 700;
+        background: var(--surface-2); color: var(--gold);
+      }
+      .coin.zi { background: var(--ink-panel); color: var(--ink-panel-text); }
+      @keyframes coinflip {
+        0% { transform: rotateY(0) translateY(0); }
+        40% { transform: rotateY(540deg) translateY(-14px); }
+        100% { transform: rotateY(720deg) translateY(0); }
+      }
+      .coin-flip { animation: coinflip 0.55s ease-out; }
+      @media (prefers-reduced-motion: reduce) { .coin-flip { animation: none; } }
+      .yao-rows { display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; }
+      .yao-row { display: flex; align-items: center; gap: 10px; }
+      .yao-row .pos { width: 34px; text-align: right; font-size: 12px; color: var(--dim); }
+      .yao-bar { width: 96px; display: flex; gap: 12px; }
+      .yao-bar i { display: block; height: 9px; border-radius: 3px; background: currentColor; flex: 1; }
+      .yao-row .yn { width: 44px; font-size: 13px; color: var(--dim); }
+      .yao-row.moving { color: var(--accent); }
+      .yao-row.moving .yn { color: var(--accent); font-weight: 700; }
+      .hex-pair { display: grid; gap: 22px; }
+      @media (min-width: 640px) { .hex-pair { grid-template-columns: 1fr 1fr; } }
+      .hex-box { text-align: center; }
+      .hex-box .cap { font-family: var(--font-song); font-weight: 700; letter-spacing: 0.35em; color: var(--gold); font-size: 13px; margin-bottom: 14px; }
+      .hex-name { font-family: var(--font-song); font-size: 21px; font-weight: 700; margin-top: 14px; }
+      .hex-theme { color: var(--dim); font-size: 14px; }
+
+      /* bazi */
+      .bazi-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+      .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+      @media (min-width: 640px) { .pillar-grid { gap: 12px; } }
+      .pillar { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 14px 4px; text-align: center; }
+      .pillar.day { border: 2px solid var(--accent); }
+      .pillar .lab { font-size: 12px; letter-spacing: 0.25em; color: var(--dim); font-weight: 600; }
+      .pillar .god { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+      .pillar .gz { font-family: var(--font-song); font-size: 38px; font-weight: 700; line-height: 1.3; }
+      .pillar .yy { font-size: 11px; color: var(--dim); }
+      .pillar .hidden { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+      .pillar .hidden .hl { font-size: 11px; color: var(--dim); }
+      .pillar .hidden p { margin: 1px 0; font-size: 12px; }
+      .pillar .hidden .hs { font-family: var(--font-song); font-weight: 700; font-size: 14px; }
+      .two-col { display: grid; gap: 14px; margin-top: 14px; }
+      @media (min-width: 640px) { .two-col { grid-template-columns: 1fr 1fr; } }
+      .elem-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .elem-bars li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+      .elem-bars .track { flex: 1; height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .elem-bars .fill { height: 100%; border-radius: 999px; }
+      .elem-bars .cnt { width: 22px; text-align: right; }
+
+      /* ziwei */
+      .ziwei-form { display: flex; flex-wrap: wrap; gap: 12px; }
+      .palace-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+      .palace-cell {
+        border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
+        padding: 9px; text-align: left; min-height: 74px; width: 100%;
+      }
+      .palace-cell .pn { font-family: var(--font-song); font-weight: 700; font-size: 16px; display: block; line-height: 1.35; }
+      .palace-cell .pb { color: var(--dim); font-size: 11px; }
+      .palace-cell.ming { border: 2px solid var(--accent); background: var(--surface-2); }
+      .palace-cell.active { border: 2px solid var(--gold); }
+      .palace-center {
+        grid-column: span 2; grid-row: span 2;
+        background: var(--ink-panel); color: var(--ink-panel-text); border-radius: 10px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 12px;
+      }
+      .palace-center .ct { font-family: var(--font-song); font-size: 23px; font-weight: 700; letter-spacing: 0.25em; }
+      .palace-center .cs { font-size: 12px; opacity: 0.8; margin-top: 4px; line-height: 1.7; }
+      .sihua-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+      @media (min-width: 640px) { .sihua-grid { grid-template-columns: repeat(4, 1fr); } }
+      .sihua-cell { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 12px 8px; text-align: center; }
+      .sihua-cell .sl { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--gold); }
+      .sihua-cell.ji .sl { color: var(--accent); }
+      .sihua-cell .ss { font-family: var(--font-song); font-size: 21px; font-weight: 700; margin-top: 3px; }
+      .sihua-cell .sd { color: var(--dim); font-size: 12px; }
+      .stem-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+      .stem-pick button {
+        width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
+        background: var(--surface); font-family: var(--font-song); font-size: 18px; font-weight: 700;
+      }
+      .stem-pick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff !important; }
+      .trigram-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .trigram-cell { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 12px 4px; text-align: center; }
+      .trigram-cell .sym { font-size: 30px; line-height: 1.1; }
+      .trigram-cell .tn { font-family: var(--font-song); font-weight: 700; }
+      .trigram-cell .td { color: var(--dim); font-size: 12px; }
+
+      /* quiz */
+      .quiz-q { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+      .quiz-q h3 { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+      .quiz-q h3 .qn { color: var(--gold); font-family: var(--font-song); margin-right: 6px; }
+      .quiz-q h3 .qt { font-size: 12px; font-weight: 700; margin-left: 8px; }
+      .quiz-opts { display: grid; gap: 8px; }
+      @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+      .quiz-opt {
+        text-align: left; border: 1px solid var(--border); background: var(--bg);
+        border-radius: 10px; padding: 10px 14px; font-size: 15px; width: 100%; line-height: 1.55;
+      }
+      .quiz-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); font-weight: 600; }
+      .quiz-opt.correct { border-color: #4c9a6c; background: color-mix(in srgb, #4c9a6c 14%, var(--surface)); }
+      .quiz-opt.wrong { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+      .quiz-explain { margin-top: 12px; font-size: 14px; color: var(--dim); line-height: 1.75; }
+      .quiz-explain b { color: var(--text); }
+      .quiz-result { text-align: center; padding: 22px 16px; }
+      .quiz-result .score { font-family: var(--font-song); font-size: 44px; font-weight: 700; color: var(--accent); }
+      .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+
+      footer.foot { margin-top: 44px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--dim); font-size: 13px; line-height: 1.8; }
+    </style>
+  </head>
+  <body>
+    <nav class="tabbar" aria-label="主导航">
+      <div class="tabbar-inner">
+        <div class="brand"><span>☯</span> 数术学习</div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" role="tab" data-view="home" aria-selected="true">首页</button>
+          <button class="tab-btn" role="tab" data-view="lessons" aria-selected="false">课程</button>
+          <button class="tab-btn" role="tab" data-view="tools" aria-selected="false">练功房</button>
+          <button class="tab-btn" role="tab" data-view="quiz" aria-selected="false">测验</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section class="view active" id="view-home"></section>
+      <section class="view" id="view-lessons"></section>
+      <section class="view" id="view-tools"></section>
+      <section class="view" id="view-quiz"></section>
+      <footer class="foot">
+        数术是传统文化中的观察与决策框架，解读因人而异；这里讲的是倾向与方法，不是注定的答案。重大决定请结合现实信息。
+        <br />分享版不保存笔记、进度与卦例，刷新页面即重置——放心学、放心试。
+      </footer>
+    </main>
+
+    <script>
+// workspace/ts-spaces/shu-shu-xue-xi-kong-jian/client/src/shushu.ts
+var ELEMENTS = ["木", "火", "土", "金", "水"];
+var ELEMENT_COLORS = {
+  木: "#4c9a6c",
+  火: "#c0392b",
+  土: "#c9a35c",
+  金: "#7e858f",
+  水: "#4a7fb5"
+};
+function generates(e) {
+  const i = ELEMENTS.indexOf(e);
+  return ELEMENTS[(i + 1) % 5] ?? "木";
+}
+function generatedBy(e) {
+  const i = ELEMENTS.indexOf(e);
+  return ELEMENTS[(i + 4) % 5] ?? "木";
+}
+function controls(e) {
+  const i = ELEMENTS.indexOf(e);
+  return ELEMENTS[(i + 2) % 5] ?? "木";
+}
+function controlledBy(e) {
+  const i = ELEMENTS.indexOf(e);
+  return ELEMENTS[(i + 3) % 5] ?? "木";
+}
+var STEMS = [
+  { name: "甲", element: "木", yinYang: "阳", image: "参天大树、栋梁之材" },
+  { name: "乙", element: "木", yinYang: "阴", image: "花草藤蔓、柔韧依附" },
+  { name: "丙", element: "火", yinYang: "阳", image: "太阳之火、光明普照" },
+  { name: "丁", element: "火", yinYang: "阴", image: "灯烛之火、内敛专注" },
+  { name: "戊", element: "土", yinYang: "阳", image: "高山厚土、稳重承载" },
+  { name: "己", element: "土", yinYang: "阴", image: "田园之土、滋养包容" },
+  { name: "庚", element: "金", yinYang: "阳", image: "刀剑矿石、刚健果决" },
+  { name: "辛", element: "金", yinYang: "阴", image: "珠玉首饰、精致敏锐" },
+  { name: "壬", element: "水", yinYang: "阳", image: "江河大海、奔流不息" },
+  { name: "癸", element: "水", yinYang: "阴", image: "雨露泉水、润物无声" }
+];
+var BRANCHES = [
+  { name: "子", element: "水", yinYang: "阳", zodiac: "鼠", hours: "23–1时", month: "农历十一月", hiddenStems: ["癸"] },
+  { name: "丑", element: "土", yinYang: "阴", zodiac: "牛", hours: "1–3时", month: "农历十二月", hiddenStems: ["己", "癸", "辛"] },
+  { name: "寅", element: "木", yinYang: "阳", zodiac: "虎", hours: "3–5时", month: "农历正月", hiddenStems: ["甲", "丙", "戊"] },
+  { name: "卯", element: "木", yinYang: "阴", zodiac: "兔", hours: "5–7时", month: "农历二月", hiddenStems: ["乙"] },
+  { name: "辰", element: "土", yinYang: "阳", zodiac: "龙", hours: "7–9时", month: "农历三月", hiddenStems: ["戊", "乙", "癸"] },
+  { name: "巳", element: "火", yinYang: "阴", zodiac: "蛇", hours: "9–11时", month: "农历四月", hiddenStems: ["丙", "庚", "戊"] },
+  { name: "午", element: "火", yinYang: "阳", zodiac: "马", hours: "11–13时", month: "农历五月", hiddenStems: ["丁", "己"] },
+  { name: "未", element: "土", yinYang: "阴", zodiac: "羊", hours: "13–15时", month: "农历六月", hiddenStems: ["己", "丁", "乙"] },
+  { name: "申", element: "金", yinYang: "阳", zodiac: "猴", hours: "15–17时", month: "农历七月", hiddenStems: ["庚", "壬", "戊"] },
+  { name: "酉", element: "金", yinYang: "阴", zodiac: "鸡", hours: "17–19时", month: "农历八月", hiddenStems: ["辛"] },
+  { name: "戌", element: "土", yinYang: "阳", zodiac: "狗", hours: "19–21时", month: "农历九月", hiddenStems: ["戊", "辛", "丁"] },
+  { name: "亥", element: "水", yinYang: "阴", zodiac: "猪", hours: "21–23时", month: "农历十月", hiddenStems: ["壬", "甲"] }
+];
+function stemByName(name) {
+  return STEMS.find((s) => s.name === name) ?? STEMS[0];
+}
+function tenGod(dayStemIdx, otherStemIdx) {
+  const day = STEMS[dayStemIdx];
+  const other = STEMS[otherStemIdx];
+  if (!day || !other)
+    return "";
+  const samePolarity = day.yinYang === other.yinYang;
+  if (other.element === day.element)
+    return samePolarity ? "比肩" : "劫财";
+  if (generates(day.element) === other.element)
+    return samePolarity ? "食神" : "伤官";
+  if (controls(day.element) === other.element)
+    return samePolarity ? "偏财" : "正财";
+  if (controls(other.element) === day.element)
+    return samePolarity ? "七杀" : "正官";
+  return samePolarity ? "偏印" : "正印";
+}
+var TEN_GODS = [
+  { name: "比肩", relation: "同我 · 同阴阳", meaning: "自我、兄弟朋友、竞争与独立" },
+  { name: "劫财", relation: "同我 · 异阴阳", meaning: "合作与争夺、人际助力与破耗" },
+  { name: "食神", relation: "我生 · 同阴阳", meaning: "表达、才华、福气与享受" },
+  { name: "伤官", relation: "我生 · 异阴阳", meaning: "才华外露、叛逆、不服管束" },
+  { name: "偏财", relation: "我克 · 同阴阳", meaning: "流动之财、机遇、人缘" },
+  { name: "正财", relation: "我克 · 异阴阳", meaning: "稳定收入、务实、守成" },
+  { name: "七杀", relation: "克我 · 同阴阳", meaning: "压力、权威、魄力与挑战" },
+  { name: "正官", relation: "克我 · 异阴阳", meaning: "规则、名誉、责任与自律" },
+  { name: "偏印", relation: "生我 · 同阴阳", meaning: "偏门学问、直觉、孤高" },
+  { name: "正印", relation: "生我 · 异阴阳", meaning: "学业、庇护、贵人与名声" }
+];
+var TRIGRAMS = [
+  { name: "乾", symbol: "☰", nature: "天", element: "金", lines: [1, 1, 1], family: "父", trait: "刚健、进取、领导" },
+  { name: "兑", symbol: "☱", nature: "泽", element: "金", lines: [1, 1, 0], family: "少女", trait: "喜悦、口舌、交流" },
+  { name: "离", symbol: "☲", nature: "火", element: "火", lines: [1, 0, 1], family: "中女", trait: "光明、依附、文明" },
+  { name: "震", symbol: "☳", nature: "雷", element: "木", lines: [1, 0, 0], family: "长男", trait: "震动、行动、惊起" },
+  { name: "巽", symbol: "☴", nature: "风", element: "木", lines: [0, 1, 1], family: "长女", trait: "渗透、顺从、传播" },
+  { name: "坎", symbol: "☵", nature: "水", element: "水", lines: [0, 1, 0], family: "中男", trait: "险陷、流动、智慧" },
+  { name: "艮", symbol: "☶", nature: "山", element: "土", lines: [0, 0, 1], family: "少男", trait: "静止、阻隔、止步" },
+  { name: "坤", symbol: "☷", nature: "地", element: "土", lines: [0, 0, 0], family: "母", trait: "柔顺、承载、包容" }
+];
+function trigramFromLines(lines) {
+  const found = TRIGRAMS.find((t) => t.lines[0] === lines[0] && t.lines[1] === lines[1] && t.lines[2] === lines[2]);
+  return found ?? TRIGRAMS[0];
+}
+var HEXAGRAMS = [
+  [
+    { name: "乾为天", theme: "刚健进取，自强不息" },
+    { name: "天泽履", theme: "如履薄冰，谨慎前行" },
+    { name: "天火同人", theme: "志同道合，聚合众人" },
+    { name: "天雷无妄", theme: "顺其自然，勿妄为" },
+    { name: "天风姤", theme: "不期而遇，防微杜渐" },
+    { name: "天水讼", theme: "争讼是非，宜和解" },
+    { name: "天山遁", theme: "退避隐遁，以退为进" },
+    { name: "天地否", theme: "闭塞不通，守正待时" }
+  ],
+  [
+    { name: "泽天夬", theme: "果断决断，去除积弊" },
+    { name: "兑为泽", theme: "喜悦和乐，以言交流" },
+    { name: "泽火革", theme: "变革更新，去故取新" },
+    { name: "泽雷随", theme: "随顺时势，择善而从" },
+    { name: "泽风大过", theme: "负担过重，非常之时" },
+    { name: "泽水困", theme: "困顿受阻，守志待援" },
+    { name: "泽山咸", theme: "感应相通，情感交融" },
+    { name: "泽地萃", theme: "聚集荟萃，众人归附" }
+  ],
+  [
+    { name: "火天大有", theme: "丰盛富有，顺天休命" },
+    { name: "火泽睽", theme: "乖离分歧，求同存异" },
+    { name: "离为火", theme: "光明依附，柔顺中正" },
+    { name: "火雷噬嗑", theme: "咬合障碍，明罚敕法" },
+    { name: "火风鼎", theme: "鼎新革故，养贤用人" },
+    { name: "火水未济", theme: "事未完成，谨慎收尾" },
+    { name: "火山旅", theme: "行旅在外，柔顺守正" },
+    { name: "火地晋", theme: "晋升前进，光明上行" }
+  ],
+  [
+    { name: "雷天大壮", theme: "声势壮大，勿恃强妄动" },
+    { name: "雷泽归妹", theme: "婚嫁结合，位不当宜慎" },
+    { name: "雷火丰", theme: "丰盛盛大，盛极当防衰" },
+    { name: "震为雷", theme: "震动惊起，临危不乱" },
+    { name: "雷风恒", theme: "恒久守常，持之以恒" },
+    { name: "雷水解", theme: "解除困局，宽缓释放" },
+    { name: "雷山小过", theme: "小有过越，宜下不宜上" },
+    { name: "雷地豫", theme: "愉悦安乐，顺势而动" }
+  ],
+  [
+    { name: "风天小畜", theme: "小有积蓄，蓄势待发" },
+    { name: "风泽中孚", theme: "诚信感孚，中心诚实" },
+    { name: "风火家人", theme: "齐家治内，各正其位" },
+    { name: "风雷益", theme: "增益受益，损上益下" },
+    { name: "巽为风", theme: "柔顺渗透，申命行事" },
+    { name: "风水涣", theme: "涣散离析，宜聚人心" },
+    { name: "风山渐", theme: "循序渐进，稳步前行" },
+    { name: "风地观", theme: "观察省思，以德示人" }
+  ],
+  [
+    { name: "水天需", theme: "等待时机，饮食宴乐" },
+    { name: "水泽节", theme: "节制有度，适可而止" },
+    { name: "水火既济", theme: "事已成就，防盛极而衰" },
+    { name: "水雷屯", theme: "初生艰难，积蓄力量" },
+    { name: "水风井", theme: "井养不穷，修德利人" },
+    { name: "坎为水", theme: "重险相叠，诚信脱险" },
+    { name: "水山蹇", theme: "行路艰难，宜止宜求助" },
+    { name: "水地比", theme: "亲比辅佐，择主而从" }
+  ],
+  [
+    { name: "山天大畜", theme: "大有积蓄，止健养贤" },
+    { name: "山泽损", theme: "减损自制，损下益上" },
+    { name: "山火贲", theme: "文饰美化，质朴为本" },
+    { name: "山雷颐", theme: "颐养身心，慎言节食" },
+    { name: "山风蛊", theme: "整治积弊，拨乱反正" },
+    { name: "山水蒙", theme: "蒙昧待启，启蒙教育" },
+    { name: "艮为山", theme: "适时而止，静守本分" },
+    { name: "山地剥", theme: "剥落衰退，顺势守静" }
+  ],
+  [
+    { name: "地天泰", theme: "通泰安和，上下交泰" },
+    { name: "地泽临", theme: "临近督导，教思无穷" },
+    { name: "地火明夷", theme: "光明受损，韬光养晦" },
+    { name: "地雷复", theme: "一阳来复，回归正道" },
+    { name: "地风升", theme: "上升进取，积小成高" },
+    { name: "地水师", theme: "兴师动众，纪律严明" },
+    { name: "地山谦", theme: "谦逊受益，卑以自牧" },
+    { name: "坤为地", theme: "厚德载物，柔顺包容" }
+  ]
+];
+function hexagramFromLines(lines) {
+  const lower = trigramFromLines(lines.slice(0, 3));
+  const upper = trigramFromLines(lines.slice(3, 6));
+  const upperIdx = TRIGRAMS.indexOf(upper);
+  const lowerIdx = TRIGRAMS.indexOf(lower);
+  const cell = HEXAGRAMS[upperIdx]?.[lowerIdx] ?? { name: "未知卦", theme: "" };
+  return { name: cell.name, theme: cell.theme, upper, lower };
+}
+var LINE_NAMES = {
+  6: "老阴",
+  7: "少阳",
+  8: "少阴",
+  9: "老阳"
+};
+var LINE_POSITIONS = ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻"];
+var JIEQI = [
+  [1, 6, 1],
+  [2, 4, 2],
+  [3, 6, 3],
+  [4, 5, 4],
+  [5, 6, 5],
+  [6, 6, 6],
+  [7, 7, 7],
+  [8, 8, 8],
+  [9, 8, 9],
+  [10, 8, 10],
+  [11, 7, 11],
+  [12, 7, 0]
+];
+var DAY_ANCHOR = Date.UTC(1949, 9, 1);
+function computeBaZi(year, month, day, hour) {
+  const notes = [];
+  let pillarYear = year;
+  if (month < 2 || month === 2 && day < 4)
+    pillarYear = year - 1;
+  const yearStemIdx = ((pillarYear - 4) % 10 + 10) % 10;
+  const yearBranchIdx = ((pillarYear - 4) % 12 + 12) % 12;
+  let monthBranchIdx = 0;
+  for (const [m, d, b] of JIEQI) {
+    if (month > m || month === m && day >= d)
+      monthBranchIdx = b;
+  }
+  const monthOffset = (monthBranchIdx - 2 + 12) % 12;
+  const monthStemIdx = (yearStemIdx % 5 * 2 + 2 + monthOffset) % 10;
+  let dayDate = Date.UTC(year, month - 1, day);
+  if (hour >= 23) {
+    dayDate += 24 * 60 * 60 * 1000;
+    notes.push("出生于23时后，按子时换日法以次日为日柱（另有不换日的流派）。");
+  }
+  const dayIndex = (Math.round((dayDate - DAY_ANCHOR) / 86400000) % 60 + 60) % 60;
+  const dayStemIdx = dayIndex % 10;
+  const dayBranchIdx = dayIndex % 12;
+  const hourBranchIdx = Math.floor((hour + 1) % 24 / 2);
+  const hourStemIdx = (dayStemIdx % 5 * 2 + hourBranchIdx) % 10;
+  const raw = [
+    ["年柱", yearStemIdx, yearBranchIdx],
+    ["月柱", monthStemIdx, monthBranchIdx],
+    ["日柱", dayStemIdx, dayBranchIdx],
+    ["时柱", hourStemIdx, hourBranchIdx]
+  ];
+  const elementCounts = {
+    木: 0,
+    火: 0,
+    土: 0,
+    金: 0,
+    水: 0
+  };
+  const pillars = raw.map(([label, sIdx, bIdx]) => {
+    const stem = STEMS[sIdx];
+    const branch = BRANCHES[bIdx];
+    elementCounts[stem.element] += 1;
+    elementCounts[branch.element] += 1;
+    return {
+      label,
+      stemIdx: sIdx,
+      branchIdx: bIdx,
+      stem,
+      branch,
+      stemGod: label === "日柱" ? "日主" : tenGod(dayStemIdx, sIdx),
+      hidden: branch.hiddenStems.map((hs) => {
+        const hIdx = STEMS.findIndex((s) => s.name === hs);
+        return { stem: stemByName(hs), god: tenGod(dayStemIdx, hIdx) };
+      })
+    };
+  });
+  notes.push("年柱以立春为界、月柱按节气定界，此处节气用约日（立春约2月4日等）；出生在节气交界前后一两天内，需查万年历的精确交节时刻。真太阳时校正亦未计入。");
+  return { pillars, dayMaster: STEMS[dayStemIdx], elementCounts, notes };
+}
+var PALACES = [
+  { name: "命宫", governs: "性格、格局、人生主轴", detail: "全盘核心，看先天性格、才能与人生走向的主轴，与三方四正合看。" },
+  { name: "兄弟宫", governs: "兄弟姐妹、平辈、合伙", detail: "看手足缘分、平辈关系，以及现金流与合伙状态（亦为财帛之田宅）。" },
+  { name: "夫妻宫", governs: "婚姻、感情、配偶", detail: "看感情模式、配偶特质与婚姻状态，与福德宫互为表里。" },
+  { name: "子女宫", governs: "子女、晚辈、桃花、合伙下属", detail: "看子女缘分与亲子关系，也看桃花与对晚辈、下属的态度。" },
+  { name: "财帛宫", governs: "赚钱方式、理财观", detail: "看求财方式与理财能力，是命宫三方之一，须与官禄、迁移合看。" },
+  { name: "疾厄宫", governs: "健康、体质、情绪", detail: "看先天体质与易患部位，也反映情绪与压力的出口。" },
+  { name: "迁移宫", governs: "外出、环境、际遇", detail: "命宫的对宫，看在外发展、环境变动与给人的第一印象。" },
+  { name: "交友宫", governs: "朋友、下属、人脉", detail: "又称仆役宫，看朋友圈层、下属助力与人际往来。" },
+  { name: "官禄宫", governs: "事业、工作、成就", detail: "又称事业宫，看职业倾向与工作状态，是命宫三方之一。" },
+  { name: "田宅宫", governs: "房产、家庭、积蓄", detail: "看不动产、居住环境与家庭氛围，亦为财库所在。" },
+  { name: "福德宫", governs: "精神享受、福分、兴趣", detail: "看精神世界、享受福分与潜意识，是夫妻宫的对宫。" },
+  { name: "父母宫", governs: "父母、长辈、文书、相貌", detail: "看与父母长辈的缘分、文书考试与外在形象气质。" }
+];
+function ziweiLayout(lunarMonth, hourBranchIdx) {
+  const monthPalace = (2 + (lunarMonth - 1)) % 12;
+  const mingBranchIdx = (monthPalace - hourBranchIdx + 24) % 12;
+  const shenBranchIdx = (monthPalace + hourBranchIdx) % 12;
+  const palaceByBranch = {};
+  PALACES.forEach((palace, i) => {
+    const branchIdx = (mingBranchIdx - i + 24) % 12;
+    palaceByBranch[branchIdx] = palace;
+  });
+  return { mingBranchIdx, shenBranchIdx, palaceByBranch };
+}
+var MAIN_STARS = [
+  { name: "紫微", element: "阴土", trait: "帝星，主尊贵、领导与格局，喜百官朝拱" },
+  { name: "天机", element: "阴木", trait: "谋星，主智慧、机变与策划，善动脑" },
+  { name: "太阳", element: "阳火", trait: "官禄主，主光明、名誉与付出，昼生人得力" },
+  { name: "武曲", element: "阴金", trait: "财星，主刚毅、执行与财务，果决务实" },
+  { name: "天同", element: "阳水", trait: "福星，主温和、享受与人缘，性情随和" },
+  { name: "廉贞", element: "阴火", trait: "囚星，主才艺、桃花与原则，亦主官非" },
+  { name: "天府", element: "阳土", trait: "库星，主稳重、包容与积蓄，南斗主星" },
+  { name: "太阴", element: "阴水", trait: "富星，主细腻、田宅与母性，夜生人得力" },
+  { name: "贪狼", element: "阳木", trait: "桃花星，主欲望、多才与交际，善应酬" },
+  { name: "巨门", element: "阴水", trait: "暗星，主口舌、是非与钻研，善辩论" },
+  { name: "天相", element: "阳水", trait: "印星，主辅佐、形象与协调，忠厚可靠" },
+  { name: "天梁", element: "阳土", trait: "荫星，主庇荫、医药与清高，逢凶化吉" },
+  { name: "七杀", element: "阴金", trait: "将星，主肃杀、开创与变动，独立果敢" },
+  { name: "破军", element: "阴水", trait: "耗星，主破旧立新、变动与开创，不破不立" }
+];
+var SIHUA = {
+  甲: { lu: "廉贞", quan: "破军", ke: "武曲", ji: "太阳" },
+  乙: { lu: "天机", quan: "天梁", ke: "紫微", ji: "太阴" },
+  丙: { lu: "天同", quan: "天机", ke: "文昌", ji: "廉贞" },
+  丁: { lu: "太阴", quan: "天同", ke: "天机", ji: "巨门" },
+  戊: { lu: "贪狼", quan: "太阴", ke: "右弼", ji: "天机" },
+  己: { lu: "武曲", quan: "贪狼", ke: "天梁", ji: "文曲" },
+  庚: { lu: "太阳", quan: "武曲", ke: "太阴", ji: "天同（或天相）" },
+  辛: { lu: "巨门", quan: "太阳", ke: "文曲", ji: "文昌" },
+  壬: { lu: "天梁", quan: "紫微", ke: "左辅", ji: "武曲" },
+  癸: { lu: "破军", quan: "巨门", ke: "太阴", ji: "贪狼" }
+};
+
+// workspace/ts-spaces/shu-shu-xue-xi-kong-jian/client/src/content.ts
+var TRACKS = [
+  {
+    id: "foundation",
+    name: "地基",
+    glyph: "☯",
+    tagline: "阴阳 · 五行 · 干支",
+    question: "三门共用的语言",
+    color: "#c9a35c"
+  },
+  {
+    id: "bazi",
+    name: "四柱八字",
+    glyph: "柱",
+    tagline: "以出生时刻立命",
+    question: "看一个人：性情、格局与人生阶段",
+    color: "#4c9a6c"
+  },
+  {
+    id: "liuyao",
+    name: "六爻",
+    glyph: "☰",
+    tagline: "一事一占，起卦断事",
+    question: "看一件事：成败、走向与应期",
+    color: "#c0392b"
+  },
+  {
+    id: "ziwei",
+    name: "紫微斗数",
+    glyph: "紫",
+    tagline: "十二宫的人生地图",
+    question: "看一个人：各人生领域的格局",
+    color: "#7d6bb5"
+  }
+];
+var LESSONS = [
+  {
+    id: "found-yinyang-wuxing",
+    track: "foundation",
+    title: "阴阳与五行",
+    subtitle: "一切数术的底层操作系统",
+    minutes: 6,
+    sections: [
+      {
+        heading: "阴阳：不是对立，而是消长",
+        body: `阴阳最初指日光的向背：向日为阳，背日为阴。后来它成为描述一切事物两面性的框架——动与静、刚与柔、显与隐、进与退。关键在于：阴阳不是非黑即白的对立，而是互根互藏、此消彼长。太极图里黑中有白点、白中有黑点，说的就是这个道理。
+
+在数术里，阴阳落实为具体的分类：天干分阴阳（甲丙戊庚壬为阳，乙丁己辛癸为阴），地支分阴阳，爻分阴阳（阳爻⚊、阴爻⚋），星曜也分阴阳。判断一个字、一个爻的性情，先看它属阴还是属阳。`
+      },
+      {
+        heading: "五行：五种状态，不是五种物质",
+        body: "木、火、土、金、水不是五种具体的物质，而是五种运动状态：木主生发条达，火主炎上明亮，土主承载化育，金主肃杀收敛，水主润下流动。古人把世间万物按这五种状态归类——季节、方位、颜色、脏腑、性情，都能纳入五行。",
+        points: [
+          "木：春、东方、青色、肝、仁——生发",
+          "火：夏、南方、赤色、心、礼——炎上",
+          "土：长夏、中央、黄色、脾、信——承载",
+          "金：秋、西方、白色、肺、义——收敛",
+          "水：冬、北方、黑色、肾、智——润下"
+        ]
+      },
+      {
+        heading: "生克：关系比属性更重要",
+        body: `五行之间有两组关系。相生：木生火、火生土、土生金、金生水、水生木，像母子相养。相克：木克土、土克水、水克火、火克金、金克木，像彼此制约。
+
+数术断事，本质上看的就是生克关系：谁生谁、谁克谁、谁的力量占上风。生不全是好（生得太过会淹没），克不全是坏（克得恰当是成器，如金克木成栋梁）。记住这张关系网，后面三门课全是在它里面打转。去「练功房」的五行工具里点一点，把生克背熟。`
+      }
+    ],
+    practice: "在练功房的五行生克工具里，依次点选五行，说出每个的「生我、我生、克我、我克」。"
+  },
+  {
+    id: "found-ganzhi",
+    track: "foundation",
+    title: "天干地支",
+    subtitle: "十天干、十二地支与六十甲子",
+    minutes: 7,
+    sections: [
+      {
+        heading: "十天干：五行的阴阳两面",
+        body: `天干共十个：甲乙丙丁戊己庚辛壬癸。两两一组对应五行——甲乙木、丙丁火、戊己土、庚辛金、壬癸水；每组前者为阳、后者为阴。阳干像大树、太阳、高山，气势外放；阴干像花草、灯烛、田土，细腻内敛。
+
+天干在八字里代表显露在外的气，在六爻纳甲里给爻定五行，在紫微里决定四化飞星——是三门共同的字母表。`
+      },
+      {
+        heading: "十二地支：时间与空间的坐标",
+        body: `地支共十二个：子丑寅卯辰巳午未申酉戌亥。它同时标定三套坐标：月份（寅为正月，顺数到丑为十二月）、时辰（子时23–1点，每支两小时）、方位（子北、午南、卯东、酉西）。生肖也是地支的别名：子鼠、丑牛、寅虎……
+
+地支各有五行：寅卯木、巳午火、申酉金、亥子水、辰戌丑未土。注意四季末的辰、戌、丑、未都是土，称为「四库」。地支内部还藏着天干，叫「藏干」：比如寅中藏甲、丙、戊。藏干是八字看地支力量的关键。`,
+        points: [
+          "寅卯辰：春（木旺）",
+          "巳午未：夏（火旺）",
+          "申酉戌：秋（金旺）",
+          "亥子丑：冬（水旺）"
+        ]
+      },
+      {
+        heading: "六十甲子：干支的循环",
+        body: `天干与地支按顺序两两相配：甲子、乙丑、丙寅……因为10和12的最小公倍数是60，所以配满六十组才回到甲子，称为「六十甲子」或「花甲子」。阳干只配阳支、阴干只配阴支，所以只有六十组而不是一百二十组。
+
+年月日时都可以用干支纪：今年是丙午年、这个月是某干支月、今天是某干支日、现在是某干支时。八字的「四柱」就是把出生的年、月、日、时各用一组干支记下来。`
+      }
+    ],
+    practice: "在练功房的干支速查里点开每个地支，看看它的藏干、时辰与月份。"
+  },
+  {
+    id: "found-wangshuai",
+    track: "foundation",
+    title: "旺衰与生克制化",
+    subtitle: "为什么同一个字，力量天差地别",
+    minutes: 6,
+    sections: [
+      {
+        heading: "得令：季节决定力量",
+        body: `五行在不同季节力量不同：木旺于春、火旺于夏、金旺于秋、水旺于冬、土旺于四季末。八字以月支为「月令」，是全盘力量的总开关——日主生在哪个月，先决定它得令还是失令。六爻里月建（占卜当月的地支）同样决定爻的旺衰。
+
+传统有「旺、相、休、囚、死」五种状态：当令者旺，生我者相，我生者休，克我者囚，我克者死。比如春天木旺：火（木生）相，水（生木）休，金（克木）囚，土（木克）死。`
+      },
+      {
+        heading: "制化：克与生的平衡艺术",
+        body: `「制」是克制过旺之气，「化」是把克转化为生。比如金太旺克木，若有水通关：金生水、水生木，克就变成了生，这叫「通关」。反过来，弱者怕克、旺者喜克——判断吉凶从不看单个生克，而看整体是否平衡。
+
+这也是数术最容易被误解的地方：它不是「克就是坏、生就是好」的标签游戏，而是一套讲平衡与流通的系统。八字讲「中和」，六爻讲「用神旺衰」，紫微讲「格局与四化」，底层都是这件事。`
+      },
+      {
+        heading: "冲合刑害：地支之间的关系",
+        body: `地支之间除了生克，还有专门的关系：六合（子丑合、寅亥合等）主亲和牵绊；六冲（子午冲、卯酉冲等）主冲突变动；三合局（申子辰合水局等）能汇聚成一股五行力量；刑与害则主暗地里的摩擦。
+
+初学阶段先记住六冲与六合即可，它们在八字看婚姻、六爻看动爻时都会反复出现。`,
+        points: [
+          "六冲：子午、丑未、寅申、卯酉、辰戌、巳亥",
+          "六合：子丑、寅亥、卯戌、辰酉、巳申、午未",
+          "三合：申子辰水、亥卯未木、寅午戌火、巳酉丑金"
+        ]
+      }
+    ],
+    practice: "想一想：春天出生的金（克木者）为什么「囚」？用生克关系自己推一遍旺相休囚死。"
+  },
+  {
+    id: "bazi-sizhu",
+    track: "bazi",
+    title: "四柱如何排",
+    subtitle: "年、月、日、时，八个字立命",
+    minutes: 8,
+    sections: [
+      {
+        heading: "四柱八字是什么",
+        body: `把出生时刻的年、月、日、时各用一组干支表示，就是四柱、八字：年柱、月柱、日柱、时柱。日柱的天干称为「日主」或「日元」，代表命主本人；其余七个字围绕日主展开生克关系，构成分析的基本盘面。
+
+四柱各有所主：年柱看祖上与早年，月柱看父母与青年（也是力量总开关月令所在），日柱看自己与配偶（日支为配偶宫），时柱看子女与晚年。`
+      },
+      {
+        heading: "排柱的三个关键界限",
+        body: `年柱以立春为界，不以正月初一为界——立春前出生，年柱仍属上一年。月柱以节气为界：立春后为寅月、惊蛰后为卯月……每个月以「节」开始，不按农历初一。日柱按干支纪日连续循环，时柱由日干推定（五鼠遁）。
+
+所以排八字第一步是查万年历确认节气交界时刻；出生在交界前后的人，年柱月柱可能差一位。练功房的八字排盘用节气约日计算，交界附近请以万年历为准。`,
+        points: [
+          "五虎遁定月干：甲己之年丙作首，乙庚之岁戊为头，丙辛必定寻庚起，丁壬壬位顺行流，戊癸之年何方发，甲寅之上好追求",
+          "五鼠遁定时干：甲己还加甲，乙庚丙作初，丙辛从戊起，丁壬庚子居，戊癸何方发，壬子是真途"
+        ]
+      },
+      {
+        heading: "先看日主与月令",
+        body: `拿到一个八字，先做两件事：一看日主是什么五行、阴阳如何；二看月令（月支）对日主是生、是克、是同类。这决定了日主的大致强弱——得令、得地（地支有根）、得势（同类多）则强，反之则弱。
+
+强弱判断是八字的地基：身强喜克泄耗，身弱喜生扶。后面讲的用神、格局、大运，都建立在这个判断之上。`
+      }
+    ],
+    practice: "去练功房用你的出生日期排一次盘（只在当场计算，不会保存），找出日主与月令的关系。"
+  },
+  {
+    id: "bazi-shishen",
+    track: "bazi",
+    title: "日主与十神",
+    subtitle: "用生克关系给每个字命名",
+    minutes: 8,
+    sections: [
+      {
+        heading: "十神：以日主为中心的坐标系",
+        body: `十神是把其他天干（及地支藏干）按与日主的生克关系和阴阳异同，归纳成的十种角色：同我者为比肩、劫财；我生者为食神、伤官；我克者为正财、偏财；克我者为正官、七杀；生我者为正印、偏印。
+
+比如日主是甲木：见乙木是劫财（同我异阴阳），见丙火是食神（我生同阴阳），见戊土是偏财（我克同阴阳），见庚金是七杀（克我同阴阳），见壬水是偏印（生我同阴阳）。`
+      },
+      {
+        heading: "十神各表一类人事",
+        body: `十神把五行关系翻译成人事语言：正官是规则、名誉与上司，七杀是压力、权威与挑战；正印是学业、庇护与贵人，偏印是偏门学问与直觉；正财是稳定收入与务实，偏财是流动之财与机遇；食神是表达与福气，伤官是才华与叛逆；比肩劫财是自我、朋友与竞争。
+
+传统上还有六亲对应（如男命以财为妻、官杀为子女，女命以官杀为夫、印为母等），现代学习更建议先把它当作性情与行事风格的坐标系来理解。`
+      },
+      {
+        heading: "看十神的顺序",
+        body: `看一个八字，先看月令藏干透出什么十神——这往往决定格局；再看十神的组合：官印相生、食神制杀、伤官配印、财官双美……组合比单星重要。最后看十神是否得力、有无制化。
+
+切忌见一个伤官就断「克夫」、见七杀就断「凶」——十神无绝对吉凶，看的是它在盘中是喜是忌、是旺是衰、有没有被制化得当。`
+      }
+    ],
+    practice: "在练功房排盘结果里，逐个读出每个天干与藏干的十神，并对照十神表说出含义。"
+  },
+  {
+    id: "bazi-geju-dayun",
+    track: "bazi",
+    title: "格局、用神与大运流年",
+    subtitle: "从静态盘面到动态人生",
+    minutes: 8,
+    sections: [
+      {
+        heading: "格局：盘面的主导结构",
+        body: `格局是八字的整体结构类型，多以月令所藏之神透干者取格：正官格、七杀格、正印格、食神格、财格等。格局决定命局的主线——是走仕途名誉（官印）、还是走才华变现（食伤生财）、还是走开创担当（杀印相生）。
+
+初学不必急着套格局名称，先学会看「盘中哪股力量最成气候、它们之间是相生流通还是交战冲突」，格局感自然就有了。`
+      },
+      {
+        heading: "用神：平衡盘面的关键一字",
+        body: `用神是命局最需要的那个五行或十神——身强者用克泄耗来疏导，身弱者用生扶来补益；寒局喜火调候，燥局喜水润局。用神得力的人生阶段往往顺遂，忌神当令时则多波折。
+
+取用神的方法流派众多（扶抑、调候、通关、病药……），初学者先掌握扶抑一条：判强弱，强则抑、弱则扶。再慢慢理解调候（冬生喜火、夏生喜水）的重要性。`
+      },
+      {
+        heading: "大运与流年：时间的展开",
+        body: `八字是出生一刻的静态结构，大运与流年让它动起来。大运每十年一换，由月柱顺排或逆排（阳年男、阴年女顺排，反之逆排），起运年龄由出生日到下一个节气的天数折算。流年则是一年一换的干支。
+
+看运的方法：大运干支与原局、用神发生什么生克冲合。原局是「命」，运是「时」——同一命局，行运不同，人生际遇可以截然不同。这也是八字不讲宿命、讲时机的地方。`
+      }
+    ],
+    practice: "排一次自己的盘，试着判断日主强弱，并说出你认为的用神五行及理由，记在心里。"
+  },
+  {
+    id: "liuyao-qigua",
+    track: "liuyao",
+    title: "起卦：铜钱法",
+    subtitle: "一事一占，三枚铜钱摇六次",
+    minutes: 7,
+    sections: [
+      {
+        heading: "六爻看什么",
+        body: `六爻（又称纳甲筮法、火珠林）源于《易经》卦象，专断具体事项：合同能否签、出行顺不顺、失物在哪、考试过不过。它不需要出生信息，针对问题起一卦，用本卦、变卦、动爻与六亲生克判断走向。
+
+起卦前先把问题想清楚：一事一占，问题越具体，卦象越有针对性。含糊的「我未来如何」不如「这份工作下个月能定下来吗」。`
+      },
+      {
+        heading: "铜钱法的规则",
+        body: `取三枚相同铜钱（或硬币），合掌摇动后掷出，记录正反面。约定一面为「字」、一面为「背」。三背为老阳（记○，动爻），三字为老阴（记×，动爻），两背一字为少阴（记⚋，静），两字一背为少阳（记⚊，静）。
+
+共摇六次，自下而上记录：第一次为初爻，第六次为上爻。六爻排成上下两个三爻卦（下卦为内、上卦为外），合为六十四卦之一，即「本卦」。老阴老阳是动爻，动则变：老阳变阴、老阴变阳，变出的卦叫「变卦」，表示事情的发展趋势。`,
+        points: [
+          "三背 → 老阳 ○（动）",
+          "两字一背 → 少阳 ⚊（静）",
+          "两背一字 → 少阴 ⚋（静）",
+          "三字 → 老阴 ×（动）"
+        ]
+      },
+      {
+        heading: "为什么动爻重要",
+        body: `静卦看本卦整体，动爻是事情变化的机关：动爻生克用神、动爻化出什么（化进、化退、化空、化墓），往往是断卦的焦点。无动爻的静卦，事情多按现状发展；动爻太多，则局面多变。
+
+先去练功房摇一卦，熟悉记录与本卦、变卦的对应，再回来学装卦。`
+      }
+    ],
+    practice: "在练功房用铜钱法为一件具体小事起一卦，写下你的问题和判断。"
+  },
+  {
+    id: "liuyao-zhuanggua",
+    track: "liuyao",
+    title: "装卦：纳甲、六亲与世应",
+    subtitle: "给每一爻安上干支与角色",
+    minutes: 9,
+    sections: [
+      {
+        heading: "纳甲：给爻配干支五行",
+        body: `装卦第一步是纳甲：按固定规则给每爻配上天干地支，从而定五行。口诀是「乾金甲子外壬午，坎水戊寅外戊申，艮土丙辰外丙戌，震木庚子外庚午，巽木辛丑外辛未，离火己卯外己酉，坤土乙未外癸丑，兑金丁巳外丁亥」。
+
+比如乾卦六爻自下而上：甲子、甲寅、甲辰、壬午、壬申、壬戌。地支定了，爻的五行就定了，生克关系才能展开。`
+      },
+      {
+        heading: "六亲：以卦宫五行为我",
+        body: `每个卦归属八宫之一（如乾宫、坎宫），卦宫五行定下后，按生克给每爻安六亲：生我者父母、我生者子孙、克我者官鬼、我克者妻财、同我者兄弟。
+
+六亲是人事的代号：父母主文书、长辈、房屋；子孙主福气、医药、解忧（克官鬼）；官鬼主事业、官非、疾病、丈夫；妻财主钱财、妻子、货物；兄弟主朋友、竞争、破财。占什么事，就看对应的六亲爻——这叫「取用神」。`
+      },
+      {
+        heading: "世应：我与对方的位置",
+        body: `每卦有一爻为「世爻」，代表占卜者自己；与世爻相隔三位的爻为「应爻」，代表对方或所占之事的对立面。世应生克合冲，反映我与事情、我与对方的关系：应生世多得助力，世克应多能掌控，世应相冲多有冲突。
+
+世爻位置由卦在八宫中的次序决定：本宫卦世在上爻，一世卦世在初爻，依次上移，游魂卦世在四爻，归魂卦世在三爻。初学先理解概念，装卦细节可借助工具与口诀慢慢熟练。`
+      }
+    ],
+    practice: "把你刚起的卦找出来，查出它的卦宫五行，再试着给六爻逐一安六亲。"
+  },
+  {
+    id: "liuyao-duangua",
+    track: "liuyao",
+    title: "断卦思路：用神、旺衰与应期",
+    subtitle: "从卦象到判断的基本功",
+    minutes: 9,
+    sections: [
+      {
+        heading: "第一步：取用神",
+        body: `断卦先定用神——与所占之事对应的六亲爻。占求财看妻财爻，占事业官运看官鬼爻，占考试文书看父母爻，占疾病看官鬼（病）与子孙（医药），占出行看世爻与子孙。
+
+用神不上卦（卦中没有该六亲）时，要去本宫卦里找「伏神」，看它被飞神生克压制的情况。用神是全卦的焦点，其余爻都围绕它论生克。`
+      },
+      {
+        heading: "第二步：看旺衰与生克",
+        body: `用神的旺衰由月建与日辰决定：得月生日生、临月建日辰者旺；被月破、日克、入墓、旬空者衰。动爻对用神的生克是事件层面的作用：原神（生用神者）动而生之则吉，忌神（克用神者）动而克之则凶，仇神（生忌神者）暗中助忌。
+
+还要看用神与世爻的关系：用神生世、世持用神，多为事与愿合；用神克世、世爻空破，则多费力难成。断卦就是把这些力量关系理清，再落到具体人事上。`
+      },
+      {
+        heading: "第三步：应期与复盘",
+        body: `应期是事情发生或应验的时间，多取用神逢值、逢合、冲空填实之日月。初学不必强求应期精准，更重要的是复盘：把每次占卜的问题、卦象、判断与最终结果记录下来，过后对照——这是六爻进步最快的方法。
+
+也提醒一句：六爻是传统文化中的决策参考框架，解读因人而异。重大决定请结合现实信息，不要把卦象当作注定的答案。`
+      }
+    ],
+    practice: "为你刚起的卦补记：你的用神取哪一爻？它旺还是衰？过段时间回来对照结果。"
+  },
+  {
+    id: "ziwei-shiergong",
+    track: "ziwei",
+    title: "十二宫与命身宫",
+    subtitle: "一张人生地图的坐标系",
+    minutes: 8,
+    sections: [
+      {
+        heading: "紫微斗数是什么",
+        body: `紫微斗数以出生年月日时排盘，把星曜安布到十二个宫位中，像一张人生地图：命宫看性格格局，财帛宫看求财方式，官禄宫看事业，夫妻宫看感情……每个领域都有专属的宫位与星曜组合。
+
+它与八字同看一个人，但视角不同：八字是五行生克的动态平衡，紫微是星曜宫位的结构格局。相传为宋初陈抟（希夷）所创，成熟于明代《紫微斗数全书》。`
+      },
+      {
+        heading: "安命宫与身宫",
+        body: `排盘第一步是安命身宫：以寅宫起正月，顺数至出生农历月；再以该宫起子时，逆数至出生时辰为命宫，顺数至出生时辰为身宫。命宫是先天格局的核心，身宫主后天努力的方向——身宫落在哪一宫，人生重心就偏向哪个领域。
+
+命宫定下后，十二宫自命宫起逆时针排布：命宫、兄弟、夫妻、子女、财帛、疾厄、迁移、交友、官禄、田宅、福德、父母。去练功房输入农历月与时辰，亲手定一次命身宫。`
+      },
+      {
+        heading: "三方四正：不能只看一宫",
+        body: `看任何一宫，都要连同它的三方四正一起看：本宫、对宫、以及三合方位的两个宫位。比如命宫的三方四正是迁移宫（对宫）、财帛宫与官禄宫（财官二宫）——性格、际遇、财富、事业四者联动，这正是「命财官迁」的经典结构。
+
+紫微的宫位之间有体用之分：命宫为体，迁移为用；夫妻为体，福德为用。理解了宫位联动，才算入门。`
+      }
+    ],
+    practice: "在练功房用你的农历生日月份与出生时辰定命身宫，点开每个宫位读它的主事。"
+  },
+  {
+    id: "ziwei-zhuxing",
+    track: "ziwei",
+    title: "十四主星",
+    subtitle: "命盘里的主要角色",
+    minutes: 9,
+    sections: [
+      {
+        heading: "北斗与南斗：十四颗主星",
+        body: `紫微斗数有十四颗主星，分属北斗、南斗、中天三系。北斗：紫微、天机、太阳、武曲、天同、廉贞；南斗：天府、太阴、贪狼、巨门、天相、天梁、七杀；中天：破军。每颗星有五行属性与基本性情，落入不同宫位、与不同星曜同宫，含义随之变化。
+
+安星的关键是紫微星的位置：由五行局（命宫干支纳音定局，如水二局、火六局）与出生农历日推算，紫微定了，其余主星按固定间隔依次安布。所以紫微排盘比八字更依赖历法工具，手工排盘是很好的基本功练习。`
+      },
+      {
+        heading: "星曜组合比单星重要",
+        body: `主星常两两同宫，形成经典组合：紫微天府（帝库同宫，格局稳重）、武曲贪狼（财欲交织，晚发之格）、廉贞七杀（刚烈果决）、天机太阴（机月同梁，适合幕僚策划）、太阳太阴（日月并明）……
+
+看星先看性情：杀破狼（七杀、破军、贪狼）主变动开创，机月同梁（天机、太阴、天同、天梁）主稳定服务，紫府武相主领导管理。先有大方向，再细看庙旺落陷与四化。`
+      },
+      {
+        heading: "庙旺利陷：星曜的状态",
+        body: "同一颗星落在不同地支宫位，力量状态不同，称庙、旺、得地、利、平、不得地、落陷。太阳在午宫如日中天为庙，在子宫为落陷；太阴反之。状态好则星性正向发挥，落陷则容易显露负面一面，但也要结合四化与同宫星曜综合判断，不能一概而论。"
+      }
+    ],
+    practice: "在练功房浏览十四主星，挑三颗说出它们的五行与性情，并想想落入命宫的人大概什么样。"
+  },
+  {
+    id: "ziwei-sihua",
+    track: "ziwei",
+    title: "四化与流派",
+    subtitle: "让命盘动起来的飞星",
+    minutes: 8,
+    sections: [
+      {
+        heading: "四化：禄、权、科、忌",
+        body: `四化是紫微斗数的灵魂：由出生年干决定哪四颗星分别化禄、化权、化科、化忌。化禄主缘分、财富与顺遂；化权主权力、掌控与争取；化科主名声、贵人与文采；化忌主执着、亏欠与课题——化忌不是纯凶，它指出人生最放不下、最需要修行的地方。
+
+比如甲年生人：廉贞化禄、破军化权、武曲化科、太阳化忌。四化落入哪一宫，就把能量带到哪个领域。练功房里有完整的生年四化表。`
+      },
+      {
+        heading: "三合派与飞星派",
+        body: `紫微斗数主要有两大流派取向：三合派重星曜组合、格局与三方四正，以《紫微斗数全书》为源；飞星派（四化飞星）重宫干四化飞入他宫的因果关系，讲究「飞宫」与自化。两者并非对立，现代学习者多兼采：先以三合看格局性情，再以飞星看事件因果。
+
+大限（十年一换的运限宫）与流年同样以四化叠加判断：本命四化、大限四化、流年四化层层相叠，吉凶应期由此而出。`
+      },
+      {
+        heading: "学习建议",
+        body: `紫微信息量三门最大：十二宫、十四主星、辅星杂曜、四化、大限流年。建议顺序：先熟十二宫与安命身宫，再认十四主星性情与组合，然后学生年四化，最后才碰大限流年与飞星。
+
+和八字一样，紫微看的是倾向与格局，不是宿命判决。星盘是地图，走路的人还是自己。`
+      }
+    ],
+    practice: "查你出生年干的四化（练功房四化表），说出化禄与化忌分别落在哪颗星上。"
+  }
+];
+var QUIZ = [
+  {
+    id: "q1",
+    track: "foundation",
+    question: "五行相生的顺序是？",
+    options: ["木→火→土→金→水", "木→土→水→火→金", "金→木→水→火→土", "水→火→金→木→土"],
+    answer: 0,
+    explanation: "相生：木生火、火生土、土生金、金生水、水生木。第二项是相克顺序。"
+  },
+  {
+    id: "q2",
+    track: "foundation",
+    question: "天干中属阴木的是？",
+    options: ["甲", "乙", "丙", "癸"],
+    answer: 1,
+    explanation: "甲乙木，甲为阳木（大树），乙为阴木（花草）。"
+  },
+  {
+    id: "q3",
+    track: "foundation",
+    question: "地支「寅」对应的时辰与月份是？",
+    options: ["23–1时，农历十一月", "3–5时，农历正月", "5–7时，农历二月", "9–11时，农历四月"],
+    answer: 1,
+    explanation: "寅为正月、3–5时，生肖属虎，五行属木。"
+  },
+  {
+    id: "q4",
+    track: "foundation",
+    question: "春天木旺时，金处于什么状态？",
+    options: ["旺", "相", "休", "囚"],
+    answer: 3,
+    explanation: "当令者旺，生我者相，我生者休，克我者囚，我克者死。金克木，春木当令，金为囚。"
+  },
+  {
+    id: "q5",
+    track: "foundation",
+    question: "下列哪一组是六冲？",
+    options: ["子丑", "寅亥", "子午", "卯戌"],
+    answer: 2,
+    explanation: "六冲：子午、丑未、寅申、卯酉、辰戌、巳亥。其余三组是六合。"
+  },
+  {
+    id: "q6",
+    track: "bazi",
+    question: "八字年柱以什么为界划分年份？",
+    options: ["正月初一", "立春", "冬至", "元旦"],
+    answer: 1,
+    explanation: "年柱以立春为界，月柱以节气为界，都不按农历初一或公历元旦。"
+  },
+  {
+    id: "q7",
+    track: "bazi",
+    question: "「日主」指的是？",
+    options: ["年柱天干", "月柱天干", "日柱天干", "时柱天干"],
+    answer: 2,
+    explanation: "日柱天干代表命主本人，称日主（日元），十神皆以它为中心论生克。"
+  },
+  {
+    id: "q8",
+    track: "bazi",
+    question: "日主甲木，见到庚金是什么十神？",
+    options: ["正官", "七杀", "偏财", "偏印"],
+    answer: 1,
+    explanation: "金克木，克我者为官杀；甲与庚同为阳干，同阴阳为七杀。"
+  },
+  {
+    id: "q9",
+    track: "bazi",
+    question: "月令在八字中的作用是？",
+    options: ["看子女", "全盘力量的总开关，定日主得令与否", "看祖上", "决定时柱"],
+    answer: 1,
+    explanation: "月支为月令，决定五行当令状态，是判断日主强弱的首要依据。"
+  },
+  {
+    id: "q10",
+    track: "bazi",
+    question: "关于大运，下列说法正确的是？",
+    options: ["一年一换", "由年柱排出", "十年一换，由月柱顺排或逆排", "与节气无关"],
+    answer: 2,
+    explanation: "大运十年一步，由月柱顺逆排出，起运年龄按出生到节气的天数折算。"
+  },
+  {
+    id: "q11",
+    track: "liuyao",
+    question: "铜钱法摇出「两字一背」记为什么爻？",
+    options: ["老阳（动）", "少阳（静）", "少阴（静）", "老阴（动）"],
+    answer: 1,
+    explanation: "三背老阳、两字一背少阳、两背一字少阴、三字老阴。老阴老阳为动爻。"
+  },
+  {
+    id: "q12",
+    track: "liuyao",
+    question: "六爻记录的顺序是？",
+    options: ["自上而下，第一次为上爻", "自下而上，第一次为初爻", "先上卦后下卦", "随意记录"],
+    answer: 1,
+    explanation: "六次自下而上：初、二、三、四、五、上。下三爻为下卦（内卦），上三爻为上卦（外卦）。"
+  },
+  {
+    id: "q13",
+    track: "liuyao",
+    question: "占求财时，用神一般取哪一六亲？",
+    options: ["父母爻", "官鬼爻", "妻财爻", "兄弟爻"],
+    answer: 2,
+    explanation: "我克者为妻财，主钱财货物，占求财以妻财爻为用神。"
+  },
+  {
+    id: "q14",
+    track: "liuyao",
+    question: "六亲中「生我者」是？",
+    options: ["子孙", "父母", "官鬼", "兄弟"],
+    answer: 1,
+    explanation: "以卦宫五行为我：生我父母、我生子孙、克我官鬼、我克妻财、同我兄弟。"
+  },
+  {
+    id: "q15",
+    track: "liuyao",
+    question: "世爻与应爻的位置关系是？",
+    options: ["相邻", "相隔三位（相对）", "世在初爻应必在上爻", "没有固定关系"],
+    answer: 1,
+    explanation: "应爻与世爻相隔三位：世在初则应在四，世在二则应在五，依此类推。"
+  },
+  {
+    id: "q16",
+    track: "ziwei",
+    question: "安命宫的方法是？",
+    options: [
+      "寅宫起正月顺数至生月，再逆数至生时",
+      "子宫起正月顺数至生月，再顺数至生时",
+      "以出生日定命宫",
+      "以年支定命宫"
+    ],
+    answer: 0,
+    explanation: "寅起正月顺行至生月，逆行至生时为命宫；顺行至生时为身宫。"
+  },
+  {
+    id: "q17",
+    track: "ziwei",
+    question: "命宫的三方四正包括哪几宫？",
+    options: [
+      "兄弟、夫妻、子女",
+      "迁移、财帛、官禄",
+      "疾厄、交友、田宅",
+      "福德、父母、兄弟"
+    ],
+    answer: 1,
+    explanation: "命宫对宫为迁移，三合位为财帛与官禄，合称三方四正（命财官迁）。"
+  },
+  {
+    id: "q18",
+    track: "ziwei",
+    question: "甲年生人的四化是？",
+    options: [
+      "廉贞化禄、破军化权、武曲化科、太阳化忌",
+      "天机化禄、天梁化权、紫微化科、太阴化忌",
+      "太阳化禄、武曲化权、太阴化科、天同化忌",
+      "贪狼化禄、太阴化权、右弼化科、天机化忌"
+    ],
+    answer: 0,
+    explanation: "甲干四化：廉贞禄、破军权、武曲科、太阳忌。第二项是乙干，第三项是庚干，第四项是戊干。"
+  }
+];
+
+    </script>
+    <script>
+(function () {
+  "use strict";
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function trackOf(id) { return TRACKS.filter(function (t) { return t.id === id; })[0]; }
+  function elColor(e) { return ELEMENT_COLORS[e]; }
+  function badge(e) {
+    return '<span class="badge" style="background:' + elColor(e) + '" aria-label="五行' + e + '">' + e + "</span>";
+  }
+
+  /* ---------- navigation ---------- */
+  var state = {
+    view: "home",
+    lessonTrack: "all",
+    openLessonId: null,
+    readSet: {},
+    tool: "liuyao",
+    quizTrack: "all",
+  };
+  function showView(view) {
+    state.view = view;
+    $$(".tab-btn").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-view") === view ? "true" : "false");
+    });
+    $$(".view").forEach(function (v) { v.classList.toggle("active", v.id === "view-" + view); });
+    window.scrollTo(0, 0);
+  }
+  $$(".tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.getAttribute("data-view")); });
+  });
+
+  var TOOLS = [
+    { id: "liuyao", glyph: "☰", name: "六爻起卦", desc: "铜钱摇卦 · 本卦变卦" },
+    { id: "bazi", glyph: "柱", name: "八字排盘", desc: "四柱 · 十神 · 藏干" },
+    { id: "ziwei", glyph: "紫", name: "紫微十二宫", desc: "命身宫 · 主星 · 四化" },
+    { id: "wuxing", glyph: "☯", name: "五行生克", desc: "生克环 · 六亲来源" },
+    { id: "ganzhi", glyph: "干", name: "干支速查", desc: "藏干 · 时辰 · 十神" },
+  ];
+  function goTool(id) {
+    state.tool = id;
+    renderTools();
+    showView("tools");
+  }
+  function goLessons(track) {
+    state.lessonTrack = track || "all";
+    state.openLessonId = null;
+    renderLessons();
+    showView("lessons");
+  }
+  function openLesson(id) {
+    state.openLessonId = id;
+    renderLessons();
+    showView("lessons");
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    var now = new Date();
+    var today = computeBaZi(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours());
+    var dateStr = now.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
+    var pillarsHtml = today.pillars.map(function (p) {
+      return '<div class="tp"><div class="lab">' + p.label.replace("柱", "") + '</div>' +
+        '<div class="gz"><span style="color:' + elColor(p.stem.element) + '">' + p.stem.name + '</span>' +
+        '<span style="color:' + elColor(p.branch.element) + '">' + p.branch.name + "</span></div></div>";
+    }).join("");
+    var tracksHtml = TRACKS.map(function (t) {
+      var count = LESSONS.filter(function (l) { return l.track === t.id; }).length;
+      return '<button class="track-card" data-track="' + t.id + '">' +
+        '<span class="track-glyph" style="background:' + t.color + '">' + t.glyph + "</span>" +
+        "<span><h3>" + t.name + '</h3><div class="tag">' + t.tagline + '</div>' +
+        '<div class="q">' + t.question + '</div><div class="cnt">' + count + " 课 · 点开学习</div></span></button>";
+    }).join("");
+    var toolsHtml = TOOLS.map(function (t) {
+      return '<button class="tool-card" data-tool="' + t.id + '"><div class="g">' + t.glyph + '</div>' +
+        '<div class="n">' + t.name + '</div><div class="d">' + t.desc + "</div></button>";
+    }).join("");
+    $("#view-home").innerHTML =
+      '<div class="hero">' +
+        "<h1>学数术，先立地基</h1>" +
+        '<p class="lead">六爻、四柱八字、紫微斗数——三门传统数术共用一套语言：阴阳、五行、干支。先打地基，再依次学八字、六爻、紫微，边学边在练功房里亲手排盘起卦。</p>' +
+        '<div class="today"><div class="date">今日干支 · ' + esc(dateStr) + '</div>' +
+        '<div class="today-pillars">' + pillarsHtml + "</div></div>" +
+        '<div class="hero-actions">' +
+          '<button class="btn btn-primary" id="hero-start">从第一课开始：' + LESSONS[0].title + "</button>" +
+          '<button class="btn btn-ghost-dark" id="hero-cast">直接摇一卦</button>' +
+        "</div>" +
+      "</div>" +
+      '<h2 class="sec">学习路径</h2><p class="sec-sub">十二课，按地基 → 八字 → 六爻 → 紫微的顺序排好。</p>' +
+      '<div class="track-grid">' + tracksHtml + "</div>" +
+      '<h2 class="sec">练功房</h2><p class="sec-sub">学完一课就上手练：起卦、排盘、定宫位，都在当场算，不留记录。</p>' +
+      '<div class="tool-grid">' + toolsHtml + "</div>" +
+      '<h2 class="sec">测一测</h2><p class="sec-sub">18 道题覆盖四条线，答完立刻看解析。</p>' +
+      '<button class="btn btn-primary" id="home-quiz">开始测验</button>';
+    $("#hero-start").addEventListener("click", function () { openLesson(LESSONS[0].id); });
+    $("#hero-cast").addEventListener("click", function () { goTool("liuyao"); });
+    $("#home-quiz").addEventListener("click", function () { showView("quiz"); });
+    $$("#view-home [data-track]").forEach(function (b) {
+      b.addEventListener("click", function () { goLessons(b.getAttribute("data-track")); });
+    });
+    $$("#view-home [data-tool]").forEach(function (b) {
+      b.addEventListener("click", function () { goTool(b.getAttribute("data-tool")); });
+    });
+  }
+
+  /* ---------- lessons ---------- */
+  function renderLessons() {
+    var root = $("#view-lessons");
+    if (state.openLessonId) { renderReader(root); return; }
+    var filters = [{ id: "all", name: "全部十二课" }].concat(TRACKS);
+    var chips = filters.map(function (f) {
+      return '<button class="chip" data-filter="' + f.id + '" aria-pressed="' +
+        (state.lessonTrack === f.id) + '">' + f.name + "</button>";
+    }).join("");
+    var list = LESSONS.filter(function (l) {
+      return state.lessonTrack === "all" || l.track === state.lessonTrack;
+    }).map(function (l) {
+      var idx = LESSONS.indexOf(l);
+      var t = trackOf(l.track);
+      return '<button class="lesson-item" data-lesson="' + l.id + '">' +
+        '<span class="lesson-num">' + (idx + 1) + "</span>" +
+        "<span><h3>" + l.title + '</h3><div class="sub">' + l.subtitle + "</div></span>" +
+        '<span class="meta"><span class="track-tag" style="color:' + t.color + '">' + t.name + "</span>" +
+        '<div class="mins">约 ' + l.minutes + " 分钟</div>" +
+        (state.readSet[l.id] ? '<div class="read-mark">✓ 本次已读</div>' : "") +
+        "</span></button>";
+    }).join("");
+    root.innerHTML =
+      '<h2 class="sec" style="margin-top:0">课程</h2>' +
+      '<p class="sec-sub">建议按顺序学：地基打牢，后面三门都是同一套语言的不同用法。</p>' +
+      '<div class="chips" role="group" aria-label="按方向筛选课程">' + chips + "</div>" +
+      '<div class="lesson-list">' + list + "</div>";
+    $$("[data-filter]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.lessonTrack = b.getAttribute("data-filter");
+        renderLessons();
+      });
+    });
+    $$("[data-lesson]", root).forEach(function (b) {
+      b.addEventListener("click", function () { openLesson(b.getAttribute("data-lesson")); });
+    });
+  }
+
+  function renderReader(root) {
+    var lesson = LESSONS.filter(function (l) { return l.id === state.openLessonId; })[0];
+    if (!lesson) { state.openLessonId = null; renderLessons(); return; }
+    var idx = LESSONS.indexOf(lesson);
+    var t = trackOf(lesson.track);
+    var prev = LESSONS[idx - 1];
+    var next = LESSONS[idx + 1];
+    var sections = lesson.sections.map(function (s) {
+      var pts = s.points
+        ? '<ul class="points">' + s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>"
+        : "";
+      return "<section><h2>" + esc(s.heading) + "</h2><p>" + esc(s.body) + "</p>" + pts + "</section>";
+    }).join("");
+    root.innerHTML =
+      '<div class="reader">' +
+      '<button class="btn back" id="reader-back">← 课程目录</button>' +
+      '<div class="rmeta" style="color:' + t.color + '">' + t.name + " · 第 " + (idx + 1) + " 课 / 共 " + LESSONS.length + " 课 · 约 " + lesson.minutes + " 分钟</div>" +
+      "<h1>" + esc(lesson.title) + '</h1><p class="rsub">' + esc(lesson.subtitle) + "</p>" +
+      sections +
+      '<div class="practice"><h3>动手练</h3><p>' + esc(lesson.practice) + "</p></div>" +
+      '<div class="reader-nav">' +
+        '<button class="btn" id="reader-tools">去练功房</button>' +
+        '<button class="btn" id="reader-read" aria-pressed="' + !!state.readSet[lesson.id] + '">' +
+          (state.readSet[lesson.id] ? "✓ 本次已读" : "标为已读（仅本次）") + "</button>" +
+        '<span class="spacer"></span>' +
+        (prev ? '<button class="btn" id="reader-prev">← ' + esc(prev.title) + "</button>" : "") +
+        (next ? '<button class="btn btn-primary" id="reader-next">下一课：' + esc(next.title) + " →</button>"
+              : '<button class="btn btn-primary" id="reader-quiz">十二课学完，去测验 →</button>') +
+      "</div></div>";
+    $("#reader-back").addEventListener("click", function () {
+      state.openLessonId = null; renderLessons(); window.scrollTo(0, 0);
+    });
+    $("#reader-tools").addEventListener("click", function () {
+      var map = { foundation: "wuxing", bazi: "bazi", liuyao: "liuyao", ziwei: "ziwei" };
+      goTool(map[lesson.track] || "liuyao");
+    });
+    $("#reader-read").addEventListener("click", function () {
+      state.readSet[lesson.id] = !state.readSet[lesson.id];
+      renderReader(root);
+    });
+    if (prev) $("#reader-prev").addEventListener("click", function () { openLesson(prev.id); });
+    if (next) $("#reader-next").addEventListener("click", function () { openLesson(next.id); });
+    else $("#reader-quiz").addEventListener("click", function () { showView("quiz"); });
+  }
+
+  /* ---------- tools shell ---------- */
+  function renderTools() {
+    var root = $("#view-tools");
+    var chips = TOOLS.map(function (t) {
+      return '<button class="chip" data-toolchip="' + t.id + '" aria-pressed="' +
+        (state.tool === t.id) + '">' + t.name + "</button>";
+    }).join("");
+    root.innerHTML =
+      '<h2 class="sec" style="margin-top:0">练功房</h2>' +
+      '<p class="sec-sub">所有计算都在你的设备上当场完成，不保存、不上传。</p>' +
+      '<div class="chips" role="group" aria-label="选择工具">' + chips + "</div>" +
+      '<div id="tool-body"></div>';
+    $$("[data-toolchip]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.tool = b.getAttribute("data-toolchip");
+        renderTools();
+      });
+    });
+    var body = $("#tool-body");
+    if (state.tool === "wuxing") renderWuxing(body);
+    else if (state.tool === "ganzhi") renderGanzhi(body);
+    else if (state.tool === "liuyao") renderLiuyao(body);
+    else if (state.tool === "bazi") renderBazi(body);
+    else if (state.tool === "ziwei") renderZiwei(body);
+  }
+  function toolHead(title, sub) {
+    return '<div class="tool-head"><h2>' + title + "</h2><p>" + sub + "</p></div>";
+  }
+
+  /* ---------- 五行生克 ---------- */
+  var wuxingSel = "木";
+  function renderWuxing(body) {
+    var pos = { "木": [50, 8], "火": [90, 38], "土": [74, 86], "金": [26, 86], "水": [10, 38] };
+    var lines = "";
+    ELEMENTS.forEach(function (e) {
+      var a = pos[e], b = pos[generates(e)];
+      lines += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] +
+        '" stroke="var(--gold)" stroke-width="0.7" stroke-dasharray="2 1.6" opacity="0.8"/>';
+    });
+    ELEMENTS.forEach(function (e) {
+      var a = pos[e], b = pos[controls(e)];
+      var active = e === wuxingSel || controls(e) === wuxingSel;
+      lines += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] +
+        '" stroke="var(--accent)" stroke-width="' + (active ? 1.1 : 0.5) +
+        '" opacity="' + (active ? 0.95 : 0.35) + '"/>';
+    });
+    var buttons = ELEMENTS.map(function (e) {
+      return '<button data-elem="' + e + '" aria-label="选择五行' + e + '" aria-pressed="' + (wuxingSel === e) +
+        '" style="left:' + pos[e][0] + "%;top:" + pos[e][1] + "%;background:" + elColor(e) +
+        (wuxingSel === e ? ";outline:3px solid var(--text);outline-offset:2px" : "") + '">' + e + "</button>";
+    }).join("");
+    var rels = [
+      ["生我者（父母）", generatedBy(wuxingSel), "滋养我、扶助我"],
+      ["我生者（子孙）", generates(wuxingSel), "我泄秀、付出之处"],
+      ["克我者（官鬼）", controlledBy(wuxingSel), "约束我、给我压力"],
+      ["我克者（妻财）", controls(wuxingSel), "我掌控、求取之处"],
+    ].map(function (r) {
+      return "<li>" + badge(r[1]) + '<span><div class="rl">' + r[0] + '</div><div class="rd">' + r[2] + "</div></span></li>";
+    }).join("");
+    body.innerHTML =
+      toolHead("五行生克环", "点选一个五行，看它与其它四行的生克关系。外圈虚线为相生，内圈连线为相克。") +
+      '<div class="wuxing-grid">' +
+        '<div class="pentagon"><svg viewBox="0 0 100 100" aria-hidden="true">' + lines + "</svg>" + buttons + "</div>" +
+        "<div>" +
+          '<p class="song" style="font-size:18px;margin:0">以<span style="color:' + elColor(wuxingSel) +
+            ';font-weight:700;margin:0 4px">' + wuxingSel + "</span>为「我」：</p>" +
+          '<ul class="rel-list">' + rels + "</ul>" +
+          '<p class="note" style="margin-top:14px">口诀：木生火、火生土、土生金、金生水、水生木；木克土、土克水、水克火、火克金、金克木。这正是六亲的来源——生我父母、我生子孙、克我官鬼、我克妻财、同我兄弟。</p>' +
+        "</div>" +
+      "</div>";
+    $$("[data-elem]", body).forEach(function (b) {
+      b.addEventListener("click", function () { wuxingSel = b.getAttribute("data-elem"); renderWuxing(body); });
+    });
+  }
+
+  /* ---------- 干支速查 ---------- */
+  var branchSel = 2;
+  function renderGanzhi(body) {
+    var branch = BRANCHES[branchSel];
+    var stems = STEMS.map(function (s) {
+      return '<div class="stem-cell"><div class="s" style="color:' + elColor(s.element) + '">' + s.name +
+        '</div><div class="e">' + s.yinYang + s.element + '</div><div class="img">' + s.image + "</div></div>";
+    }).join("");
+    var branches = BRANCHES.map(function (b, i) {
+      return '<button class="branch-btn" data-branch="' + i + '" aria-label="查看地支' + b.name +
+        '" aria-pressed="' + (branchSel === i) + '"><span class="b" style="color:' + elColor(b.element) + '">' +
+        b.name + '</span><span class="z">属' + b.zodiac + " · " + b.element + "</span></button>";
+    }).join("");
+    var hidden = branch.hiddenStems.map(function (hs, i) {
+      var stem = stemByName(hs);
+      return '<span style="margin-left:10px"><span class="song" style="font-weight:700;font-size:17px;color:' +
+        elColor(stem.element) + '">' + hs + '</span><span class="note">（' + stem.yinYang + stem.element +
+        (i === 0 ? "·本气" : "") + "）</span></span>";
+    }).join("");
+    var gods = TEN_GODS.map(function (g) {
+      return '<div class="mini-card"><span class="t">' + g.name + '</span><span class="r">' + g.relation +
+        '</span><div class="m">' + g.meaning + "</div></div>";
+    }).join("");
+    body.innerHTML =
+      toolHead("干支速查", "十天干与十二地支一览，点选地支看藏干、时辰与月份。") +
+      '<h3 class="sub-h" style="margin-top:0">十天干</h3><div class="stem-grid">' + stems + "</div>" +
+      '<h3 class="sub-h">十二地支</h3><div class="branch-grid">' + branches + "</div>" +
+      '<div class="panel" style="margin-top:12px">' +
+        '<span class="song" style="font-size:19px;font-weight:700">' + branch.name + "</span>" +
+        '<span class="note" style="margin-left:10px">' + branch.yinYang + branch.element + " · 属" + branch.zodiac +
+          " · " + branch.hours + " · " + branch.month + "</span>" +
+        '<p style="margin:10px 0 4px;font-size:15px">藏干：' + hidden + "</p>" +
+        '<p class="note" style="margin:0">藏干是地支内部所藏的天干，本气力量最强。八字看地支的十神与根气，就从藏干入手。</p>' +
+      "</div>" +
+      '<h3 class="sub-h">十神速查</h3><div class="mini-grid">' + gods + "</div>";
+    $$("[data-branch]", body).forEach(function (b) {
+      b.addEventListener("click", function () { branchSel = Number(b.getAttribute("data-branch")); renderGanzhi(body); });
+    });
+  }
+
+  /* ---------- 六爻起卦 ---------- */
+  var ly = { question: "", lines: [], coins: [true, false, true], manual: false, flip: 0 };
+  function yaoRow(v, i, changed) {
+    var disp = v;
+    if (changed) { if (v === 9) disp = 8; else if (v === 6) disp = 7; }
+    var yang = disp === 7 || disp === 9;
+    var moving = !changed && (v === 6 || v === 9);
+    var bar = yang ? "<i></i>" : "<i></i><i></i>";
+    var label = moving ? (v === 9 ? "○ 动" : "× 动") : LINE_NAMES[disp];
+    return '<div class="yao-row' + (moving ? " moving" : "") + '">' +
+      '<span class="pos">' + LINE_POSITIONS[i] + '</span>' +
+      '<span class="yao-bar" aria-label="' + LINE_NAMES[disp] + (moving ? "，动爻" : "") + '">' + bar + "</span>" +
+      '<span class="yn">' + label + "</span></div>";
+  }
+  function hexBox(lines, changed, caption) {
+    var disp = lines.map(function (v) {
+      if (!changed) return v;
+      return v === 9 ? 8 : v === 6 ? 7 : v;
+    });
+    var bits = disp.map(function (v) { return v === 7 || v === 9 ? 1 : 0; });
+    var info = hexagramFromLines(bits);
+    var rows = lines.map(function (v, i) { return yaoRow(v, i, changed); }).join("");
+    return '<div class="hex-box"><div class="cap">' + caption + '</div>' +
+      '<div class="yao-rows">' + rows + "</div>" +
+      '<div class="hex-name">' + info.upper.symbol + info.lower.symbol + " " + info.name + "</div>" +
+      '<div class="hex-theme">上' + info.upper.name + "（" + info.upper.nature + "）下" + info.lower.name +
+      "（" + info.lower.nature + "）· " + info.theme + "</div></div>";
+  }
+  function renderLiuyao(body) {
+    var done = ly.lines.length === 6;
+    var movingIdx = ly.lines.map(function (v, i) { return v === 6 || v === 9 ? i : -1; })
+      .filter(function (i) { return i >= 0; });
+    var html = toolHead("六爻起卦",
+      "一事一占。默念问题，摇六次铜钱，自下而上成卦；也可切换手动录入，记录你用真铜钱摇出的结果。") +
+      '<label class="f-label" for="ly-q">所占之事</label>' +
+      '<input type="text" id="ly-q" placeholder="例如：这份工作下个月能定下来吗？" value="' + esc(ly.question) + '">' +
+      '<div class="chips">' +
+        '<button class="chip" id="ly-mode-coin" aria-pressed="' + !ly.manual + '">铜钱摇卦</button>' +
+        '<button class="chip" id="ly-mode-manual" aria-pressed="' + ly.manual + '">手动录入</button>' +
+        (ly.lines.length ? '<button class="chip" id="ly-reset">重新起卦</button>' : "") +
+      "</div>";
+    if (!ly.manual) {
+      var coins = ly.coins.map(function (isBack) {
+        return '<div class="coin' + (isBack ? "" : " zi") + (ly.flip ? " coin-flip" : "") +
+          '" aria-label="' + (isBack ? "背" : "字") + '">' + (isBack ? "背" : "字") + "</div>";
+      }).join("");
+      var hint = done ? "六爻已成"
+        : ly.lines.length === 0 ? "三背老阳 · 两字一背少阳 · 两背一字少阴 · 三字老阴"
+        : "已摇 " + ly.lines.length + " 次，下一爻为" + LINE_POSITIONS[ly.lines.length];
+      html += '<div class="panel" style="text-align:center">' +
+        '<div class="coins" aria-live="polite">' + coins + "</div>" +
+        '<p class="note" style="margin:10px 0 0">' + hint + "</p>" +
+        (done ? "" : '<button class="btn btn-primary" id="ly-toss" style="margin-top:14px">摇第 ' +
+          (ly.lines.length + 1) + " 次</button>") +
+        "</div>";
+    } else {
+      html += '<div class="panel"><p class="note" style="margin-top:0">' +
+        (done ? "六爻已录完" : "录入" + LINE_POSITIONS[ly.lines.length] + "（自下而上）：") + "</p>" +
+        (done ? "" : '<div class="chips" style="margin:0">' + [9, 7, 8, 6].map(function (v) {
+          return '<button class="chip" data-manual="' + v + '" aria-label="录入' + LINE_NAMES[v] + '">' +
+            LINE_NAMES[v] + (v === 9 ? " ○" : v === 6 ? " ×" : "") + "</button>";
+        }).join("") + "</div>") + "</div>";
+    }
+    if (ly.lines.length && !done) {
+      html += '<div class="yao-rows" style="margin-top:22px" aria-label="已起的爻">' +
+        ly.lines.map(function (v, i) { return yaoRow(v, i, false); }).join("") + "</div>";
+    }
+    if (done) {
+      var bits = ly.lines.map(function (v) { return v === 7 || v === 9 ? 1 : 0; });
+      var ben = hexagramFromLines(bits);
+      var summary;
+      if (!movingIdx.length) summary = ben.name + "（静卦）";
+      else {
+        var changedBits = ly.lines.map(function (v) { return v === 9 ? 0 : v === 6 ? 1 : v === 7 ? 1 : 0; });
+        var bian = hexagramFromLines(changedBits);
+        summary = ben.name + " 之 " + bian.name + "（" +
+          movingIdx.map(function (i) { return LINE_POSITIONS[i]; }).join("、") + "动）";
+      }
+      html += '<div class="panel" style="margin-top:22px"><div class="hex-pair">' +
+        hexBox(ly.lines, false, "本卦") +
+        (movingIdx.length ? hexBox(ly.lines, true, "变卦")
+          : '<div class="hex-box"><div class="cap">变卦</div><p class="note" style="padding-top:36px">无动爻，为静卦——事情多按现状发展，以本卦卦象与用神旺衰论断。</p></div>') +
+        "</div></div>" +
+        '<div class="panel" style="margin-top:14px">' +
+        (ly.question.trim() ? '<p class="note" style="margin:0 0 4px">所占：' + esc(ly.question.trim()) + "</p>" : "") +
+        '<p class="song" style="font-size:17px;font-weight:700;margin:0">' + summary + "</p>" +
+        '<p class="note" style="margin:8px 0 0;font-size:14px">' +
+        (movingIdx.length
+          ? "动爻在" + movingIdx.map(function (i) { return LINE_POSITIONS[i]; }).join("、") +
+            "，是事情变化的机关。断卦顺序：先按所占之事取用神（求财看妻财、事业看官鬼、文书看父母），再看用神得月建日辰生扶还是克破，最后看动爻对用神的生克。"
+          : "静卦断法：取用神后看其旺衰与世应关系，无动爻搅动，判断以现状延续为主。") +
+        "</p>" +
+        '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button class="btn btn-primary" id="ly-again">再起一卦</button>' +
+          '<button class="btn" id="ly-lesson">学断卦思路</button>' +
+        "</div></div>";
+    }
+    body.innerHTML = html;
+    var q = $("#ly-q", body);
+    q.addEventListener("input", function () { ly.question = q.value; });
+    $("#ly-mode-coin", body).addEventListener("click", function () {
+      ly.manual = false; ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    });
+    $("#ly-mode-manual", body).addEventListener("click", function () {
+      ly.manual = true; ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    });
+    var reset = $("#ly-reset", body);
+    if (reset) reset.addEventListener("click", function () {
+      ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    });
+    var toss = $("#ly-toss", body);
+    if (toss) toss.addEventListener("click", function () {
+      var result = [Math.random() < 0.5, Math.random() < 0.5, Math.random() < 0.5];
+      ly.coins = result;
+      ly.flip += 1;
+      var backs = result.filter(Boolean).length;
+      ly.lines.push(backs === 3 ? 9 : backs === 2 ? 8 : backs === 1 ? 7 : 6);
+      renderLiuyao(body);
+    });
+    $$("[data-manual]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        ly.lines.push(Number(b.getAttribute("data-manual")));
+        renderLiuyao(body);
+      });
+    });
+    var again = $("#ly-again", body);
+    if (again) again.addEventListener("click", function () {
+      ly.lines = []; ly.flip = 0; renderLiuyao(body);
+    });
+    var lessonBtn = $("#ly-lesson", body);
+    if (lessonBtn) lessonBtn.addEventListener("click", function () { openLesson("liuyao-duangua"); });
+  }
+
+  /* ---------- 八字排盘 ---------- */
+  var bz = { date: "", time: "12:00", error: "", result: null };
+  function renderBazi(body) {
+    var html = toolHead("四柱八字排盘",
+      "输入出生日期与时间，排出四柱八字，并标出十神与藏干。出生信息只用于当场计算，不会保存。") +
+      '<div class="bazi-form">' +
+        '<div><label class="f-label" for="bz-date">出生日期</label>' +
+        '<input type="date" id="bz-date" value="' + esc(bz.date) + '"></div>' +
+        '<div><label class="f-label" for="bz-time">出生时间</label>' +
+        '<input type="time" id="bz-time" value="' + esc(bz.time) + '"></div>' +
+        '<button class="btn btn-primary" id="bz-run">排盘</button>' +
+      "</div>" +
+      (bz.error ? '<p class="err">' + esc(bz.error) + "</p>" : "");
+    if (bz.result) {
+      var r = bz.result;
+      var pillars = r.pillars.map(function (p) {
+        var hidden = p.hidden.map(function (h) {
+          return '<p><span class="hs" style="color:' + elColor(h.stem.element) + '">' + h.stem.name +
+            '</span> <span style="color:var(--dim)">' + h.god + "</span></p>";
+        }).join("");
+        return '<div class="pillar' + (p.label === "日柱" ? " day" : "") + '">' +
+          '<div class="lab">' + p.label + '</div><div class="god">' + p.stemGod + "</div>" +
+          '<div class="gz" style="color:' + elColor(p.stem.element) + '">' + p.stem.name + "</div>" +
+          '<div class="gz" style="color:' + elColor(p.branch.element) + '">' + p.branch.name + "</div>" +
+          '<div class="yy">' + p.stem.yinYang + p.stem.element + " · " + p.branch.yinYang + p.branch.element + "</div>" +
+          '<div class="hidden"><div class="hl">藏干</div>' + hidden + "</div></div>";
+      }).join("");
+      var maxCount = Math.max.apply(null, ELEMENTS.map(function (e) { return r.elementCounts[e]; }).concat([1]));
+      var bars = ELEMENTS.map(function (e) {
+        return "<li>" + badge(e) + '<span class="track"><span class="fill" style="display:block;width:' +
+          (r.elementCounts[e] / maxCount * 100) + "%;background:" + elColor(e) + '"></span></span>' +
+          '<span class="cnt">' + r.elementCounts[e] + "</span></li>";
+      }).join("");
+      var monthP = r.pillars[1];
+      html += '<div class="pillar-grid">' + pillars + "</div>" +
+        '<div class="two-col">' +
+          '<div class="panel"><h3 class="song" style="margin:0 0 8px;font-size:17px">日主：' + r.dayMaster.name +
+            '<span class="note" style="margin-left:8px">' + r.dayMaster.yinYang + r.dayMaster.element + " · " +
+            r.dayMaster.image + "</span></h3>" +
+            '<p class="note" style="margin:0;font-size:14px">先看月令（月支' + monthP.branch.name + "，" +
+            monthP.branch.element + "）对日主是生、克还是同类，再数同类与生扶的力量，判断日主强弱：身强喜克泄耗，身弱喜生扶。十神已标在每柱上方与藏干旁。</p></div>" +
+          '<div class="panel"><h3 class="song" style="margin:0 0 12px;font-size:17px">五行分布（干支本气计数）</h3>' +
+            '<ul class="elem-bars">' + bars + "</ul>" +
+            '<p class="note" style="margin:10px 0 0">计数只是粗略参考，真正的力量要看月令旺衰、藏干根气与生克流通。</p></div>' +
+        "</div>" +
+        r.notes.map(function (n) { return '<p class="note" style="margin-top:12px">' + esc(n) + "</p>"; }).join("");
+    }
+    body.innerHTML = html;
+    $("#bz-date", body).addEventListener("change", function (e) { bz.date = e.target.value; });
+    $("#bz-time", body).addEventListener("change", function (e) { bz.time = e.target.value; });
+    $("#bz-run", body).addEventListener("click", function () {
+      bz.date = $("#bz-date", body).value;
+      bz.time = $("#bz-time", body).value || "12:00";
+      var parts = bz.date.split("-").map(Number);
+      var y = parts[0] || 0, m = parts[1] || 0, d = parts[2] || 0;
+      var hour = Number(bz.time.split(":")[0] || 12);
+      if (!y || !m || !d || y < 1900 || y > 2100) {
+        bz.error = "请选择出生日期（1900–2100 年）。";
+        bz.result = null;
+      } else {
+        bz.error = "";
+        bz.result = computeBaZi(y, m, d, hour);
+      }
+      renderBazi(body);
+    });
+  }
+
+  /* ---------- 紫微十二宫 ---------- */
+  var LUNAR_MONTHS = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月"];
+  var GRID = [5, 6, 7, 8, 4, -1, -1, 9, 3, -1, -1, 10, 2, 1, 0, 11];
+  var zw = { month: 1, hour: 0, selected: null, yearStem: "甲" };
+  function renderZiwei(body) {
+    var layout = ziweiLayout(zw.month, zw.hour);
+    var activeBranch = zw.selected === null ? layout.mingBranchIdx : zw.selected;
+    var activePalace = layout.palaceByBranch[activeBranch];
+    var sihua = SIHUA[zw.yearStem];
+    var monthOpts = LUNAR_MONTHS.map(function (name, i) {
+      return '<option value="' + (i + 1) + '"' + (zw.month === i + 1 ? " selected" : "") + ">" + name + "</option>";
+    }).join("");
+    var hourOpts = BRANCHES.map(function (b, i) {
+      return '<option value="' + i + '"' + (zw.hour === i ? " selected" : "") + ">" +
+        b.name + "时（" + b.hours + "）</option>";
+    }).join("");
+    var cells = "";
+    GRID.forEach(function (branchIdx, cellIdx) {
+      if (branchIdx === -1) {
+        if (cellIdx === 5) {
+          cells += '<div class="palace-center"><div class="ct">紫微斗数</div>' +
+            '<div class="cs">' + LUNAR_MONTHS[zw.month - 1] + " · " + BRANCHES[zw.hour].name + "时生<br>" +
+            "命宫" + BRANCHES[layout.mingBranchIdx].name + " · 身宫" + BRANCHES[layout.shenBranchIdx].name +
+            "</div></div>";
+        }
+        return;
+      }
+      var palace = layout.palaceByBranch[branchIdx];
+      var isMing = branchIdx === layout.mingBranchIdx;
+      var isShen = branchIdx === layout.shenBranchIdx;
+      var isActive = branchIdx === activeBranch;
+      cells += '<button class="palace-cell' + (isMing ? " ming" : isActive ? " active" : "") +
+        '" data-palace="' + branchIdx + '" aria-pressed="' + isActive + '" aria-label="' +
+        BRANCHES[branchIdx].name + "宫 " + palace.name + (isMing ? " 命宫所在" : "") + (isShen ? " 身宫所在" : "") + '">' +
+        '<span class="pn">' + palace.name + '</span>' +
+        '<span class="pb">' + BRANCHES[branchIdx].name + "宫" + (isShen ? " · 身宫" : "") + "</span></button>";
+    });
+    var stars = MAIN_STARS.map(function (s) {
+      return '<div class="mini-card"><span class="t">' + s.name + '</span><span class="r">' + s.element +
+        '</span><div class="m">' + s.trait + "</div></div>";
+    }).join("");
+    var stemPick = STEMS.map(function (s) {
+      return '<button data-yearstem="' + s.name + '" aria-label="' + s.name + '年四化" aria-pressed="' +
+        (zw.yearStem === s.name) + '" style="color:' + elColor(s.element) + '">' + s.name + "</button>";
+    }).join("");
+    var sihuaCells = [
+      ["化禄", sihua.lu, "缘分、财富、顺遂", ""],
+      ["化权", sihua.quan, "权力、掌控、争取", ""],
+      ["化科", sihua.ke, "名声、贵人、文采", ""],
+      ["化忌", sihua.ji, "执着、课题、亏欠", " ji"],
+    ].map(function (c) {
+      return '<div class="sihua-cell' + c[3] + '"><div class="sl">' + c[0] + '</div><div class="ss">' + c[1] +
+        '</div><div class="sd">' + c[2] + "</div></div>";
+    }).join("");
+    var trigrams = TRIGRAMS.map(function (t) {
+      return '<div class="trigram-cell"><div class="sym">' + t.symbol + '</div><div class="tn">' +
+        t.name + " · " + t.nature + '</div><div class="td">' + t.element + " · " + t.family + "</div>" +
+        '<div class="td">' + t.trait + "</div></div>";
+    }).join("");
+    body.innerHTML =
+      toolHead("紫微十二宫定位",
+        "输入出生农历月与时辰，按「寅起正月、逆数命宫、顺数身宫」定出十二宫位置，点选宫位看主事。") +
+      '<div class="ziwei-form">' +
+        '<div><label class="f-label" for="zw-month">出生农历月</label><select id="zw-month">' + monthOpts + "</select></div>" +
+        '<div><label class="f-label" for="zw-hour">出生时辰</label><select id="zw-hour">' + hourOpts + "</select></div>" +
+      "</div>" +
+      '<p style="margin:16px 0 0;font-size:15px">命宫在<span class="song" style="font-size:18px;font-weight:700;color:var(--accent);margin:0 4px">' +
+        BRANCHES[layout.mingBranchIdx].name + '</span>宫，身宫在<span class="song" style="font-size:18px;font-weight:700;color:var(--gold);margin:0 4px">' +
+        BRANCHES[layout.shenBranchIdx].name + "</span>宫" +
+        (layout.mingBranchIdx === layout.shenBranchIdx ? "（命身同宫，主观性强、亲力亲为）" : "") + "</p>" +
+      '<div class="palace-grid" role="group" aria-label="十二宫盘面">' + cells + "</div>" +
+      (activePalace
+        ? '<div class="panel" style="margin-top:14px"><h3 class="song" style="margin:0;font-size:18px">' +
+          activePalace.name + '<span style="margin-left:10px;font-size:14px;color:var(--gold);font-weight:600">' +
+          activePalace.governs + '</span></h3><p class="note" style="margin:6px 0 0;font-size:14px">' +
+          activePalace.detail + "</p></div>"
+        : "") +
+      '<h3 class="sub-h">十四主星</h3><div class="mini-grid">' + stars + "</div>" +
+      '<h3 class="sub-h">生年四化表</h3>' +
+      '<div class="stem-pick" role="group" aria-label="选择出生年干">' + stemPick + "</div>" +
+      '<div class="sihua-grid">' + sihuaCells + "</div>" +
+      '<p class="note" style="margin-top:10px">庚干化忌有天同、天相两说，流派不同取法不同。完整排盘还需五行局与安星，此处先练命身宫与四化。</p>' +
+      '<h3 class="sub-h">八卦速记</h3><div class="trigram-grid">' + trigrams + "</div>";
+    $("#zw-month", body).addEventListener("change", function (e) {
+      zw.month = Number(e.target.value); zw.selected = null; renderZiwei(body);
+    });
+    $("#zw-hour", body).addEventListener("change", function (e) {
+      zw.hour = Number(e.target.value); zw.selected = null; renderZiwei(body);
+    });
+    $$("[data-palace]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        zw.selected = Number(b.getAttribute("data-palace")); renderZiwei(body);
+      });
+    });
+    $$("[data-yearstem]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        zw.yearStem = b.getAttribute("data-yearstem"); renderZiwei(body);
+      });
+    });
+  }
+
+  /* ---------- quiz ---------- */
+  var quiz = { questions: [], answers: {}, submitted: false, round: 0 };
+  function startQuiz() {
+    var pool = QUIZ.filter(function (q) {
+      return state.quizTrack === "all" || q.track === state.quizTrack;
+    }).slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    quiz.questions = pool;
+    quiz.answers = {};
+    quiz.submitted = false;
+    quiz.round += 1;
+    renderQuiz();
+  }
+  function renderQuiz() {
+    var root = $("#view-quiz");
+    var filters = [{ id: "all", name: "全部 18 题" }].concat(TRACKS);
+    var chips = filters.map(function (f) {
+      return '<button class="chip" data-qfilter="' + f.id + '" aria-pressed="' +
+        (state.quizTrack === f.id) + '">' + f.name + "</button>";
+    }).join("");
+    var answered = quiz.questions.filter(function (q) { return quiz.answers[q.id] !== undefined; }).length;
+    var score = quiz.questions.filter(function (q) { return quiz.answers[q.id] === q.answer; }).length;
+    var html = '<h2 class="sec" style="margin-top:0">测验</h2>' +
+      '<p class="sec-sub">选好范围，答完交卷看解析。答错没关系，解析就是复习。</p>' +
+      '<div class="chips" role="group" aria-label="选择测验范围">' + chips + "</div>";
+    if (quiz.submitted) {
+      var msg = score === quiz.questions.length
+        ? "全对，地基扎实。去练功房把知识用起来。"
+        : score >= quiz.questions.length * 0.7
+          ? "掌握得不错，看看错题解析再补一补。"
+          : "先回课程把错题对应的章节再读一遍，然后重测。";
+      html += '<div class="panel quiz-result"><div class="score">' + score + " / " + quiz.questions.length +
+        '</div><p style="margin:6px 0 0">' + msg + "</p></div>";
+    }
+    html += '<div class="quiz-actions">' +
+      '<span class="note">已答 ' + answered + " / " + quiz.questions.length + " 题</span>" +
+      (quiz.submitted
+        ? '<button class="btn btn-primary" id="quiz-retry">换一轮再测</button>'
+        : '<button class="btn btn-primary" id="quiz-submit"' +
+          (answered < quiz.questions.length ? " disabled" : "") + ">交卷看解析</button>") +
+      "</div>";
+    html += quiz.questions.map(function (q, qi) {
+      var t = trackOf(q.track);
+      var opts = q.options.map(function (opt, oi) {
+        var cls = "quiz-opt";
+        if (quiz.submitted && oi === q.answer) cls += " correct";
+        else if (quiz.submitted && quiz.answers[q.id] === oi) cls += " wrong";
+        var mark = quiz.submitted && oi === q.answer ? " ✓"
+          : quiz.submitted && quiz.answers[q.id] === oi ? " ✗" : "";
+        return '<button class="' + cls + '" data-q="' + q.id + '" data-opt="' + oi +
+          '" aria-pressed="' + (quiz.answers[q.id] === oi) + '"' +
+          (quiz.submitted ? " disabled" : "") + ">" + "ABCD"[oi] + ". " + esc(opt) + mark + "</button>";
+      }).join("");
+      var explain = quiz.submitted
+        ? '<p class="quiz-explain"><b>' + (quiz.answers[q.id] === q.answer ? "答对了。" : "正确答案 " + "ABCD"[q.answer] + "。") +
+          "</b>" + esc(q.explanation) + "</p>"
+        : "";
+      return '<div class="quiz-q"><h3><span class="qn">' + (qi + 1) + "</span>" + esc(q.question) +
+        '<span class="qt" style="color:' + t.color + '">' + t.name + "</span></h3>" +
+        '<div class="quiz-opts">' + opts + "</div>" + explain + "</div>";
+    }).join("");
+    if (quiz.submitted) {
+      html += '<div class="quiz-actions"><button class="btn btn-primary" id="quiz-retry2">换一轮再测</button>' +
+        '<button class="btn" id="quiz-lessons">回课程复习</button></div>';
+    }
+    root.innerHTML = html;
+    $$("[data-qfilter]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.quizTrack = b.getAttribute("data-qfilter");
+        startQuiz();
+      });
+    });
+    $$("[data-q]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        quiz.answers[b.getAttribute("data-q")] = Number(b.getAttribute("data-opt"));
+        renderQuiz();
+      });
+    });
+    var submit = $("#quiz-submit", root);
+    if (submit) submit.addEventListener("click", function () {
+      quiz.submitted = true;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    });
+    ["quiz-retry", "quiz-retry2"].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", function () { startQuiz(); window.scrollTo(0, 0); });
+    });
+    var toLessons = $("#quiz-lessons", root);
+    if (toLessons) toLessons.addEventListener("click", function () { goLessons("all"); });
+  }
+
+  /* ---------- init ---------- */
+  renderHome();
+  renderLessons();
+  renderTools();
+  startQuiz();
+})();
+
+    </script>
+  </body>
+</html>
