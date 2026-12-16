@@ -130,7 +130,7 @@
       .track-card .cnt { color: var(--dim); font-size: 12px; margin-top: 6px; }
 
       .tool-grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-      @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(5, 1fr); } }
+      @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(3, 1fr); } }
       .tool-card {
         border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius);
         padding: 14px 10px; text-align: center; width: 100%;
@@ -340,6 +340,69 @@
       .shensha-cell b { font-family: var(--font-song); }
       .shensha-cell .place { color: var(--accent); font-weight: 600; }
       .shensha-cell .none { color: var(--dim); }
+      .shensha-cell .basis { color: var(--dim); font-size: 12px; }
+      .shensha-cell .hit { color: var(--accent); font-weight: 700; }
+
+      /* layered year / month / day (bazi flow + calendar) */
+      .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 10px; }
+      .crumb { border: 1px solid var(--border); background: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+      .crumb b { color: var(--accent); margin-right: 2px; }
+      .crumb-sep { color: var(--dim); }
+      .level-tag {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 22px; height: 22px; border-radius: 50%; margin-right: 8px;
+        background: var(--accent); color: var(--on-accent);
+        font-size: 13px; font-weight: 700; vertical-align: 2px;
+      }
+      h3.sub-h[id], .day-detail { scroll-margin-top: 76px; }
+      .el-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--dim); margin: 10px 0 2px; }
+      .el-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(0,0,0,0.22); }
+      .liunian-cell { font-family: inherit; color: inherit; cursor: pointer; width: 100%; }
+      .liunian-cell[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+      .liunian-cell .ly-el { font-size: 11px; color: var(--dim); display: block; }
+      .liuyue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      @media (min-width: 640px) { .liuyue-grid { grid-template-columns: repeat(4, 1fr); } }
+      .liuyue-cell {
+        border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
+        padding: 9px 2px; text-align: center; width: 100%; line-height: 1.5;
+        font-family: inherit; color: inherit; cursor: pointer;
+      }
+      .liuyue-cell[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+      .liuyue-cell .mg { font-family: var(--font-song); font-size: 20px; font-weight: 700; display: block; }
+      .liuyue-cell .md { font-size: 11px; color: var(--dim); display: block; }
+      .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 12px; }
+      .cal-week .wd { text-align: center; font-size: 12px; color: var(--dim); font-weight: 700; padding: 2px 0; }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+      .cal-cell {
+        border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+        padding: 6px 1px 9px; text-align: center; width: 100%; line-height: 1.35;
+        position: relative; overflow: hidden; font-family: inherit; color: inherit; cursor: pointer;
+      }
+      .cal-cell .cd { font-size: 14px; font-weight: 700; display: block; }
+      .cal-cell .cg { font-family: var(--font-song); font-size: 13px; font-weight: 700; display: block; white-space: nowrap; }
+      .cal-cell .ce { font-size: 9px; color: var(--dim); display: block; white-space: nowrap; letter-spacing: -0.02em; }
+      .cal-cell .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; }
+      .cal-cell .strip i { flex: 1; }
+      .cal-cell .jie-dot { color: var(--accent); font-size: 8px; vertical-align: 3px; margin-left: 1px; }
+      .cal-cell.today .cd { color: var(--accent); }
+      .cal-cell[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+      .day-detail { border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+      .pillar3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      .pillar4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+      .ymd-card { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 10px 3px; text-align: center; line-height: 1.55; }
+      .ymd-card.day { border: 2px solid var(--accent); }
+      .ymd-card .yl { font-size: 12px; letter-spacing: 0.2em; color: var(--dim); font-weight: 700; }
+      .ymd-card .yg { font-family: var(--font-song); font-size: 26px; font-weight: 700; line-height: 1.3; }
+      .pillar4-grid .yg { font-size: 22px; }
+      .ymd-card .ye { font-size: 12px; }
+      .ymd-card .ym { font-size: 11px; color: var(--dim); }
+      .rel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .rel-chip { border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 13px; background: var(--surface); }
+      .rel-chip.bad { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+      .rel-chip.good { border-color: #4c9a6c; color: #3d7f57; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .rel-chip.good { color: #7fc79b; } }
+      .cal-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+      .cal-form input[type="number"] { width: 112px; }
 
       /* bazi */
       .bazi-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
@@ -1747,7 +1810,8 @@ var QUIZ = [
 
   var TOOLS = [
     { id: "liuyao", glyph: "☰", name: "六爻起卦", desc: "纳甲六亲 · 世应六神" },
-    { id: "bazi", glyph: "柱", name: "八字排盘", desc: "四柱大运 · 真太阳时" },
+    { id: "bazi", glyph: "柱", name: "八字排盘", desc: "大运流年 · 流月流日" },
+    { id: "calendar", glyph: "历", name: "万年历日查", desc: "年月日 · 神煞五行" },
     { id: "ziwei", glyph: "紫", name: "紫微十二宫", desc: "命身宫 · 主星 · 四化" },
     { id: "wuxing", glyph: "☯", name: "五行生克", desc: "生克环 · 六亲来源" },
     { id: "ganzhi", glyph: "干", name: "干支速查", desc: "藏干 · 时辰 · 十神" },
@@ -1924,6 +1988,7 @@ var QUIZ = [
     else if (state.tool === "ganzhi") renderGanzhi(body);
     else if (state.tool === "liuyao") renderLiuyao(body);
     else if (state.tool === "bazi") renderBazi(body);
+    else if (state.tool === "calendar") renderCalendar(body);
     else if (state.tool === "ziwei") renderZiwei(body);
   }
   function toolHead(title, sub) {
@@ -2088,7 +2153,14 @@ var QUIZ = [
       '<div><span class="k">卦身</span>' + pan.guashen + '　<span class="k">世爻</span>' + LINE_POSITIONS[pan.benInfo.shi] +
         '　<span class="k">应爻</span>' + LINE_POSITIONS[pan.benInfo.ying] + "</div>" +
       "</div>";
-    html += '<div class="shensha-line"><span class="k">神煞：</span>' + shensha + "</div>";
+    html += '<div class="pillar4-grid">' + p.map(function (x) {
+      return '<div class="ymd-card' + (x.label === "日柱" ? " day" : "") + '">' +
+        '<div class="yl">' + x.label + "</div>" +
+        '<div class="yg">' + gzColored(x.stemIdx, x.branchIdx) + "</div>" +
+        '<div class="ye">' + x.stem.name + x.stem.element + " · " + x.branch.name + x.branch.element + "</div>" +
+        '<div class="ym">' + x.nayin + " · 空亡" + x.kongwang.join("") + "</div></div>";
+    }).join("") + "</div>";
+    html += '<div class="shensha-line"><span class="k">当日神煞（以日干 / 日支查）：</span>' + shensha + "</div>";
     html += '<div class="changsheng-line">日干' + dayStem.name + "长生：" + changsheng + "</div>";
     if (ly.timeNote) html += '<p class="note" style="margin:6px 0 0">' + esc(ly.timeNote) + "</p>";
     var hasMoving = pan.moving.length > 0;
@@ -2312,7 +2384,8 @@ var QUIZ = [
   ];
   var bz = {
     name: "", gender: "男", date: "", time: "12:00", place: "", longitude: "",
-    timeMode: "solar", error: "", snapshot: null, dayunSel: 0
+    timeMode: "solar", error: "", snapshot: null, dayunSel: 0,
+    liunianYear: null, liuyueIdx: null, liuri: null
   };
   /* 均时差（分钟）：真太阳时与平太阳时之差，随日期变化，约 ±16 分钟 */
   function equationOfTime(y, m, d) {
@@ -2342,6 +2415,286 @@ var QUIZ = [
       STEMS[sIdx].name + '</span><span style="color:' + elColor(BRANCHES[bIdx].element) + '">' +
       BRANCHES[bIdx].name + "</span></span>";
   }
+  /* ---------- 年 / 月 / 日分层：流月流日、当日详情（八字与万年历共用） ---------- */
+  function pad2(x) { return (x < 10 ? "0" : "") + x; }
+  function fmtYmd(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]) } : null;
+  }
+  function weekdayCn(y, m, d) {
+    return "日一二三四五六"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  }
+  function fmtWallFull(wallMs) {
+    var dt = new Date(wallMs);
+    return dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate()) +
+      " " + pad2(dt.getUTCHours()) + ":" + pad2(dt.getUTCMinutes());
+  }
+  function fmtWallMd(wallMs) {
+    var dt = new Date(wallMs);
+    return pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate());
+  }
+  function wallDateKey(wallMs) {
+    var dt = new Date(wallMs);
+    return fmtYmd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+  function gzElText(sIdx, bIdx) { return STEMS[sIdx].element + BRANCHES[bIdx].element; }
+  function dayGzOf(y, m, d) {
+    var idx = modN(Math.round((Date.UTC(y, m - 1, d) - DAY_ANCHOR) / 86400000), 60);
+    return { stemIdx: idx % 10, branchIdx: idx % 12 };
+  }
+  function elLegendHtml() {
+    return '<div class="el-legend" aria-label="五行颜色图例">' + ELEMENTS.map(function (e) {
+      return '<span><span class="el-dot" style="background:' + elColor(e) + '"></span>' + e + "</span>";
+    }).join("") + "<span>干支按五行着色：木绿 · 火红 · 土金 · 金银白 · 水蓝</span></div>";
+  }
+  function crumbHtml(items) {
+    return items.map(function (it, i) {
+      return (i ? '<span class="crumb-sep" aria-hidden="true">›</span>' : "") +
+        '<span class="crumb"><b>' + it[0] + "</b>" + it[1] + "</span>";
+    }).join("");
+  }
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  /* 某流年的 12 个节气月：立春寅月起，至次年小寒丑月止 */
+  function flowMonthsOf(year) {
+    var terms = jieTermsAround(year);
+    var startIdx = -1;
+    terms.forEach(function (t, i) { if (t.name === "立春" && t.year === year) startIdx = i; });
+    var yearStemIdx = modN(year - 4, 10);
+    var months = [];
+    for (var i = 0; i < 12; i++) {
+      var t = terms[startIdx + i], next = terms[startIdx + i + 1];
+      var sIdx = stemForBranch(yearStemIdx, t.branch);
+      months.push({
+        idx: i, jieName: t.name, branchIdx: t.branch, stemIdx: sIdx,
+        gz: STEMS[sIdx].name + BRANCHES[t.branch].name,
+        startWall: t.wallMs, endWall: next.wallMs, nextJieName: next.name
+      });
+    }
+    return months;
+  }
+  /* 流月内的逐日：以当日正午是否已过交节时刻归月，与当日详情的月柱一致 */
+  function flowMonthDays(fm) {
+    var days = [];
+    var start = new Date(fm.startWall), end = new Date(fm.endWall);
+    var cur = Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate());
+    var last = Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), end.getUTCDate());
+    while (cur <= last) {
+      var noon = cur + 12 * 3600000;
+      if (noon >= fm.startWall && noon < fm.endWall) {
+        var dt = new Date(cur);
+        days.push({ y: dt.getUTCFullYear(), mo: dt.getUTCMonth() + 1, d: dt.getUTCDate() });
+      }
+      cur += 86400000;
+    }
+    return days;
+  }
+  function calGridHtml(days, selectedKey, dataAttr, jieDates, subMode) {
+    var html = '<div class="cal-week" aria-hidden="true">' +
+      ["日", "一", "二", "三", "四", "五", "六"].map(function (w) {
+        return '<div class="wd">' + w + "</div>";
+      }).join("") + '</div><div class="cal-grid">';
+    if (days.length) {
+      var firstWd = new Date(Date.UTC(days[0].y, days[0].mo - 1, days[0].d)).getUTCDay();
+      for (var i = 0; i < firstWd; i++) html += '<div aria-hidden="true"></div>';
+    }
+    var now = new Date();
+    var todayKey = fmtYmd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    days.forEach(function (day) {
+      var g = dayGzOf(day.y, day.mo, day.d);
+      var key = fmtYmd(day.y, day.mo, day.d);
+      var jie = jieDates && jieDates[key];
+      var sub;
+      if (subMode === "lunar") {
+        var lunar = lunarInfo(day.y, day.mo, day.d);
+        sub = (lunar ? lunar.dayName : "") + gzElText(g.stemIdx, g.branchIdx);
+      } else {
+        sub = day.mo + "月" + gzElText(g.stemIdx, g.branchIdx);
+      }
+      html += '<button class="cal-cell' + (key === todayKey ? " today" : "") + '" ' + dataAttr + '="' + key +
+        '" aria-pressed="' + (key === selectedKey) + '" aria-label="' + day.y + "年" + day.mo + "月" + day.d +
+        "日 " + STEMS[g.stemIdx].name + BRANCHES[g.branchIdx].name + "日" + (jie ? "，" + jie : "") + '">' +
+        '<span class="cd">' + day.d + (jie ? '<span class="jie-dot">●</span>' : "") + "</span>" +
+        '<span class="cg">' + gzColored(g.stemIdx, g.branchIdx) + "</span>" +
+        '<span class="ce">' + sub + "</span>" +
+        '<span class="strip"><i style="background:' + elColor(STEMS[g.stemIdx].element) +
+        '"></i><i style="background:' + elColor(BRANCHES[g.branchIdx].element) + '"></i></span></button>';
+    });
+    return html + "</div>";
+  }
+  /* 当日神煞：贵人文昌禄神羊刃以日干查，桃花驿马华盖将星以日支查（附年支查对照） */
+  function dayShensha(full) {
+    var ds = full.dayStemIdx, db = full.dayBranchIdx;
+    var yearBranch = full.pillars[0].branchIdx;
+    var triD = triadIndex(db), triY = triadIndex(yearBranch);
+    function basisByBranch(arr) {
+      return "以日支" + BRANCHES[db].name + "查 · 年支" + BRANCHES[yearBranch].name +
+        "查" + BRANCHES[arr[triY]].name;
+    }
+    var defs = [
+      ["天乙贵人", GUIREN[ds], "以日干" + STEMS[ds].name + "查"],
+      ["桃花", [TAOHUA[triD]], basisByBranch(TAOHUA)],
+      ["驿马", [YIMA[triD]], basisByBranch(YIMA)],
+      ["华盖", [HUAGAI[triD]], basisByBranch(HUAGAI)],
+      ["将星", [JIANGXING[triD]], basisByBranch(JIANGXING)],
+      ["文昌", [WENCHANG[ds]], "以日干" + STEMS[ds].name + "查"],
+      ["禄神", [LU_SHEN[ds]], "以日干" + STEMS[ds].name + "查"],
+      ["羊刃", [YANGREN[ds]], "以日干" + STEMS[ds].name + "查"]
+    ];
+    return defs.map(function (def) {
+      var places = [];
+      full.pillars.slice(0, 2).forEach(function (p) {
+        if (def[1].indexOf(p.branchIdx) >= 0) places.push(p.label.replace("柱", ""));
+      });
+      return {
+        name: def[0], branches: def[1], basis: def[2],
+        hitDay: def[1].indexOf(db) >= 0, places: places
+      };
+    });
+  }
+  var BRANCH_LIUHE = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+  var BRANCH_LIUHAI = { 0: 7, 7: 0, 1: 6, 6: 1, 2: 5, 5: 2, 3: 4, 4: 3, 8: 11, 11: 8, 9: 10, 10: 9 };
+  var BRANCH_XING = { "0>3": 1, "3>0": 1, "2>5": 1, "5>8": 1, "8>2": 1, "1>10": 1, "10>7": 1, "7>1": 1 };
+  var SELF_XING = [4, 6, 9, 11];
+  var TRIAD_ELEMENTS = ["水", "火", "金", "木"];
+  function branchRelations(a, b) {
+    var rels = [];
+    if (a === b) {
+      rels.push({ t: "同支伏吟", kind: "" });
+      if (SELF_XING.indexOf(a) >= 0) rels.push({ t: "自刑", kind: "bad" });
+      return rels;
+    }
+    if (modN(a - b, 12) === 6) rels.push({ t: "相冲", kind: "bad" });
+    if (BRANCH_LIUHE[a] === b) rels.push({ t: "六合", kind: "good" });
+    if (BRANCH_LIUHAI[a] === b) rels.push({ t: "相害", kind: "bad" });
+    if (BRANCH_XING[a + ">" + b]) rels.push({ t: "相刑", kind: "bad" });
+    for (var i = 0; i < 4; i++) {
+      var group = TRIAD_GROUPS[i];
+      if (group.indexOf(a) >= 0 && group.indexOf(b) >= 0 &&
+          (a === group[1] || b === group[1])) {
+        rels.push({ t: "半合" + TRIAD_ELEMENTS[i] + "局", kind: "good" });
+      }
+    }
+    return rels;
+  }
+  var STEM_HE = { 0: 5, 5: 0, 1: 6, 6: 1, 2: 7, 7: 2, 3: 8, 8: 3, 4: 9, 9: 4 };
+  function stemRelations(a, b) {
+    if (STEM_HE[a] === b) return [{ t: "天干五合", kind: "good" }];
+    if (Math.abs(a - b) === 6) return [{ t: "天干相冲", kind: "bad" }];
+    return [];
+  }
+  /* 当日详情：年月日三柱、五行分布、神煞、空亡纳音、十神、冲合刑害。
+     opts.natal = { dayStemIdx, pillars } 时按命主论十神并与原局四柱比冲合。 */
+  function dayDetailHtml(y, m, d, opts) {
+    opts = opts || {};
+    var full = computeBaZiFull(y, m, d, 12, 0, "男");
+    var pillars = full.pillars.slice(0, 3);
+    var natal = opts.natal || null;
+    var counts = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+    var total = 0;
+    pillars.forEach(function (p) {
+      counts[p.stem.element] += 1; total += 1;
+      counts[p.branch.element] += 1; total += 1;
+      p.hidden.forEach(function (h) { counts[h.stem.element] += 1; total += 1; });
+    });
+    var maxCount = Math.max.apply(null, ELEMENTS.map(function (e) { return counts[e]; }).concat([1]));
+    var maxEls = ELEMENTS.filter(function (e) { return counts[e] === maxCount; });
+    var zeroEls = ELEMENTS.filter(function (e) { return counts[e] === 0; });
+    var html = '<div class="day-detail" id="' + (opts.id || "day-detail") + '">';
+    if (opts.crumbs) html += '<div class="crumbs" aria-label="年月日层级">' + opts.crumbs + "</div>";
+    html += '<h3 class="song" style="margin:0;font-size:19px">' + y + "年" + m + "月" + d +
+      "日 · 星期" + weekdayCn(y, m, d) + "</h3>" +
+      '<p class="note" style="margin:4px 0 0;font-size:14px">农历 ' +
+      (full.lunar ? full.lunar.text : "换算不可用") + " · 节气：" + full.prevJie.name + " " +
+      fmtWallFull(full.prevJie.wallMs) + " 后，" + full.nextJie.name + " " +
+      fmtWallFull(full.nextJie.wallMs) + " 前（交节时刻为近似公式）</p>" +
+      elLegendHtml();
+    html += '<div class="pillar3-grid">' + pillars.map(function (p, i) {
+      var god = natal
+        ? tenGod(natal.dayStemIdx, p.stemIdx) + "（对命主）"
+        : (i === 2 ? "日干为我" : tenGod(full.dayStemIdx, p.stemIdx) + "（对日干）");
+      var hidden = p.hidden.map(function (h) {
+        return '<span style="color:' + elColor(h.stem.element) + ';font-weight:700">' + h.stem.name + "</span>";
+      }).join(" ");
+      return '<div class="ymd-card' + (i === 2 ? " day" : "") + '">' +
+        '<div class="yl">' + p.label + "</div>" +
+        '<div class="yg">' + gzColored(p.stemIdx, p.branchIdx) + "</div>" +
+        '<div class="ye">' + p.stem.name + p.stem.element + " · " + p.branch.name + p.branch.element + "</div>" +
+        '<div class="ym">藏干 ' + hidden + "</div>" +
+        '<div class="ym">' + p.nayin + " · 空亡" + p.kongwang.join("") + "</div>" +
+        '<div class="ym" style="color:var(--gold);font-weight:600">' + god + "</div></div>";
+    }).join("") + "</div>";
+    var dayP = pillars[2];
+    var dayInKong = dayP.kongwang.indexOf(dayP.branch.name) >= 0;
+    html += '<p class="note" style="margin:10px 0 0;font-size:14px">日柱 <b>' + dayP.gz + "</b>，纳音" +
+      dayP.nayin + "，空亡" + dayP.kongwang.join("") + "——当日地支" + dayP.branch.name +
+      (dayInKong ? "正落空亡" : "不在空亡") + "。</p>";
+    html += '<h3 class="sub-h">当日五行分布</h3><ul class="elem-bars">' +
+      ELEMENTS.map(function (e) {
+        return "<li>" + badge(e) + '<span class="track"><span class="fill" style="display:block;width:' +
+          (counts[e] / maxCount * 100) + "%;background:" + elColor(e) + '"></span></span>' +
+          '<span class="cnt">' + counts[e] + "</span></li>";
+      }).join("") + "</ul>" +
+      '<p class="note" style="margin:8px 0 0">按年月日三柱的天干、地支本气与藏干逐字计数，共 ' + total +
+      " 个字：以" + maxEls.join("、") + "最旺（" + maxCount + "）" +
+      (zeroEls.length ? "，" + zeroEls.join("、") + "未见" : "，五行俱全") +
+      "。计数只看字面多寡，力量还要看月令旺衰与生克流通。</p>";
+    html += '<h3 class="sub-h">当日神煞</h3><div class="shensha-grid">' +
+      dayShensha(full).map(function (s) {
+        var branches = s.branches.map(function (b) {
+          return '<span style="color:' + elColor(BRANCHES[b].element) + ';font-weight:700">' +
+            BRANCHES[b].name + "</span>";
+        }).join("、");
+        return '<div class="shensha-cell"><b>' + s.name + "</b> " + branches +
+          '<div class="basis">' + s.basis + "</div>" +
+          (s.hitDay
+            ? '<div class="hit">● 落入日支' + dayP.branch.name + "</div>"
+            : '<div class="none">未落日支</div>') +
+          (s.places.length ? '<div class="place">亦落' + s.places.join("、") + "柱</div>" : "") +
+          "</div>";
+      }).join("") + "</div>";
+    if (natal) {
+      var hiddenGods = dayP.hidden.map(function (h) {
+        return h.stem.name + "为" + tenGod(natal.dayStemIdx, h.stemIdx);
+      }).join("、");
+      html += '<h3 class="sub-h">与命主的十神关系</h3>' +
+        '<p class="note" style="margin:0;font-size:14px">命主日干' + STEMS[natal.dayStemIdx].name +
+        STEMS[natal.dayStemIdx].element + "：当日日干" + dayP.stem.name + dayP.stem.element +
+        "为「" + tenGod(natal.dayStemIdx, dayP.stemIdx) + "」，日支" + dayP.branch.name +
+        "藏干" + hiddenGods + "；当日年干" + pillars[0].stem.name + "为" +
+        tenGod(natal.dayStemIdx, pillars[0].stemIdx) + "，月干" + pillars[1].stem.name + "为" +
+        tenGod(natal.dayStemIdx, pillars[1].stemIdx) + "。</p>";
+    } else {
+      html += '<h3 class="sub-h">三柱十神（以日干为我）</h3>' +
+        '<p class="note" style="margin:0;font-size:14px">日干' + dayP.stem.name + dayP.stem.element +
+        "为我：年干" + pillars[0].stem.name + pillars[0].stem.element + "为「" +
+        tenGod(full.dayStemIdx, pillars[0].stemIdx) + "」，月干" + pillars[1].stem.name +
+        pillars[1].stem.element + "为「" + tenGod(full.dayStemIdx, pillars[1].stemIdx) +
+        "」。在八字排盘里点选流日，这里会换成与命主日干的十神关系。</p>";
+    }
+    var targets = natal ? natal.pillars : pillars.slice(0, 2);
+    var chips = [];
+    targets.forEach(function (tp) {
+      branchRelations(dayP.branchIdx, tp.branchIdx).forEach(function (r) {
+        chips.push('<span class="rel-chip ' + r.kind + '">日支' + dayP.branch.name + " × " +
+          tp.label + tp.branch.name + "：" + r.t + "</span>");
+      });
+      stemRelations(dayP.stemIdx, tp.stemIdx).forEach(function (r) {
+        chips.push('<span class="rel-chip ' + r.kind + '">日干' + dayP.stem.name + " × " +
+          tp.label + tp.stem.name + "：" + r.t + "</span>");
+      });
+    });
+    html += '<h3 class="sub-h">' + (natal ? "与原局四柱的冲合刑害" : "当日三柱内部冲合刑害") + "</h3>" +
+      (chips.length
+        ? '<div class="rel-chips">' + chips.join("") + "</div>"
+        : '<p class="note" style="margin:0;font-size:14px">无明显的冲、合、刑、害。</p>') +
+      '<p class="note" style="margin:8px 0 0">冲合刑害只是提示：合有合化与绊住之别，冲的力量看双方旺衰，不能只凭一字定吉凶。' +
+      "年月柱以当日正午定，交节日当天请留意交节时刻前后之别。</p></div>";
+    return html;
+  }
   function renderBazi(body) {
     var placeOpts = '<option value="">不校正（按北京时间）</option>' +
       BIRTHPLACES.map(function (p) {
@@ -2350,7 +2703,7 @@ var QUIZ = [
       }).join("") +
       '<option value="custom"' + (bz.place === "custom" ? " selected" : "") + ">其他地点（自填经度）</option>";
     var html = toolHead("四柱八字排盘",
-      "输入姓名、性别、出生日期时间与地点，排出四柱、十神藏干、纳音长生、胎元命宫身宫、大运流年与神煞。出生信息只用于当场计算，不会保存。") +
+      "输入姓名、性别、出生日期时间与地点，排出四柱、十神藏干、纳音长生、胎元命宫身宫与原局神煞；再按大运 → 流年 → 流月 → 流日逐层点选，看任意一天的神煞、五行与冲合刑害。出生信息只用于当场计算，不会保存。") +
       '<div class="bazi-form">' +
         '<div><label class="f-label" for="bz-name">姓名（可选）</label>' +
         '<input type="text" id="bz-name" aria-label="姓名（可选）" placeholder="如：小明" value="' + esc(bz.name) + '" style="width:130px"></div>' +
@@ -2443,7 +2796,7 @@ var QUIZ = [
         }).join("") + "</div>";
       /* 起运与大运 */
       var jieRef = full.dayunForward ? full.nextJie : full.prevJie;
-      html += '<h3 class="sub-h">大运（' + (full.dayunForward ? "顺行" : "逆行") + "）</h3>" +
+      html += '<h3 class="sub-h"><span class="level-tag">1</span>大运（' + (full.dayunForward ? "顺行" : "逆行") + "）</h3>" +
         '<p class="note" style="margin:0;font-size:14px">' +
         (snap.gender === "男" ? "乾造" : "坤造") + "生于" + STEMS[full.pillars[0].stemIdx].yinYang + "年，大运" +
         (full.dayunForward ? "顺行，距下一节气" + jieRef.name : "逆行，距上一节气" + jieRef.name) +
@@ -2453,19 +2806,92 @@ var QUIZ = [
       html += '<div class="dayun-grid">' + full.dayun.map(function (d, i) {
         return '<button class="dayun-cell" data-dayun="' + i + '" aria-pressed="' + (i === sel) + '">' +
           '<span class="dg">' + gzColored(d.stemIdx, d.branchIdx) + "</span>" +
-          '<span class="dy">' + d.god + " · " + d.nayin + "</span>" +
+          '<span class="dy">' + d.god + " · " + gzElText(d.stemIdx, d.branchIdx) + " · " + d.nayin + "</span>" +
           '<span class="dy">' + d.startYear + "–" + d.endYear + "</span>" +
           '<span class="dy">约' + d.ageStart + "–" + d.ageEnd + "岁</span></button>";
       }).join("") + "</div>";
       var selDayun = full.dayun[sel];
-      html += '<h3 class="sub-h">' + selDayun.gz + "运流年（" + selDayun.startYear + "–" + selDayun.endYear + "）</h3>" +
+      /* 流年 → 流月 → 流日分层点选；未选时默认落到今天所在层级 */
+      var nowDate = new Date();
+      var nowYear = nowDate.getFullYear();
+      var liunianYears = selDayun.liunian.map(function (ln) { return ln.year; });
+      var selYear = bz.liunianYear;
+      if (liunianYears.indexOf(selYear) < 0) {
+        selYear = liunianYears.indexOf(nowYear) >= 0 ? nowYear : selDayun.startYear;
+      }
+      var selLn = selDayun.liunian.filter(function (ln) { return ln.year === selYear; })[0];
+      var fms = flowMonthsOf(selYear);
+      var selFmIdx = bz.liuyueIdx;
+      if (selFmIdx === null || selFmIdx < 0 || selFmIdx > 11) {
+        selFmIdx = 0;
+        if (selYear === nowYear) {
+          var nowNoon = Date.UTC(nowYear, nowDate.getMonth(), nowDate.getDate(), 12);
+          fms.forEach(function (fm) {
+            if (nowNoon >= fm.startWall && nowNoon < fm.endWall) selFmIdx = fm.idx;
+          });
+        }
+      }
+      var selFm = fms[selFmIdx];
+      var fmDays = flowMonthDays(selFm);
+      var selDay = parseYmd(bz.liuri);
+      var selDayValid = selDay && fmDays.some(function (dd) {
+        return dd.y === selDay.y && dd.mo === selDay.mo && dd.d === selDay.d;
+      });
+      if (!selDayValid) {
+        var todayIn = fmDays.filter(function (dd) {
+          return dd.y === nowYear && dd.mo === nowDate.getMonth() + 1 && dd.d === nowDate.getDate();
+        })[0];
+        selDay = todayIn || fmDays[0];
+      }
+      bz.liunianYear = selYear;
+      bz.liuyueIdx = selFmIdx;
+      bz.liuri = fmtYmd(selDay.y, selDay.mo, selDay.d);
+      html += '<h3 class="sub-h" id="bz-liunian-h"><span class="level-tag">2</span>流年（' +
+        selDayun.gz + "运 · " + selDayun.startYear + "–" + selDayun.endYear + "）</h3>" +
+        '<p class="note" style="margin:0;font-size:14px">点选某一年，再往下看它的流月与逐日。流年以立春为界，干支五行按颜色区分。</p>' +
         '<div class="liunian-grid">' + selDayun.liunian.map(function (ln) {
-          return '<div class="liunian-cell"><span class="ly-year">' + ln.year + '</span>' +
+          return '<button class="liunian-cell" data-liunian="' + ln.year + '" aria-pressed="' +
+            (ln.year === selYear) + '" aria-label="查看' + ln.year + "年" + ln.gz + '流月">' +
+            '<span class="ly-year">' + ln.year + '</span>' +
             '<span class="ly-gz">' + gzColored(ln.stemIdx, ln.branchIdx) + "</span>" +
-            '<span class="ly-god">' + ln.god + "</span></div>";
+            '<span class="ly-god">' + ln.god + "</span>" +
+            '<span class="ly-el">' + gzElText(ln.stemIdx, ln.branchIdx) + "</span></button>";
         }).join("") + "</div>";
+      html += '<h3 class="sub-h" id="bz-liuyue-h"><span class="level-tag">3</span>' + selYear +
+        "年（" + selLn.gz + " · " + gzElText(selLn.stemIdx, selLn.branchIdx) + "）流月</h3>" +
+        '<p class="note" style="margin:0;font-size:14px">12 个节气月：立春寅月起，至次年小寒丑月止。点选某月展开逐日，月柱以交节时刻为界。</p>' +
+        elLegendHtml() +
+        '<div class="liuyue-grid">' + fms.map(function (fm) {
+          return '<button class="liuyue-cell" data-liuyue="' + fm.idx + '" aria-pressed="' +
+            (fm.idx === selFmIdx) + '" aria-label="查看' + fm.gz + "月逐日" + '">' +
+            '<span class="mg">' + gzColored(fm.stemIdx, fm.branchIdx) + "</span>" +
+            '<span class="md">' + BRANCHES[fm.branchIdx].name + "月 · " +
+            tenGod(full.dayStemIdx, fm.stemIdx) + " · " + gzElText(fm.stemIdx, fm.branchIdx) + "</span>" +
+            '<span class="md">' + fm.jieName + " " + fmtWallMd(fm.startWall) + "起</span>" +
+            '<span class="md">' + fm.nextJieName + " " + fmtWallMd(fm.endWall) + "止</span></button>";
+        }).join("") + "</div>";
+      var jieDates = {};
+      jieDates[wallDateKey(selFm.startWall)] = selFm.jieName;
+      jieDates[wallDateKey(selFm.endWall)] = selFm.nextJieName;
+      var firstDay = fmDays[0], lastDay = fmDays[fmDays.length - 1];
+      html += '<h3 class="sub-h" id="bz-liuri-h"><span class="level-tag">4</span>' + selFm.gz + "月流日（" +
+        fmtYmd(firstDay.y, firstDay.mo, firstDay.d) + " 至 " + fmtYmd(lastDay.y, lastDay.mo, lastDay.d) + "）</h3>" +
+        '<p class="note" style="margin:0;font-size:14px">每格是公历日期 + 日干支，底部色条为日干 / 日支五行，●为交节日（交节日按当日正午归月）。点任意一天，看当日神煞、五行与冲合刑害。</p>' +
+        calGridHtml(fmDays, bz.liuri, "data-liuri", jieDates, "solar");
+      var selDayFull = computeBaZiFull(selDay.y, selDay.mo, selDay.d, 12, 0, snap.gender);
+      var crumbs = crumbHtml([
+        ["大运", selDayun.gz + "（" + selDayun.startYear + "–" + selDayun.endYear + "）"],
+        ["流年", selYear + "年 " + selLn.gz],
+        ["流月", selFm.gz + "月"],
+        ["流日", selDay.mo + "月" + selDay.d + "日 " + selDayFull.pillars[2].gz]
+      ]);
+      html += '<h3 class="sub-h"><span class="level-tag">5</span>当日详情</h3>' +
+        dayDetailHtml(selDay.y, selDay.mo, selDay.d, {
+          id: "bz-day-detail", crumbs: crumbs,
+          natal: { dayStemIdx: full.dayStemIdx, pillars: full.pillars }
+        });
       /* 神煞 */
-      html += '<h3 class="sub-h">神煞</h3><div class="shensha-grid">' +
+      html += '<h3 class="sub-h">原局神煞</h3><div class="shensha-grid">' +
         full.shensha.map(function (s) {
           return '<div class="shensha-cell"><b>' + s.name + "</b> " + s.branches.join("、") + "<br>" +
             (s.places.length
@@ -2525,7 +2951,35 @@ var QUIZ = [
       b.addEventListener("click", function () {
         captureForm();
         bz.dayunSel = Number(b.getAttribute("data-dayun"));
+        bz.liunianYear = null; bz.liuyueIdx = null; bz.liuri = null;
         renderBazi(body);
+        scrollToId("bz-liunian-h");
+      });
+    });
+    $$("[data-liunian]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.liunianYear = Number(b.getAttribute("data-liunian"));
+        bz.liuyueIdx = null; bz.liuri = null;
+        renderBazi(body);
+        scrollToId("bz-liuyue-h");
+      });
+    });
+    $$("[data-liuyue]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.liuyueIdx = Number(b.getAttribute("data-liuyue"));
+        bz.liuri = null;
+        renderBazi(body);
+        scrollToId("bz-liuri-h");
+      });
+    });
+    $$("[data-liuri]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        captureForm();
+        bz.liuri = b.getAttribute("data-liuri");
+        renderBazi(body);
+        scrollToId("bz-day-detail");
       });
     });
     $("#bz-run", body).addEventListener("click", function () {
@@ -2561,6 +3015,7 @@ var QUIZ = [
         placeName: placeName, longitude: longitude
       };
       if (longitude === null) bz.timeMode = "beijing";
+      bz.liunianYear = null; bz.liuyueIdx = null; bz.liuri = null;
       /* 默认选当前年份所在的大运 */
       var solar = bzSolarInfo(bz.snapshot);
       var chosen = bz.timeMode === "solar" && solar ? solar : bz.snapshot;
@@ -2571,6 +3026,100 @@ var QUIZ = [
         if (nowYear >= step.startYear && nowYear <= step.endYear) bz.dayunSel = i;
       });
       renderBazi(body);
+    });
+  }
+
+  /* ---------- 万年历 · 日查（独立工具，不依赖八字输入） ---------- */
+  var cal = { year: 2026, month: 12, day: 16 };
+  function renderCalendar(body) {
+    var daysInMonth = new Date(Date.UTC(cal.year, cal.month, 0)).getUTCDate();
+    if (cal.day > daysInMonth) cal.day = daysInMonth;
+    if (cal.day < 1) cal.day = 1;
+    var days = [];
+    for (var d = 1; d <= daysInMonth; d++) days.push({ y: cal.year, mo: cal.month, d: d });
+    var full = computeBaZiFull(cal.year, cal.month, cal.day, 12, 0, "男");
+    var yp = full.pillars[0], mp = full.pillars[1], dp = full.pillars[2];
+    var monthTerms = jieTermsAround(cal.year).filter(function (t) {
+      var dt = new Date(t.wallMs);
+      return dt.getUTCFullYear() === cal.year && dt.getUTCMonth() + 1 === cal.month;
+    });
+    var jieDates = {};
+    monthTerms.forEach(function (t) { jieDates[wallDateKey(t.wallMs)] = t.name; });
+    var jieLine = monthTerms.map(function (t) {
+      return t.name + " " + fmtWallFull(t.wallMs) + "（交节后入" + BRANCHES[t.branch].name + "月）";
+    }).join("；");
+    var monthOpts = "";
+    for (var m = 1; m <= 12; m++) {
+      monthOpts += '<option value="' + m + '"' + (cal.month === m ? " selected" : "") + ">" + m + "月</option>";
+    }
+    var dayOpts = "";
+    for (var dd = 1; dd <= daysInMonth; dd++) {
+      dayOpts += '<option value="' + dd + '"' + (cal.day === dd ? " selected" : "") + ">" + dd + "日</option>";
+    }
+    body.innerHTML =
+      toolHead("万年历 · 日查",
+        "任意选年、月、日，分层看年柱、月柱、日柱，以及当日的五行、神煞、空亡、纳音与节气。比如 2026 年的某一天，点开就知道那天是什么干支、什么神煞。") +
+      '<div class="cal-form">' +
+        '<div><label class="f-label" for="cal-year">年</label>' +
+        '<input type="number" id="cal-year" aria-label="年份" min="1900" max="2100" step="1" value="' + cal.year + '"></div>' +
+        '<div><label class="f-label" for="cal-month">月</label>' +
+        '<select id="cal-month" aria-label="月份">' + monthOpts + "</select></div>" +
+        '<div><label class="f-label" for="cal-day">日</label>' +
+        '<select id="cal-day" aria-label="日期">' + dayOpts + "</select></div>" +
+        '<button class="btn" id="cal-prev">上一月</button>' +
+        '<button class="btn" id="cal-next">下一月</button>' +
+        '<button class="btn" id="cal-today">回到今天</button>' +
+      "</div>" +
+      '<div class="crumbs" aria-label="年月日层级">' + crumbHtml([
+        ["年", cal.year + "年 " + yp.gz + " · " + gzElText(yp.stemIdx, yp.branchIdx)],
+        ["月", cal.month + "月 · " + mp.gz + "月（以所选日正午为准）"],
+        ["日", cal.day + "日 " + dp.gz + " · " + gzElText(dp.stemIdx, dp.branchIdx)]
+      ]) + "</div>" +
+      (jieLine
+        ? '<p class="note" style="margin:0;font-size:14px">本月节气：' + jieLine +
+          "。月柱以交节时刻为界，同一个公历月里可能跨两个干支月，交节前后的日子月柱不同。</p>"
+        : "") +
+      elLegendHtml() +
+      calGridHtml(days, fmtYmd(cal.year, cal.month, cal.day), "data-cal-day", jieDates, "lunar") +
+      '<p class="note" style="margin-top:10px">每格：公历日期 + 日干支 + 农历日，底部色条为日干 / 日支五行，●为交节日。点任意一天，下方详情随之更新。</p>' +
+      '<h3 class="sub-h">当日详情</h3>' +
+      dayDetailHtml(cal.year, cal.month, cal.day, { id: "cal-day-detail" });
+    $("#cal-year", body).addEventListener("change", function (e) {
+      var y = Number(e.target.value);
+      if (isFinite(y)) cal.year = Math.max(1900, Math.min(2100, Math.round(y)));
+      renderCalendar(body);
+    });
+    $("#cal-month", body).addEventListener("change", function (e) {
+      cal.month = Number(e.target.value);
+      renderCalendar(body);
+    });
+    $("#cal-day", body).addEventListener("change", function (e) {
+      cal.day = Number(e.target.value);
+      renderCalendar(body);
+      scrollToId("cal-day-detail");
+    });
+    $("#cal-prev", body).addEventListener("click", function () {
+      cal.month -= 1;
+      if (cal.month < 1) { cal.month = 12; cal.year -= 1; }
+      renderCalendar(body);
+    });
+    $("#cal-next", body).addEventListener("click", function () {
+      cal.month += 1;
+      if (cal.month > 12) { cal.month = 1; cal.year += 1; }
+      renderCalendar(body);
+    });
+    $("#cal-today", body).addEventListener("click", function () {
+      var now = new Date();
+      cal.year = now.getFullYear(); cal.month = now.getMonth() + 1; cal.day = now.getDate();
+      renderCalendar(body);
+    });
+    $$("[data-cal-day]", body).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var picked = parseYmd(b.getAttribute("data-cal-day"));
+        if (picked) { cal.year = picked.y; cal.month = picked.mo; cal.day = picked.d; }
+        renderCalendar(body);
+        scrollToId("cal-day-detail");
+      });
     });
   }
 
